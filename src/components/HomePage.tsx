@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { EVENT_INFO } from '../data/hackathonData';
 import { Hero } from './Hero';
+import { BlurFadeIn, FlipWords } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
 interface HomePageProps {
@@ -72,16 +73,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <div className="mb-14 max-w-2xl">
-            <p className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
+            <BlurFadeIn as="p" delay={0} className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
               {EVENT_INFO.organizer}
-            </p>
-            <h2 className="font-display mb-5 text-3xl font-semibold tracking-[-0.02em] text-[#1B3B1A] sm:text-5xl">
-              Flagship 30-hour offline hackathon at{' '}
-              <span className="italic text-[#2E5D2C]">IIIT Kota.</span>
-            </h2>
-            <p className="text-base leading-relaxed text-[#4B644A]">
+            </BlurFadeIn>
+            <BlurFadeIn as="h2" delay={80} className="font-display mb-5 text-3xl font-semibold tracking-[-0.02em] text-[#1B3B1A] sm:text-5xl">
+              Flagship{' '}
+              <FlipWords
+                words={['30-hour offline', 'inter-college', 'mentor-led', 'prototype-first']}
+                className="italic text-[#2E5D2C]"
+              />{' '}
+              hackathon at <span className="italic text-[#2E5D2C]">IIIT Kota.</span>
+            </BlurFadeIn>
+            <BlurFadeIn as="p" delay={160} className="text-base leading-relaxed text-[#4B644A]">
               {EVENT_INFO.aboutEvent}
-            </p>
+            </BlurFadeIn>
           </div>
 
           <div className="grid grid-cols-1 gap-px border border-[#1B3B1A]/15 bg-[#1B3B1A]/15 md:grid-cols-3">

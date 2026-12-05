@@ -8,6 +8,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { EVENT_INFO, PILLARS } from '../data/hackathonData';
+import { BlurFadeIn } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
 interface AboutPillarsProps {
@@ -38,14 +39,14 @@ export function AboutPillars({ onNavigate }: AboutPillarsProps) {
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         {/* Balanced Editorial Hero */}
         <div className="mb-16 border-b border-[#1B3B1A]/15 pb-14">
-          <p className="font-mono mb-4 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
+          <BlurFadeIn as="p" delay={0} className="font-mono mb-4 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
             01 — About Us &amp; The Event
-          </p>
-          <h1 className="font-display mb-10 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+          </BlurFadeIn>
+          <BlurFadeIn as="h1" delay={80} className="font-display mb-10 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
             Practical skills, problem solving &amp;{' '}
             <span className="italic text-[#2E5D2C]">peer learning.</span>
-          </h1>
-          <div className="grid grid-cols-1 gap-px border border-[#1B3B1A]/15 bg-[#1B3B1A]/15 lg:grid-cols-2">
+          </BlurFadeIn>
+          <BlurFadeIn delay={150} className="grid grid-cols-1 gap-px border border-[#1B3B1A]/15 bg-[#1B3B1A]/15 lg:grid-cols-2">
             <div className="bg-[#F7F5EE] p-7 lg:p-8">
               <p className="font-mono mb-2 text-[11px] font-semibold uppercase tracking-widest text-[#5B8F43]">
                 About Hack-O-Vation
@@ -62,7 +63,7 @@ export function AboutPillars({ onNavigate }: AboutPillarsProps) {
                 {EVENT_INFO.aboutChapter}
               </p>
             </div>
-          </div>
+          </BlurFadeIn>
         </div>
 
         {/* Event Specification Table */}

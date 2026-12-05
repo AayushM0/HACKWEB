@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Award, Sparkles } from 'lucide-react';
 import { CURRENT_SPONSORS, CURRENT_SPONSORS_INTRO } from '../data/hackathonData';
+import { BlurFadeIn } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
 interface SponsorsPageProps {
@@ -16,14 +17,14 @@ export function SponsorsPage({ onNavigate }: SponsorsPageProps) {
             <Sparkles className="h-3.5 w-3.5 text-[#5B8F43]" aria-hidden="true" />
             <span>03 — Current Sponsors &amp; Partners</span>
           </div>
-          <h1 className="font-display mb-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+          <BlurFadeIn as="h1" delay={80} className="font-display mb-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
             Backed by{' '}
             <span className="italic text-[#2E5D2C]">industry &amp; developer</span>{' '}
             partners.
-          </h1>
-          <p className="max-w-3xl text-base leading-relaxed text-[#4B644A] sm:text-lg">
+          </BlurFadeIn>
+          <BlurFadeIn as="p" delay={140} className="max-w-3xl text-base leading-relaxed text-[#4B644A] sm:text-lg">
             {CURRENT_SPONSORS_INTRO}
-          </p>
+          </BlurFadeIn>
         </div>
 
         {/* Sponsors Card Grid */}

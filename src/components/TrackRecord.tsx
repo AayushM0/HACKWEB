@@ -1,5 +1,6 @@
 import { ArrowRight, Award, Calendar, MapPin, Sparkles } from 'lucide-react';
 import { TRACK_RECORD_2026 } from '../data/hackathonData';
+import { BlurFadeIn } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
 interface TrackRecordProps {
@@ -13,17 +14,17 @@ export function TrackRecord({ onNavigate }: TrackRecordProps) {
         {/* Page Header */}
         <div className="mb-14 flex flex-col justify-between gap-6 border-b border-[#1B3B1A]/15 pb-12 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
+            <BlurFadeIn as="p" delay={0} className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
               02 — Hack-O-Vation 1.0 (2026 Edition)
-            </p>
-            <h1 className="font-display mb-4 text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+            </BlurFadeIn>
+            <BlurFadeIn as="h1" delay={80} className="font-display mb-4 text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
               Hack-O-Vation{' '}
               <span className="italic text-[#2E5D2C]">1.0.</span>
-            </h1>
-            <p className="text-base leading-relaxed text-[#4B644A] sm:text-lg">
+            </BlurFadeIn>
+            <BlurFadeIn as="p" delay={140} className="text-base leading-relaxed text-[#4B644A] sm:text-lg">
               Our previous edition set the benchmark for student engineering at IIIT Kota
               before expanding inter-college in 2027.
-            </p>
+            </BlurFadeIn>
           </div>
 
           <div className="flex flex-wrap gap-2.5">

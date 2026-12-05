@@ -1,5 +1,6 @@
 import { Mail, Phone, Users } from 'lucide-react';
 import { CAMPUS_MANTRIS, EVENT_INFO, PR_LEAD, PR_TEAM } from '../data/hackathonData';
+import { BlurFadeIn } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
 interface FooterProps {
@@ -11,17 +12,17 @@ export function ContactPage() {
     <div className="py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="mb-14 max-w-2xl border-b border-[#1B3B1A]/15 pb-12">
-          <p className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
+          <BlurFadeIn as="p" delay={0} className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
             04 — Next Steps
-          </p>
-          <h1 className="font-display mb-4 text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+          </BlurFadeIn>
+          <BlurFadeIn as="h1" delay={80} className="font-display mb-4 text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
             Let&apos;s{' '}
             <span className="italic text-[#2E5D2C]">Collaborate.</span>
-          </h1>
-          <p className="text-base leading-relaxed text-[#4B644A] sm:text-lg">
+          </BlurFadeIn>
+          <BlurFadeIn as="p" delay={140} className="text-base leading-relaxed text-[#4B644A] sm:text-lg">
             Partner with us to support innovation, creativity, and the next generation of
             developers at IIIT Kota.
-          </p>
+          </BlurFadeIn>
         </div>
 
         {/* Chapter Email Banner */}
@@ -167,57 +168,160 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="border-t border-[#1B3B1A]/15 bg-[#ECE8DC]/60">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row lg:px-8">
-        <div className="font-sans text-sm font-bold text-[#1B3B1A]">
-          {EVENT_INFO.organizer}
+    <footer className="relative overflow-hidden border-t border-[#C7E9A5]/15 bg-[#1B3B1A] text-[#F3FBE6]">
+      <div className="mx-auto max-w-6xl px-6 pt-16 pb-8 lg:px-8">
+        {/* Top Row: Brand Left + 4 Link Columns Right */}
+        <div className="mb-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
+            <a
+              href="/"
+              onClick={(e) => handleNav(e, '/')}
+              className="group inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]"
+            >
+              <img
+                src="/gfg-logo.png"
+                alt="GeeksforGeeks"
+                className="h-9 w-9 rounded-full border border-[#C7E9A5]/30 bg-white object-cover transition-transform duration-200 group-hover:scale-105"
+              />
+              <span className="font-sans text-lg font-bold tracking-tight text-[#F3FBE6]">
+                Hack-O-Vation 2027
+              </span>
+            </a>
+            <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#C7E9A5]/75">
+              © 2027 {EVENT_INFO.organizer}. All rights reserved.
+            </p>
+          </div>
+
+          {/* 4 Link Columns */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+            <div>
+              <h3 className="font-sans mb-4 text-sm font-semibold text-[#F3FBE6]">
+                Pages
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/75">
+                <li>
+                  <a href="/" onClick={(e) => handleNav(e, '/')} className="transition-colors hover:text-[#F3FBE6]">
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="transition-colors hover:text-[#F3FBE6]">
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a href="/track-record" onClick={(e) => handleNav(e, '/track-record')} className="transition-colors hover:text-[#F3FBE6]">
+                    Hack-O-Vation 1.0
+                  </a>
+                </li>
+                <li>
+                  <a href="/sponsors" onClick={(e) => handleNav(e, '/sponsors')} className="transition-colors hover:text-[#F3FBE6]">
+                    Sponsors
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="transition-colors hover:text-[#F3FBE6]">
+                    Contact
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-sans mb-4 text-sm font-semibold text-[#F3FBE6]">
+                Participate
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/75">
+                <li>
+                  <a href="/register" onClick={(e) => handleNav(e, '/register')} className="transition-colors hover:text-[#F3FBE6]">
+                    Register Team
+                  </a>
+                </li>
+                <li>
+                  <a href="/sponsor-us" onClick={(e) => handleNav(e, '/sponsor-us')} className="transition-colors hover:text-[#F3FBE6]">
+                    Sponsor Us
+                  </a>
+                </li>
+                <li>
+                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="transition-colors hover:text-[#F3FBE6]">
+                    Event Pillars
+                  </a>
+                </li>
+                <li>
+                  <a href="/track-record" onClick={(e) => handleNav(e, '/track-record')} className="transition-colors hover:text-[#F3FBE6]">
+                    2026 Jury
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-sans mb-4 text-sm font-semibold text-[#F3FBE6]">
+                Campus Body
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/75">
+                <li>
+                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="transition-colors hover:text-[#F3FBE6]">
+                    GFG IIIT Kota
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="transition-colors hover:text-[#F3FBE6]">
+                    Campus Mantris
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="transition-colors hover:text-[#F3FBE6]">
+                    PR Team
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-sans mb-4 text-sm font-semibold text-[#F3FBE6]">
+                Connect
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/75">
+                <li>
+                  <a
+                    href={`mailto:${EVENT_INFO.chapterEmail}`}
+                    className="transition-colors hover:text-[#F3FBE6]"
+                  >
+                    Chapter Email
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:aayushmittal0813@gmail.com?subject=Hack-O-Vation%202027%20Sponsorship%20Inquiry"
+                    className="transition-colors hover:text-[#F3FBE6]"
+                  >
+                    Request Deck
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="tel:+918882146731"
+                    className="transition-colors hover:text-[#F3FBE6]"
+                  >
+                    PR Lead
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-[#4B644A]">
-          <a href="/" onClick={(e) => handleNav(e, '/')} className="hover:text-[#1B3B1A]">
-            Home
-          </a>
-          <a href="/about" onClick={(e) => handleNav(e, '/about')} className="hover:text-[#1B3B1A]">
-            About
-          </a>
-          <a
-            href="/track-record"
-            onClick={(e) => handleNav(e, '/track-record')}
-            className="hover:text-[#1B3B1A]"
-          >
-            Hack-O-Vation 1.0
-          </a>
-          <a
-            href="/sponsors"
-            onClick={(e) => handleNav(e, '/sponsors')}
-            className="hover:text-[#1B3B1A]"
-          >
-            Sponsors
-          </a>
-          <a
-            href="/sponsor-us"
-            onClick={(e) => handleNav(e, '/sponsor-us')}
-            className="hover:text-[#1B3B1A]"
-          >
-            Sponsor Us
-          </a>
-          <a
-            href="/register"
-            onClick={(e) => handleNav(e, '/register')}
-            className="hover:text-[#1B3B1A]"
-          >
-            Register
-          </a>
-          <a
-            href="/contact"
-            onClick={(e) => handleNav(e, '/contact')}
-            className="hover:text-[#1B3B1A]"
-          >
-            Contact
-          </a>
+
+        {/* Giant Watermark Wordmark */}
+        <div
+          className="pointer-events-none select-none overflow-hidden pt-4 text-center"
+          aria-hidden="true"
+        >
+          <p className="font-sans bg-gradient-to-b from-[#C7E9A5]/18 to-[#C7E9A5]/3 bg-clip-text text-[clamp(3.2rem,13vw,10.5rem)] font-extrabold leading-[0.88] tracking-[-0.04em] text-transparent">
+            Hack-O-Vation
+          </p>
         </div>
-        <p className="font-mono text-xs text-[#4B644A]">
-          © 2027 {EVENT_INFO.organizer}
-        </p>
       </div>
     </footer>
   );

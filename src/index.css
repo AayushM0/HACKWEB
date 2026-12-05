@@ -75,6 +75,41 @@
   .route-enter {
     animation: page-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
+  /* Aceternity-inspired Flipping Words */
+  @keyframes flip-word-in {
+    0% {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      filter: blur(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px);
+    }
+  }
+
+  .flip-word-enter {
+    animation: flip-word-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Aceternity-inspired Blur Fade In */
+  .blur-fade-in {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(12px);
+    transition:
+      opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 550ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .blur-fade-in.is-visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
 }
 
 /* Scroll-Driven Entry Effects (Baseline: CSS view() + IntersectionObserver fallback) */

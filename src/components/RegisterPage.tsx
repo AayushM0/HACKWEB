@@ -1,6 +1,7 @@
 import { ArrowRight, Calendar, CheckCircle2, GraduationCap, Loader2, Mail, MapPin, Users } from 'lucide-react';
 import { useState } from 'react';
 import { EVENT_INFO } from '../data/hackathonData';
+import { BlurFadeIn } from './TextAnimations';
 
 export function RegisterPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -76,14 +77,14 @@ export function RegisterPage() {
           <p className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
             Hack-O-Vation 2027 · Registration
           </p>
-          <h1 className="font-display mb-4 max-w-3xl text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+          <BlurFadeIn as="h1" delay={80} className="font-display mb-4 max-w-3xl text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
             Register your team for{' '}
             <span className="italic text-[#2E5D2C]">30 hours of building.</span>
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-[#4B644A] sm:text-lg">
+          </BlurFadeIn>
+          <BlurFadeIn as="p" delay={140} className="max-w-2xl text-base leading-relaxed text-[#4B644A] sm:text-lg">
             Open to all engineering students enrolled at recognized institutions, with a
             dedicated recognition category for first-year teams.
-          </p>
+          </BlurFadeIn>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <span className="inline-flex items-center gap-2 border border-[#1B3B1A]/15 bg-[#ECE8DC]/75 px-4 py-2 font-mono text-xs font-medium text-[#1B3B1A]">

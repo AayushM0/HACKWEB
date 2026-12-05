@@ -15,6 +15,7 @@ import {
   SPONSOR_BENEFITS,
   SUPPORT_WAYS,
 } from '../data/hackathonData';
+import { BlurFadeIn } from './TextAnimations';
 
 const BENEFIT_ICONS = [
   Eye,
@@ -89,16 +90,16 @@ export function Sponsorship() {
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         {/* Centered Editorial Header */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
-          <p className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
+          <BlurFadeIn as="p" delay={0} className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
             03 — Partnership &amp; Looking Ahead
-          </p>
-          <h1 className="font-display mb-4 text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+          </BlurFadeIn>
+          <BlurFadeIn as="h1" delay={80} className="font-display mb-4 text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
             Partner With{' '}
             <span className="italic text-[#2E5D2C]">Hack-O-Vation 2027.</span>
-          </h1>
-          <p className="text-base leading-relaxed text-[#4B644A] sm:text-lg">
+          </BlurFadeIn>
+          <BlurFadeIn as="p" delay={140} className="text-base leading-relaxed text-[#4B644A] sm:text-lg">
             {EVENT_INFO.plans2027}
-          </p>
+          </BlurFadeIn>
         </div>
 
         {/* 3-Card Featured Tier Grid (Aceternity Featured + Enterprise Pattern) */}
