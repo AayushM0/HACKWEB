@@ -112,7 +112,7 @@ export const TRACK_RECORD_2026 = {
   perksSummary: 'Certificates, GFG Connect voucher, 50% course discount vouchers',
   specialNote: 'Prizes for the top two first-year teams',
   metrics: [
-    { value: '250+', label: 'Participants', sublabel: 'in 2026' },
+    { value: '250+', label: 'Participants at the Grand Finale', sublabel: 'Hack-O-Vation 1.0' },
     { value: '61+', label: 'Prototypes', sublabel: 'shipped' },
     { value: '24 hrs', label: 'Building', sublabel: 'sprint' },
     { value: '₹1.5L+', label: 'Prize Pool', sublabel: 'cash & perks' },

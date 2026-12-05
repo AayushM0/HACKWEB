@@ -154,7 +154,7 @@ export function Footer({ onNavigate }: FooterProps) {
             onClick={(e) => handleNav(e, '/track-record')}
             className="hover:text-[#1B3B1A]"
           >
-            Track Record
+            Hack-O-Vation 1.0
           </a>
           <a
             href="/sponsors"
@@ -162,6 +162,13 @@ export function Footer({ onNavigate }: FooterProps) {
             className="hover:text-[#1B3B1A]"
           >
             Sponsors
+          </a>
+          <a
+            href="/register"
+            onClick={(e) => handleNav(e, '/register')}
+            className="hover:text-[#1B3B1A]"
+          >
+            Register
           </a>
           <a
             href="/contact"

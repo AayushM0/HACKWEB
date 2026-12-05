@@ -31,10 +31,10 @@ const PAGE_PREVIEWS: {
   },
   {
     index: '02',
-    title: '2026 Track Record',
+    title: 'Hack-O-Vation 1.0',
     summary:
-      '250+ participants, 61+ prototypes, ₹1.5L+ prize pool, and an esteemed jury from Google and Microsoft.',
-    cta: 'View 2026 Impact',
+      '250+ participants at the grand finale, 61+ prototypes, ₹1.5L+ prize pool, and an esteemed jury from Google and Microsoft.',
+    cta: 'Explore 1.0 Impact',
     path: '/track-record',
   },
   {

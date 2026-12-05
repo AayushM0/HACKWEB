@@ -14,11 +14,11 @@ export function TrackRecord({ onNavigate }: TrackRecordProps) {
         <div className="mb-14 flex flex-col justify-between gap-6 border-b border-[#1B3B1A]/15 pb-12 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
-              02 — Track Record (2026 Edition)
+              02 — Hack-O-Vation 1.0 (2026 Edition)
             </p>
             <h1 className="font-display mb-4 text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
               Hack-O-Vation{' '}
-              <span className="italic text-[#2E5D2C]">2026.</span>
+              <span className="italic text-[#2E5D2C]">1.0.</span>
             </h1>
             <p className="text-base leading-relaxed text-[#4B644A] sm:text-lg">
               Our previous edition set the benchmark for student engineering at IIIT Kota

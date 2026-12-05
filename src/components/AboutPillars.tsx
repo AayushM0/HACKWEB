@@ -36,24 +36,29 @@ export function AboutPillars({ onNavigate }: AboutPillarsProps) {
   return (
     <div className="py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        {/* Page Header */}
-        <div className="mb-16 border-b border-[#1B3B1A]/15 pb-12">
-          <p className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
+        {/* Balanced Editorial Hero */}
+        <div className="mb-16 border-b border-[#1B3B1A]/15 pb-14">
+          <p className="font-mono mb-4 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
             01 — About Us &amp; The Event
           </p>
-          <h1 className="font-display mb-6 max-w-3xl text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+          <h1 className="font-display mb-10 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
             Practical skills, problem solving &amp;{' '}
             <span className="italic text-[#2E5D2C]">peer learning.</span>
           </h1>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <p className="text-base leading-relaxed text-[#4B644A] lg:col-span-7 sm:text-lg">
-              {EVENT_INFO.aboutEvent}
-            </p>
-            <div className="border border-[#1B3B1A]/15 bg-[#ECE8DC]/60 p-6 lg:col-span-5">
+          <div className="grid grid-cols-1 gap-px border border-[#1B3B1A]/15 bg-[#1B3B1A]/15 lg:grid-cols-2">
+            <div className="bg-[#F7F5EE] p-7 lg:p-8">
+              <p className="font-mono mb-2 text-[11px] font-semibold uppercase tracking-widest text-[#5B8F43]">
+                About Hack-O-Vation
+              </p>
+              <p className="text-base leading-relaxed text-[#4B644A]">
+                {EVENT_INFO.aboutEvent}
+              </p>
+            </div>
+            <div className="bg-[#ECE8DC]/60 p-7 lg:p-8">
               <p className="font-mono mb-2 text-[11px] font-semibold uppercase tracking-widest text-[#2E5D2C]">
                 {EVENT_INFO.organizer}
               </p>
-              <p className="text-sm leading-relaxed text-[#1B3B1A]/90">
+              <p className="text-base leading-relaxed text-[#1B3B1A]/90">
                 {EVENT_INFO.aboutChapter}
               </p>
             </div>
@@ -132,7 +137,7 @@ export function AboutPillars({ onNavigate }: AboutPillarsProps) {
               Next Page
             </p>
             <h3 className="font-display text-2xl font-semibold">
-              See what we achieved in 2026
+              See what we achieved in Hack-O-Vation 1.0
             </h3>
           </div>
           <button
@@ -140,7 +145,7 @@ export function AboutPillars({ onNavigate }: AboutPillarsProps) {
             onClick={() => onNavigate('/track-record')}
             className="inline-flex items-center gap-2 rounded-sm bg-[#F3FBE6] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] transition-colors hover:bg-[#C7E9A5]"
           >
-            <span>2026 Track Record</span>
+            <span>Hack-O-Vation 1.0</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>

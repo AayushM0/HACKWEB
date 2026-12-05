@@ -4,15 +4,24 @@ import { HomePage } from './components/HomePage';
 import { AboutPillars } from './components/AboutPillars';
 import { TrackRecord } from './components/TrackRecord';
 import { Sponsorship } from './components/Sponsorship';
+import { RegisterPage } from './components/RegisterPage';
 import { ContactPage, Footer } from './components/ContactFooter';
 
-const VALID_PATHS: RoutePath[] = ['/', '/about', '/track-record', '/sponsors', '/contact'];
+const VALID_PATHS: RoutePath[] = [
+  '/',
+  '/about',
+  '/track-record',
+  '/sponsors',
+  '/register',
+  '/contact',
+];
 
 const PAGE_TITLES: Record<RoutePath, string> = {
   '/': 'Hack-O-Vation 2027 — GFG Campus Body, IIIT Kota',
   '/about': 'About & Pillars · Hack-O-Vation 2027 — IIIT Kota',
-  '/track-record': '2026 Track Record · Hack-O-Vation 2027 — IIIT Kota',
+  '/track-record': 'Hack-O-Vation 1.0 · GFG Campus Body, IIIT Kota',
   '/sponsors': 'Sponsorship & Partners · Hack-O-Vation 2027 — IIIT Kota',
+  '/register': 'Register · Hack-O-Vation 2027 — IIIT Kota',
   '/contact': 'Contact & Organizing Team · Hack-O-Vation 2027 — IIIT Kota',
 };
 
@@ -110,6 +119,7 @@ export function App() {
           {currentPath === '/about' && <AboutPillars onNavigate={navigate} />}
           {currentPath === '/track-record' && <TrackRecord onNavigate={navigate} />}
           {currentPath === '/sponsors' && <Sponsorship />}
+          {currentPath === '/register' && <RegisterPage />}
           {currentPath === '/contact' && <ContactPage />}
         </div>
       </main>
