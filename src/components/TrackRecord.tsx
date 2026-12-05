@@ -171,7 +171,7 @@ export function TrackRecord({ onNavigate }: TrackRecordProps) {
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('/sponsors')}
+            onClick={() => onNavigate('/sponsor-us')}
             className="inline-flex items-center gap-2 rounded-sm bg-[#F3FBE6] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] transition-colors hover:bg-[#C7E9A5]"
           >
             <span>View Sponsorship Tiers</span>

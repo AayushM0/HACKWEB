@@ -1,0 +1,102 @@
+import { ArrowRight, Award, CheckCircle2, Sparkles } from 'lucide-react';
+import { CURRENT_SPONSORS, CURRENT_SPONSORS_INTRO } from '../data/hackathonData';
+import type { RoutePath } from './Navbar';
+
+interface SponsorsPageProps {
+  onNavigate: (path: RoutePath) => void;
+}
+
+export function SponsorsPage({ onNavigate }: SponsorsPageProps) {
+  return (
+    <div className="py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        {/* Editorial Header */}
+        <div className="mb-14 border-b border-[#1B3B1A]/15 pb-12">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#1B3B1A]/15 bg-[#ECE8DC]/80 px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-[#2E5D2C]">
+            <Sparkles className="h-3.5 w-3.5 text-[#5B8F43]" aria-hidden="true" />
+            <span>03 — Current Sponsors &amp; Partners</span>
+          </div>
+          <h1 className="font-display mb-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+            Backed by{' '}
+            <span className="italic text-[#2E5D2C]">industry &amp; developer</span>{' '}
+            partners.
+          </h1>
+          <p className="max-w-3xl text-base leading-relaxed text-[#4B644A] sm:text-lg">
+            {CURRENT_SPONSORS_INTRO}
+          </p>
+        </div>
+
+        {/* Sponsors Card Grid */}
+        <div className="mb-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {CURRENT_SPONSORS.map((sponsor) => (
+            <article
+              key={sponsor.id}
+              className="reveal-card group flex flex-col justify-between rounded-2xl border border-[#1B3B1A]/15 bg-white/85 p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B3B1A]/35 hover:shadow-xl hover:shadow-[#1B3B1A]/5"
+            >
+              <div>
+                {/* Top Row: Monogram + Status */}
+                <div className="mb-6 flex items-center justify-between gap-3">
+                  <div className="font-mono flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1B3B1A] text-sm font-bold text-[#F3FBE6] transition-transform duration-200 group-hover:scale-105">
+                    {sponsor.initials}
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1B3B1A]/15 bg-[#ECE8DC]/80 px-3 py-1 font-mono text-[11px] font-medium text-[#2E5D2C]">
+                    <CheckCircle2 className="h-3 w-3 text-[#5B8F43]" aria-hidden="true" />
+                    <span>{sponsor.status}</span>
+                  </span>
+                </div>
+
+                {/* Partner Name & Role */}
+                <h2 className="font-display mb-1 text-2xl font-semibold text-[#1B3B1A]">
+                  {sponsor.name}
+                </h2>
+                <p className="font-mono mb-4 text-xs font-medium uppercase tracking-wider text-[#5B8F43]">
+                  {sponsor.role}
+                </p>
+
+                {/* Highlight Pill (if any) */}
+                {sponsor.highlight && (
+                  <div className="mb-4 inline-flex items-center gap-1.5 rounded-lg bg-[#C7E9A5]/45 px-3 py-1.5 text-xs font-semibold text-[#1B3B1A]">
+                    <Award className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
+                    <span>{sponsor.highlight}</span>
+                  </div>
+                )}
+
+                {/* Description */}
+                <p className="text-sm leading-relaxed text-[#4B644A]">
+                  {sponsor.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Ongoing Discussions Callout -> Links to /sponsor-us */}
+        <div className="reveal-card flex flex-col justify-between gap-6 rounded-2xl bg-[#1B3B1A] p-8 text-[#F3FBE6] sm:flex-row sm:items-center lg:p-10">
+          <div className="max-w-xl">
+            <p className="font-mono mb-2 text-xs uppercase tracking-widest text-[#8FCF6A]">
+              Sponsorships Open
+            </p>
+            <h2 className="font-display mb-2 text-2xl font-semibold sm:text-3xl">
+              Want to partner with Hack-O-Vation 2027?
+            </h2>
+            <p className="text-sm leading-relaxed text-[#C7E9A5]/90">
+              Sponsorship discussions with further partners are ongoing. Explore our
+              Title, Associate, Supporting, and custom partnership tiers.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('/sponsor-us')}
+            className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#F3FBE6] px-6 py-3.5 text-sm font-semibold text-[#1B3B1A] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C7E9A5] active:translate-y-0"
+          >
+            <span>Sponsor Us</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

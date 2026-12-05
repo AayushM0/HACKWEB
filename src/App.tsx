@@ -3,6 +3,7 @@ import { Navbar, type RoutePath } from './components/Navbar';
 import { HomePage } from './components/HomePage';
 import { AboutPillars } from './components/AboutPillars';
 import { TrackRecord } from './components/TrackRecord';
+import { SponsorsPage } from './components/SponsorsPage';
 import { Sponsorship } from './components/Sponsorship';
 import { RegisterPage } from './components/RegisterPage';
 import { ContactPage, Footer } from './components/ContactFooter';
@@ -12,17 +13,19 @@ const VALID_PATHS: RoutePath[] = [
   '/about',
   '/track-record',
   '/sponsors',
+  '/sponsor-us',
   '/register',
   '/contact',
 ];
 
 const PAGE_TITLES: Record<RoutePath, string> = {
-  '/': 'Hack-O-Vation 2027 — GFG Campus Body, IIIT Kota',
-  '/about': 'About & Pillars · Hack-O-Vation 2027 — IIIT Kota',
-  '/track-record': 'Hack-O-Vation 1.0 · GFG Campus Body, IIIT Kota',
-  '/sponsors': 'Sponsorship & Partners · Hack-O-Vation 2027 — IIIT Kota',
-  '/register': 'Register · Hack-O-Vation 2027 — IIIT Kota',
-  '/contact': 'Contact & Organizing Team · Hack-O-Vation 2027 — IIIT Kota',
+  '/': 'Hack-O-Vation 2027 | GFG IIIT Kota',
+  '/about': 'About | Hack-O-Vation 2027',
+  '/track-record': 'Hack-O-Vation 1.0 | GFG IIIT Kota',
+  '/sponsors': 'Sponsors | Hack-O-Vation 2027',
+  '/sponsor-us': 'Sponsor Us | Hack-O-Vation 2027',
+  '/register': 'Register | Hack-O-Vation 2027',
+  '/contact': 'Contact | Hack-O-Vation 2027',
 };
 
 function normalizePath(pathname: string): RoutePath {
@@ -118,7 +121,8 @@ export function App() {
           {currentPath === '/' && <HomePage onNavigate={navigate} />}
           {currentPath === '/about' && <AboutPillars onNavigate={navigate} />}
           {currentPath === '/track-record' && <TrackRecord onNavigate={navigate} />}
-          {currentPath === '/sponsors' && <Sponsorship />}
+          {currentPath === '/sponsors' && <SponsorsPage onNavigate={navigate} />}
+          {currentPath === '/sponsor-us' && <Sponsorship />}
           {currentPath === '/register' && <RegisterPage />}
           {currentPath === '/contact' && <ContactPage />}
         </div>

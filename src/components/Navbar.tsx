@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type RoutePath = '/' | '/about' | '/track-record' | '/sponsors' | '/register' | '/contact';
+export type RoutePath = '/' | '/about' | '/track-record' | '/sponsors' | '/sponsor-us' | '/register' | '/contact';
 
 interface NavbarProps {
   currentPath: RoutePath;
@@ -102,9 +102,14 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           {/* Right: Sponsor Us text link + Solid Register CTA */}
           <div className="flex items-center gap-4">
             <a
-              href="/sponsors"
-              onClick={(e) => handleLinkClick(e, '/sponsors')}
-              className="hidden text-sm font-medium text-[#C7E9A5]/85 transition-colors duration-200 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A] sm:inline-block"
+              href="/sponsor-us"
+              onClick={(e) => handleLinkClick(e, '/sponsor-us')}
+              aria-current={currentPath === '/sponsor-us' ? 'page' : undefined}
+              className={`hidden text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A] sm:inline-block ${
+                currentPath === '/sponsor-us'
+                  ? 'font-semibold text-[#F3FBE6]'
+                  : 'font-medium text-[#C7E9A5]/85 hover:text-[#F3FBE6]'
+              }`}
             >
               Sponsor Us
             </a>

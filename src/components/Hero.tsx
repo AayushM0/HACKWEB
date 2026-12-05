@@ -373,7 +373,7 @@ export function Hero({ onNavigate }: HeroProps) {
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('/sponsors')}
+            onClick={() => onNavigate('/sponsor-us')}
             className="inline-flex items-center gap-2 rounded-full border border-[#F3FBE6]/40 bg-[#1B3B1A] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#F3FBE6] shadow-md shadow-[#1B3B1A]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E5D2C] active:translate-y-0"
           >
             <span>Sponsor Us</span>

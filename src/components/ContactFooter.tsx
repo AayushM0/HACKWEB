@@ -164,6 +164,13 @@ export function Footer({ onNavigate }: FooterProps) {
             Sponsors
           </a>
           <a
+            href="/sponsor-us"
+            onClick={(e) => handleNav(e, '/sponsor-us')}
+            className="hover:text-[#1B3B1A]"
+          >
+            Sponsor Us
+          </a>
+          <a
             href="/register"
             onClick={(e) => handleNav(e, '/register')}
             className="hover:text-[#1B3B1A]"
