@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Mail, Phone, Users } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, MapPin, Users } from 'lucide-react';
 import { CAMPUS_MANTRIS, EVENT_INFO, PR_LEAD, PR_TEAM } from '../data/hackathonData';
+import { MemberFlipCard } from './MemberFlipCard';
 import { BlurFadeIn, ContainerTextFlip } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
@@ -9,159 +10,152 @@ interface FooterProps {
 }
 
 export function ContactPage() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(EVENT_INFO.chapterEmail);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <div className="py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="mb-14 max-w-2xl border-b border-[#1B3B1A]/15 pb-12">
-          <BlurFadeIn as="p" delay={0} className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
-            04 — Next Steps
-          </BlurFadeIn>
-          <BlurFadeIn as="h1" delay={80} className="font-display mb-4 text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
-            Let&apos;s{' '}
-            <span className="italic text-[#2E5D2C]">Collaborate.</span>
-          </BlurFadeIn>
-          <BlurFadeIn as="p" delay={140} className="text-base leading-relaxed text-[#4B644A] sm:text-lg">
-            Partner with us to support innovation, creativity, and the next generation of
-            developers at IIIT Kota.
-          </BlurFadeIn>
+        {/* Full-Width Balanced Editorial Header */}
+        <div className="mb-12 flex flex-col justify-between gap-8 border-b border-[#1B3B1A]/15 pb-12 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <BlurFadeIn as="p" delay={0} className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
+              04 — Next Steps
+            </BlurFadeIn>
+            <BlurFadeIn as="h1" delay={80} className="font-display mb-4 text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+              Let&apos;s{' '}
+              <span className="italic text-[#2E5D2C]">Collaborate.</span>
+            </BlurFadeIn>
+            <BlurFadeIn as="p" delay={140} className="text-base leading-relaxed text-[#4B644A] sm:text-lg">
+              Partner with us to support innovation, creativity, and the next generation of
+              developers at IIIT Kota.
+            </BlurFadeIn>
+          </div>
+
+          <div className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#1B3B1A]/15 bg-[#ECE8DC]/80 px-4 py-2 font-mono text-xs font-medium text-[#1B3B1A]">
+            <MapPin className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
+            <span>{EVENT_INFO.institute}</span>
+          </div>
         </div>
 
-        {/* Chapter Email Banner */}
-        <div className="mb-10 flex flex-col justify-between gap-4 border border-[#1B3B1A] bg-[#1B3B1A] p-7 text-[#F3FBE6] md:flex-row md:items-center">
+        {/* Elevated Official Chapter Email Card */}
+        <div className="mb-14 flex flex-col justify-between gap-6 rounded-2xl border border-[#2E5D2C]/40 bg-gradient-to-br from-[#1B3B1A] to-[#244a23] p-7 text-[#F3FBE6] shadow-xl shadow-[#1B3B1A]/15 md:flex-row md:items-center lg:p-8">
           <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#2E5D2C] text-[#C7E9A5]">
-              <Mail className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#8FCF6A]">
+            <i className="ri-mail-line text-3xl text-[#8FCF6A]" aria-hidden="true" />
+            <div className="border-l border-[#C7E9A5]/20 pl-4">
+              <p className="font-mono mb-1 text-[11px] font-semibold uppercase tracking-widest text-[#8FCF6A]">
                 Official Chapter Email
               </p>
               <a
                 href={`mailto:${EVENT_INFO.chapterEmail}`}
-                className="font-sans text-base font-bold text-[#F3FBE6] transition-colors hover:text-[#C7E9A5] sm:text-lg"
+                className="font-display text-lg font-semibold text-[#F3FBE6] transition-colors hover:text-[#C7E9A5] sm:text-2xl"
               >
                 {EVENT_INFO.chapterEmail}
               </a>
             </div>
           </div>
-          <span className="font-mono text-xs text-[#C7E9A5]/80">
-            {EVENT_INFO.institute}
-          </span>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#C7E9A5]/25 bg-[#2E5D2C]/60 px-4 py-2.5 font-mono text-xs font-semibold text-[#F3FBE6] transition-colors hover:bg-[#2E5D2C]"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[#8FCF6A]" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5 text-[#8FCF6A]" aria-hidden="true" />
+                  <span>Copy Email</span>
+                </>
+              )}
+            </button>
+            <a
+              href={`mailto:${EVENT_INFO.chapterEmail}?subject=Hack-O-Vation%202027%20Collaboration`}
+              className="group inline-flex items-center gap-2 rounded-xl bg-[#F3FBE6] px-5 py-2.5 text-xs font-semibold text-[#1B3B1A] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C7E9A5]"
+            >
+              <span>Send Email</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
         </div>
 
-        {/* Campus Mantris & PR Team */}
-        <div className="grid grid-cols-1 gap-px border border-[#1B3B1A]/15 bg-[#1B3B1A]/15 lg:grid-cols-2">
-          <div className="bg-[#F7F5EE] p-7">
-            <div className="mb-6 flex items-center gap-2 text-[#2E5D2C]">
-              <Users className="h-4 w-4" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider">
-                Campus Mantris
+        {/* Campus Mantris & PR Team — 3D Flip Cards */}
+        <div className="space-y-14">
+          <div>
+            <div className="mb-6 flex items-center justify-between border-b border-[#1B3B1A]/12 pb-3">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECE8DC] text-[#1B3B1A]">
+                  <Users className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-[#1B3B1A] sm:text-3xl">
+                  Campus Mantris
+                </h2>
+              </div>
+              <span className="font-mono text-xs font-medium text-[#4B644A]">
+                Chapter Leads
               </span>
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {CAMPUS_MANTRIS.map((person) => (
-                <div
+                <MemberFlipCard
                   key={person.name}
-                  className="flex flex-col justify-between border border-[#1B3B1A]/12 bg-[#ECE8DC]/50 p-5 transition-colors duration-200 hover:border-[#1B3B1A]/35 hover:bg-[#ECE8DC]/85"
-                >
-                  <div>
-                    <h2 className="font-display text-lg font-semibold text-[#1B3B1A]">
-                      {person.name}
-                    </h2>
-                    <p className="font-mono mb-3 text-xs text-[#2E5D2C]">{person.role}</p>
-                    <div className="space-y-1.5 text-xs text-[#4B644A]">
-                      <a
-                        href={`tel:${person.phone}`}
-                        className="flex items-center gap-2 hover:text-[#1B3B1A]"
-                      >
-                        <Phone className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
-                        <span>{person.phone}</span>
-                      </a>
-                      <a
-                        href={`mailto:${person.email}`}
-                        className="flex items-center gap-2 break-all hover:text-[#1B3B1A]"
-                      >
-                        <Mail className="h-3.5 w-3.5 shrink-0 text-[#2E5D2C]" aria-hidden="true" />
-                        <span>{person.email}</span>
-                      </a>
-                    </div>
-                  </div>
-
-                  <a
-                    href={`mailto:${person.email}?subject=Hack-O-Vation%202027%20Inquiry`}
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#1B3B1A] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#F3FBE6] transition-colors hover:bg-[#2E5D2C]"
-                  >
-                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Contact</span>
-                  </a>
-                </div>
+                  name={person.name}
+                  role={person.role}
+                  phone={person.phone}
+                  email={person.email}
+                  accent
+                />
               ))}
             </div>
           </div>
 
-          <div className="bg-[#F7F5EE] p-7">
-            <div className="mb-6 flex items-center gap-2 text-[#2E5D2C]">
-              <Users className="h-4 w-4" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider">
-                PR Team
+          <div>
+            <div className="mb-6 flex items-center justify-between border-b border-[#1B3B1A]/12 pb-3">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECE8DC] text-[#1B3B1A]">
+                  <Users className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-[#1B3B1A] sm:text-3xl">
+                  PR Team
+                </h2>
+              </div>
+              <span className="font-mono text-xs font-medium text-[#4B644A]">
+                Outreach &amp; Partnerships
               </span>
             </div>
 
-            {/* PR Lead Card */}
-            <div className="mb-4 flex flex-col justify-between gap-3 border border-[#1B3B1A]/20 bg-[#ECE8DC]/80 p-5 transition-colors duration-200 hover:border-[#1B3B1A]/40 sm:flex-row sm:items-center">
-              <div>
-                <h2 className="font-display text-lg font-semibold text-[#1B3B1A]">
-                  {PR_LEAD.name}
-                </h2>
-                <p className="font-mono text-xs font-medium text-[#2E5D2C]">
-                  {PR_LEAD.role}
-                </p>
-              </div>
-              <div className="flex flex-col gap-1.5 sm:items-end">
-                <a
-                  href={`tel:${PR_LEAD.phone.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#1B3B1A] hover:text-[#2E5D2C]"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
-                  <span>{PR_LEAD.phone}</span>
-                </a>
-                <a
-                  href={`mailto:${PR_LEAD.email}`}
-                  className="inline-flex items-center gap-2 font-mono text-xs text-[#4B644A] hover:text-[#1B3B1A]"
-                >
-                  <Mail className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
-                  <span>{PR_LEAD.email}</span>
-                </a>
-              </div>
+            {/* PR Lead Flip Card */}
+            <div className="mb-6 max-w-md">
+              <MemberFlipCard
+                name={PR_LEAD.name}
+                role={PR_LEAD.role}
+                phone={PR_LEAD.phone}
+                email={PR_LEAD.email}
+                accent
+              />
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {PR_TEAM.map((person) => (
-                <div
+                <MemberFlipCard
                   key={person.name}
-                  className="border border-[#1B3B1A]/12 bg-[#ECE8DC]/50 p-5 transition-colors duration-200 hover:border-[#1B3B1A]/35 hover:bg-[#ECE8DC]/85"
-                >
-                  <h2 className="font-display text-lg font-semibold text-[#1B3B1A]">
-                    {person.name}
-                  </h2>
-                  <p className="font-mono mb-3 text-xs text-[#2E5D2C]">{person.role}</p>
-                  <div className="space-y-1.5 text-xs text-[#4B644A]">
-                    <a
-                      href={`tel:${person.phone}`}
-                      className="flex items-center gap-1.5 hover:text-[#1B3B1A]"
-                    >
-                      <Phone className="h-3 w-3 shrink-0 text-[#2E5D2C]" aria-hidden="true" />
-                      <span>{person.phone}</span>
-                    </a>
-                    <a
-                      href={`mailto:${person.email}`}
-                      className="flex items-center gap-1.5 break-all hover:text-[#1B3B1A]"
-                    >
-                      <Mail className="h-3 w-3 shrink-0 text-[#2E5D2C]" aria-hidden="true" />
-                      <span>{person.email}</span>
-                    </a>
-                  </div>
-                </div>
+                  name={person.name}
+                  role={person.role}
+                  phone={person.phone}
+                  email={person.email}
+                />
               ))}
             </div>
           </div>
