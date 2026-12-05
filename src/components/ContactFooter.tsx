@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { Mail, Phone, Users } from 'lucide-react';
 import { CAMPUS_MANTRIS, EVENT_INFO, PR_LEAD, PR_TEAM } from '../data/hackathonData';
-import { BlurFadeIn } from './TextAnimations';
+import { BlurFadeIn, ContainerTextFlip } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
 interface FooterProps {
@@ -162,17 +163,51 @@ export function ContactPage() {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
+  const [hovered, setHovered] = useState(false);
+
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: RoutePath) => {
     e.preventDefault();
     onNavigate(path);
   };
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
   return (
-    <footer className="relative overflow-hidden border-t border-[#C7E9A5]/15 bg-[#1B3B1A] text-[#F3FBE6]">
-      <div className="mx-auto max-w-6xl px-6 pt-16 pb-8 lg:px-8">
+    <footer
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="relative overflow-hidden border-t border-[#C7E9A5]/15 bg-[#1B3B1A] text-[#F3FBE6]"
+    >
+      {/* HeroHighlight Dot-Matrix Backdrop + Pointer Spotlight */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-25"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(199, 233, 165, 0.32) 1px, transparent 1px)',
+          backgroundSize: '18px 18px',
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: hovered ? 1 : 0,
+          background: `radial-gradient(280px circle at ${mousePos.x}px ${mousePos.y}px, rgba(143, 207, 106, 0.18), transparent 80%)`,
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6 pt-16 pb-10 lg:px-8">
         {/* Top Row: Brand Left + 4 Link Columns Right */}
         <div className="mb-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Brand Column */}
+          {/* Brand Column with ContainerTextFlip */}
           <div className="lg:col-span-4">
             <a
               href="/"
@@ -185,10 +220,22 @@ export function Footer({ onNavigate }: FooterProps) {
                 className="h-9 w-9 rounded-full border border-[#C7E9A5]/30 bg-white object-cover transition-transform duration-200 group-hover:scale-105"
               />
               <span className="font-sans text-lg font-bold tracking-tight text-[#F3FBE6]">
-                Hack-O-Vation 2027
+                Hack-O-Vation{' '}
+                <span className="font-display italic font-normal text-[#8FCF6A]">2027</span>
               </span>
             </a>
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#C7E9A5]/75">
+
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <ContainerTextFlip
+                words={[
+                  'Hack-O-Vation 2027',
+                  'GFG Campus Body',
+                  'IIIT Kota, Rajasthan',
+                ]}
+              />
+            </div>
+
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#C7E9A5]/75">
               © 2027 {EVENT_INFO.organizer}. All rights reserved.
             </p>
           </div>
@@ -196,32 +243,32 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* 4 Link Columns */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
             <div>
-              <h3 className="font-sans mb-4 text-sm font-semibold text-[#F3FBE6]">
+              <h3 className="font-mono mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8FCF6A]">
                 Pages
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/75">
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/80">
                 <li>
-                  <a href="/" onClick={(e) => handleNav(e, '/')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/" onClick={(e) => handleNav(e, '/')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     Home
                   </a>
                 </li>
                 <li>
-                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     About
                   </a>
                 </li>
                 <li>
-                  <a href="/track-record" onClick={(e) => handleNav(e, '/track-record')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/track-record" onClick={(e) => handleNav(e, '/track-record')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     Hack-O-Vation 1.0
                   </a>
                 </li>
                 <li>
-                  <a href="/sponsors" onClick={(e) => handleNav(e, '/sponsors')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/sponsors" onClick={(e) => handleNav(e, '/sponsors')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     Sponsors
                   </a>
                 </li>
                 <li>
-                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     Contact
                   </a>
                 </li>
@@ -229,27 +276,27 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div>
-              <h3 className="font-sans mb-4 text-sm font-semibold text-[#F3FBE6]">
+              <h3 className="font-mono mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8FCF6A]">
                 Participate
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/75">
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/80">
                 <li>
-                  <a href="/register" onClick={(e) => handleNav(e, '/register')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/register" onClick={(e) => handleNav(e, '/register')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     Register Team
                   </a>
                 </li>
                 <li>
-                  <a href="/sponsor-us" onClick={(e) => handleNav(e, '/sponsor-us')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/sponsor-us" onClick={(e) => handleNav(e, '/sponsor-us')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     Sponsor Us
                   </a>
                 </li>
                 <li>
-                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     Event Pillars
                   </a>
                 </li>
                 <li>
-                  <a href="/track-record" onClick={(e) => handleNav(e, '/track-record')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/track-record" onClick={(e) => handleNav(e, '/track-record')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     2026 Jury
                   </a>
                 </li>
@@ -257,22 +304,22 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div>
-              <h3 className="font-sans mb-4 text-sm font-semibold text-[#F3FBE6]">
+              <h3 className="font-mono mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8FCF6A]">
                 Campus Body
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/75">
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/80">
                 <li>
-                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     GFG IIIT Kota
                   </a>
                 </li>
                 <li>
-                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     Campus Mantris
                   </a>
                 </li>
                 <li>
-                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="transition-colors hover:text-[#F3FBE6]">
+                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     PR Team
                   </a>
                 </li>
@@ -280,14 +327,14 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div>
-              <h3 className="font-sans mb-4 text-sm font-semibold text-[#F3FBE6]">
+              <h3 className="font-mono mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8FCF6A]">
                 Connect
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/75">
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/80">
                 <li>
                   <a
                     href={`mailto:${EVENT_INFO.chapterEmail}`}
-                    className="transition-colors hover:text-[#F3FBE6]"
+                    className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]"
                   >
                     Chapter Email
                   </a>
@@ -295,7 +342,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <li>
                   <a
                     href="mailto:aayushmittal0813@gmail.com?subject=Hack-O-Vation%202027%20Sponsorship%20Inquiry"
-                    className="transition-colors hover:text-[#F3FBE6]"
+                    className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]"
                   >
                     Request Deck
                   </a>
@@ -303,7 +350,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <li>
                   <a
                     href="tel:+918882146731"
-                    className="transition-colors hover:text-[#F3FBE6]"
+                    className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]"
                   >
                     PR Lead
                   </a>
@@ -313,14 +360,14 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Giant Watermark Wordmark */}
+        {/* Single-line Giant Watermark Wordmark with HeroHighlight */}
         <div
           className="pointer-events-none select-none overflow-hidden pt-4 text-center"
           aria-hidden="true"
         >
-          <p className="font-sans bg-gradient-to-b from-[#C7E9A5]/18 to-[#C7E9A5]/3 bg-clip-text text-[clamp(3.2rem,13vw,10.5rem)] font-extrabold leading-[0.88] tracking-[-0.04em] text-transparent">
+          <span className="hero-highlight-text inline-block rounded-2xl px-6 py-2 font-sans whitespace-nowrap text-[clamp(2.2rem,8.6vw,7.6rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-[#F3FBE6]/85">
             Hack-O-Vation
-          </p>
+          </span>
         </div>
       </div>
     </footer>
