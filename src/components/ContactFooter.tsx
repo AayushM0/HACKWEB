@@ -1,12 +1,89 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, MapPin, Users } from 'lucide-react';
-import { CAMPUS_MANTRIS, EVENT_INFO, PR_LEAD, PR_TEAM } from '../data/hackathonData';
-import { MemberFlipCard } from './MemberFlipCard';
+import { ArrowUpRight, Check, Copy, Mail, MapPin, Phone, Users } from 'lucide-react';
+import {
+  CAMPUS_MANTRIS,
+  EVENT_INFO,
+  PR_LEAD,
+  PR_TEAM,
+  type ContactPerson,
+} from '../data/hackathonData';
 import { BlurFadeIn, ContainerTextFlip } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
 interface FooterProps {
   onNavigate: (path: RoutePath) => void;
+}
+
+function getInitials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
+
+function ContactCard({
+  person,
+  accent = false,
+}: {
+  person: ContactPerson;
+  accent?: boolean;
+}) {
+  const cleanPhone = person.phone.replace(/\s+/g, '');
+
+  return (
+    <article
+      className={`reveal-card group flex flex-col justify-between rounded-2xl border bg-white/85 p-7 transition-[transform,box-shadow,border-color,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#1B3B1A]/35 hover:bg-white hover:shadow-xl hover:shadow-[#1B3B1A]/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+        accent ? 'border-[#1B3B1A]/25' : 'border-[#1B3B1A]/15'
+      }`}
+    >
+      <div>
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <div className="font-mono flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1B3B1A] text-sm font-bold text-[#F3FBE6] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            {getInitials(person.name)}
+          </div>
+          <span className="rounded-full border border-[#1B3B1A]/15 bg-[#ECE8DC]/80 px-3 py-1 font-mono text-[11px] font-medium text-[#2E5D2C]">
+            {person.role}
+          </span>
+        </div>
+
+        <h3 className="font-display mb-5 text-2xl font-semibold tracking-tight text-[#1B3B1A]">
+          {person.name}
+        </h3>
+      </div>
+
+      <div className="space-y-1.5 border-t border-[#1B3B1A]/10 pt-4 text-xs text-[#4B644A]">
+        <a
+          href={`tel:${cleanPhone}`}
+          className="group/link flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition-colors duration-200 hover:bg-[#ECE8DC]/75 hover:text-[#1B3B1A]"
+        >
+          <span className="flex min-w-0 items-center gap-2.5">
+            <Phone className="h-3.5 w-3.5 shrink-0 text-[#2E5D2C]" aria-hidden="true" />
+            <span className="font-mono truncate">{person.phone}</span>
+          </span>
+          <ArrowUpRight
+            className="h-3.5 w-3.5 shrink-0 text-[#4B644A]/60 opacity-0 transition-all duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-[#1B3B1A] group-hover/link:opacity-100"
+            aria-hidden="true"
+          />
+        </a>
+
+        <a
+          href={`mailto:${person.email}`}
+          className="group/link flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition-colors duration-200 hover:bg-[#ECE8DC]/75 hover:text-[#1B3B1A]"
+        >
+          <span className="flex min-w-0 items-center gap-2.5">
+            <Mail className="h-3.5 w-3.5 shrink-0 text-[#2E5D2C]" aria-hidden="true" />
+            <span className="truncate">{person.email}</span>
+          </span>
+          <ArrowUpRight
+            className="h-3.5 w-3.5 shrink-0 text-[#4B644A]/60 opacity-0 transition-all duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-[#1B3B1A] group-hover/link:opacity-100"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+    </article>
+  );
 }
 
 export function ContactPage() {
@@ -91,7 +168,7 @@ export function ContactPage() {
           </div>
         </div>
 
-        {/* Campus Mantris & PR Team — 3D Flip Cards */}
+        {/* Campus Mantris & PR Team */}
         <div className="space-y-14">
           <div>
             <div className="mb-6 flex items-center justify-between border-b border-[#1B3B1A]/12 pb-3">
@@ -109,14 +186,7 @@ export function ContactPage() {
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {CAMPUS_MANTRIS.map((person) => (
-                <MemberFlipCard
-                  key={person.name}
-                  name={person.name}
-                  role={person.role}
-                  phone={person.phone}
-                  email={person.email}
-                  accent
-                />
+                <ContactCard key={person.name} person={person} accent />
               ))}
             </div>
           </div>
@@ -136,26 +206,14 @@ export function ContactPage() {
               </span>
             </div>
 
-            {/* PR Lead Flip Card */}
+            {/* PR Lead Card */}
             <div className="mb-6 max-w-md">
-              <MemberFlipCard
-                name={PR_LEAD.name}
-                role={PR_LEAD.role}
-                phone={PR_LEAD.phone}
-                email={PR_LEAD.email}
-                accent
-              />
+              <ContactCard person={PR_LEAD} accent />
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {PR_TEAM.map((person) => (
-                <MemberFlipCard
-                  key={person.name}
-                  name={person.name}
-                  role={person.role}
-                  phone={person.phone}
-                  email={person.email}
-                />
+                <ContactCard key={person.name} person={person} />
               ))}
             </div>
           </div>
