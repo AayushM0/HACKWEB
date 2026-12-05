@@ -254,15 +254,17 @@ export interface CurrentSponsor {
 export const CURRENT_SPONSORS_INTRO =
   'Hack-O-Vation 2027 is the second edition of the 30-hour offline hackathon hosted by the GeeksforGeeks Campus Body at IIIT Kota, scheduled for January 2027. Our first edition drew a footfall of 250+ participants, with 61+ teams in the grand finale.';
 
+const SPONSOR_DESCRIPTION =
+  'Partnered with us for this edition of Hack-O-Vation through their generous in-kind sponsorship and support. We appreciate their contribution towards making the event a success.';
+
 export const CURRENT_SPONSORS: CurrentSponsor[] = [
   {
     id: 'elevenlabs',
     name: 'ElevenLabs',
     initials: 'EL',
-    role: 'Confirmed Sponsor',
+    role: 'Prizes & Participant Benefits Partner',
     status: 'Confirmed · Nov 2026',
-    description:
-      'Confirmed sponsor. Sponsorship confirmed by email in November 2026.',
+    description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'give-my-certificate',
@@ -271,8 +273,7 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
     role: 'Certificate Partner',
     status: 'Activation in Progress',
     highlight: 'Rs 1.5 Lakh (USD 2,000) Platform Credits',
-    description:
-      'Certificate partner. Rs 1.5 lakh (USD 2,000) in platform credits for participant and winner certificates. Activation in progress.',
+    description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'eventopia',
@@ -280,8 +281,7 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
     initials: 'EV',
     role: 'Official Media Partner',
     status: 'Confirmed · 30 Nov 2026',
-    description:
-      'Official Media Partner. Partnership confirmed on 30 November 2026; the media partnership MoU is being finalised.',
+    description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'fueler',
@@ -290,24 +290,23 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
     role: 'Prizes & Participant Benefits Partner',
     status: 'MoU Being Finalised',
     highlight: 'Fueler Premium + USD 800 Digital Bundle',
-    description:
-      'Prizes and participant benefits partner. Fueler Premium for winners, a USD 800 digital bundle for participants, and hiring opportunities shared with students. MoU being finalised.',
+    description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'codecrafters',
     name: 'CodeCrafters',
     initials: 'CC',
-    role: 'Confirmed Sponsor',
+    role: 'Prizes & Participant Benefits Partner',
     status: 'Confirmed',
-    description: 'Confirmed sponsor for this edition.',
+    description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'sublime-text',
     name: 'Sublime Text',
     initials: 'ST',
-    role: 'Confirmed Sponsor',
+    role: 'Prizes & Participant Benefits Partner',
     status: 'Confirmed',
-    description: 'Confirmed sponsor for this edition.',
+    description: SPONSOR_DESCRIPTION,
   },
 ];
 
