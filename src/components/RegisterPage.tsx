@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, CheckCircle2, GraduationCap, MapPin, Users } from 'lucide-react';
+import { ArrowRight, Calendar, CheckCircle2, GraduationCap, Mail, MapPin, Users } from 'lucide-react';
 import { useState } from 'react';
 import { EVENT_INFO } from '../data/hackathonData';
 
@@ -11,8 +11,27 @@ export function RegisterPage() {
   const [teamSize, setTeamSize] = useState<'3' | '4'>('4');
   const [track, setTrack] = useState<'open' | 'first-year'>('open');
 
+  const buildMailtoHref = () => {
+    const trackLabel = track === 'first-year' ? 'First-Year Track' : 'Open Track';
+    const subject = `Hack-O-Vation 2027 Pre-Registration: ${teamName}`;
+    const body = [
+      'Hack-O-Vation 2027 — Team Pre-Registration',
+      '-----------------------------------------',
+      `Team Name: ${teamName}`,
+      `Team Leader: ${leaderName}`,
+      `Leader Email: ${email}`,
+      `College / Institute: ${institute}`,
+      `Team Size: ${teamSize} Members`,
+      `Category: ${trackLabel}`,
+    ].join('\n');
+
+    return `mailto:aayushmittal0813@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const mailtoUrl = buildMailtoHref();
+    window.location.href = mailtoUrl;
     setSubmitted(true);
   };
 
@@ -72,16 +91,25 @@ export function RegisterPage() {
                   Official Round 1 problem statements and submission links will be sent to{' '}
                   <span className="font-mono text-[#1B3B1A]">{email}</span>.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setTeamName('');
-                  }}
-                  className="inline-flex items-center gap-2 rounded-sm border border-[#1B3B1A]/25 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] transition-colors hover:bg-[#ECE8DC]"
-                >
-                  Register another team
-                </button>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={buildMailtoHref()}
+                    className="inline-flex items-center gap-2 rounded-sm bg-[#1B3B1A] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F3FBE6] transition-colors hover:bg-[#2E5D2C]"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Open Email Draft</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setTeamName('');
+                    }}
+                    className="inline-flex items-center gap-2 rounded-sm border border-[#1B3B1A]/25 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] transition-colors hover:bg-[#ECE8DC]"
+                  >
+                    Register another team
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">

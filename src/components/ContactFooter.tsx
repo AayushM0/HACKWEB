@@ -60,28 +60,38 @@ export function ContactPage() {
               {CAMPUS_MANTRIS.map((person) => (
                 <div
                   key={person.name}
-                  className="border border-[#1B3B1A]/12 bg-[#ECE8DC]/50 p-5 transition-colors duration-200 hover:border-[#1B3B1A]/35 hover:bg-[#ECE8DC]/85"
+                  className="flex flex-col justify-between border border-[#1B3B1A]/12 bg-[#ECE8DC]/50 p-5 transition-colors duration-200 hover:border-[#1B3B1A]/35 hover:bg-[#ECE8DC]/85"
                 >
-                  <h2 className="font-display text-lg font-semibold text-[#1B3B1A]">
-                    {person.name}
-                  </h2>
-                  <p className="font-mono mb-3 text-xs text-[#2E5D2C]">{person.role}</p>
-                  <div className="space-y-1.5 text-xs text-[#4B644A]">
-                    <a
-                      href={`tel:${person.phone}`}
-                      className="flex items-center gap-2 hover:text-[#1B3B1A]"
-                    >
-                      <Phone className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
-                      <span>{person.phone}</span>
-                    </a>
-                    <a
-                      href={`mailto:${person.email}`}
-                      className="flex items-center gap-2 break-all hover:text-[#1B3B1A]"
-                    >
-                      <Mail className="h-3.5 w-3.5 shrink-0 text-[#2E5D2C]" aria-hidden="true" />
-                      <span>{person.email}</span>
-                    </a>
+                  <div>
+                    <h2 className="font-display text-lg font-semibold text-[#1B3B1A]">
+                      {person.name}
+                    </h2>
+                    <p className="font-mono mb-3 text-xs text-[#2E5D2C]">{person.role}</p>
+                    <div className="space-y-1.5 text-xs text-[#4B644A]">
+                      <a
+                        href={`tel:${person.phone}`}
+                        className="flex items-center gap-2 hover:text-[#1B3B1A]"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
+                        <span>{person.phone}</span>
+                      </a>
+                      <a
+                        href={`mailto:${person.email}`}
+                        className="flex items-center gap-2 break-all hover:text-[#1B3B1A]"
+                      >
+                        <Mail className="h-3.5 w-3.5 shrink-0 text-[#2E5D2C]" aria-hidden="true" />
+                        <span>{person.email}</span>
+                      </a>
+                    </div>
                   </div>
+
+                  <a
+                    href={`mailto:${person.email}?subject=Hack-O-Vation%202027%20Inquiry`}
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#1B3B1A] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#F3FBE6] transition-colors hover:bg-[#2E5D2C]"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Contact</span>
+                  </a>
                 </div>
               ))}
             </div>
