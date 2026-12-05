@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { MovingBorderLink } from './MovingBorder';
+import { UiverseRegisterLink } from './UiverseRegisterButton';
 
 export type RoutePath = '/' | '/about' | '/track-record' | '/sponsors' | '/sponsor-us' | '/register' | '/contact';
 
@@ -102,31 +103,27 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             })}
           </nav>
 
-          {/* Right: Sponsor Us text link + Solid Register CTA */}
-          <div className="flex items-center gap-4">
-            <a
+          {/* Right: MovingBorder Sponsor Us + Uiverse Register CTA */}
+          <div className="flex items-center gap-3">
+            <MovingBorderLink
               href="/sponsor-us"
               onClick={(e) => handleLinkClick(e, '/sponsor-us')}
               aria-current={currentPath === '/sponsor-us' ? 'page' : undefined}
-              className={`hidden text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A] sm:inline-block ${
-                currentPath === '/sponsor-us'
-                  ? 'font-semibold text-[#F3FBE6]'
-                  : 'font-medium text-[#C7E9A5]/85 hover:text-[#F3FBE6]'
-              }`}
+              borderClassName="bg-[conic-gradient(from_0deg,transparent_60%,#8FCF6A_82%,#F3FBE6_94%,transparent_100%)]"
+              innerClassName="bg-[#2E5D2C] text-[#F3FBE6] hover:bg-[#C7E9A5] hover:text-[#1B3B1A]"
+              className="hidden sm:inline-flex"
             >
               Sponsor Us
-            </a>
+            </MovingBorderLink>
 
-            <MovingBorderLink
+            <UiverseRegisterLink
               href="/register"
               onClick={(e) => handleLinkClick(e, '/register')}
               aria-current={currentPath === '/register' ? 'page' : undefined}
-              borderClassName="bg-[conic-gradient(from_0deg,transparent_60%,#8FCF6A_82%,#5B8F43_92%,transparent_100%)]"
-              innerClassName="bg-[#F3FBE6] text-[#1B3B1A] hover:bg-[#C7E9A5]"
               className="hidden sm:inline-flex"
             >
               Register
-            </MovingBorderLink>
+            </UiverseRegisterLink>
 
             <button
               type="button"

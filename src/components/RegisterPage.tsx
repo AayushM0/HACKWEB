@@ -1,7 +1,7 @@
-import { ArrowRight, Calendar, CheckCircle2, GraduationCap, Loader2, Mail, MapPin, Users } from 'lucide-react';
+import { Calendar, CheckCircle2, GraduationCap, Mail, MapPin, Users } from 'lucide-react';
 import { useState } from 'react';
 import { EVENT_INFO } from '../data/hackathonData';
-import { MovingBorderButton } from './MovingBorder';
+import { UiverseRegisterButton } from './UiverseRegisterButton';
 import { BlurFadeIn } from './TextAnimations';
 
 export function RegisterPage() {
@@ -303,28 +303,13 @@ export function RegisterPage() {
                   </div>
                 )}
 
-                <MovingBorderButton
+                <UiverseRegisterButton
                   type="submit"
                   disabled={isSending}
                   className="w-full"
-                  borderClassName="bg-[conic-gradient(from_0deg,transparent_60%,#8FCF6A_82%,#F3FBE6_94%,transparent_100%)]"
-                  innerClassName="bg-[#1B3B1A] text-[#F3FBE6] hover:bg-[#2E5D2C]"
                 >
-                  {isSending ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      <span>Sending Pre-Registration...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Submit Pre-Registration</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
-                </MovingBorderButton>
+                  {isSending ? 'Sending Pre-Registration...' : 'Register Now'}
+                </UiverseRegisterButton>
               </form>
             )}
           </div>
