@@ -244,9 +244,9 @@ export const SUPPORT_WAYS = [
 export interface CurrentSponsor {
   id: string;
   name: string;
-  initials: string;
+  logo: string;
+  website: string;
   role: string;
-  status: string;
   highlight?: string;
   description: string;
 }
@@ -261,51 +261,51 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
   {
     id: 'elevenlabs',
     name: 'ElevenLabs',
-    initials: 'EL',
+    logo: '/sponsors/elevenlabs.svg',
+    website: 'https://elevenlabs.io',
     role: 'Prizes & Participant Benefits Partner',
-    status: 'Confirmed · Nov 2026',
     description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'give-my-certificate',
     name: 'Give My Certificate',
-    initials: 'GMC',
+    logo: '/sponsors/give-my-certificate.png',
+    website: 'https://givemycertificate.com',
     role: 'Certificate Partner',
-    status: 'Activation in Progress',
     highlight: 'Rs 1.5 Lakh (USD 2,000) Platform Credits',
     description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'eventopia',
     name: 'Eventopia',
-    initials: 'EV',
+    logo: '/sponsors/eventopia.png',
+    website: 'https://eventopia.in',
     role: 'Official Media Partner',
-    status: 'Confirmed · 30 Nov 2026',
     description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'fueler',
     name: 'Fueler',
-    initials: 'FL',
+    logo: '/sponsors/fueler.png',
+    website: 'https://fueler.io',
     role: 'Prizes & Participant Benefits Partner',
-    status: 'MoU Being Finalised',
     highlight: 'Fueler Premium + USD 800 Digital Bundle',
     description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'codecrafters',
     name: 'CodeCrafters',
-    initials: 'CC',
+    logo: '/sponsors/codecrafters.svg',
+    website: 'https://codecrafters.io',
     role: 'Prizes & Participant Benefits Partner',
-    status: 'Confirmed',
     description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'sublime-text',
     name: 'Sublime Text',
-    initials: 'ST',
+    logo: '/sponsors/sublime-text.svg',
+    website: 'https://www.sublimetext.com',
     role: 'Prizes & Participant Benefits Partner',
-    status: 'Confirmed',
     description: SPONSOR_DESCRIPTION,
   },
 ];

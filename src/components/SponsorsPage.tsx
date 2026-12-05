@@ -1,4 +1,4 @@
-import { ArrowRight, Award, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, Sparkles } from 'lucide-react';
 import { CURRENT_SPONSORS, CURRENT_SPONSORS_INTRO } from '../data/hackathonData';
 import type { RoutePath } from './Navbar';
 
@@ -34,15 +34,25 @@ export function SponsorsPage({ onNavigate }: SponsorsPageProps) {
               className="reveal-card group flex flex-col justify-between rounded-2xl border border-[#1B3B1A]/15 bg-white/85 p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B3B1A]/35 hover:shadow-xl hover:shadow-[#1B3B1A]/5"
             >
               <div>
-                {/* Top Row: Monogram + Status */}
-                <div className="mb-6 flex items-center justify-between gap-3">
-                  <div className="font-mono flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1B3B1A] text-sm font-bold text-[#F3FBE6] transition-transform duration-200 group-hover:scale-105">
-                    {sponsor.initials}
+                {/* Top Row: Official Partner Logo + External Link */}
+                <div className="mb-6 flex items-start justify-between gap-3">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#1B3B1A]/15 bg-white p-2.5 shadow-sm transition-transform duration-200 group-hover:scale-105">
+                    <img
+                      src={sponsor.logo}
+                      alt={`${sponsor.name} logo`}
+                      className="h-full w-full object-contain"
+                      loading="lazy"
+                    />
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1B3B1A]/15 bg-[#ECE8DC]/80 px-3 py-1 font-mono text-[11px] font-medium text-[#2E5D2C]">
-                    <CheckCircle2 className="h-3 w-3 text-[#5B8F43]" aria-hidden="true" />
-                    <span>{sponsor.status}</span>
-                  </span>
+                  <a
+                    href={sponsor.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${sponsor.name} website`}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1B3B1A]/12 bg-[#F7F5EE] text-[#2E5D2C] transition-colors hover:bg-[#1B3B1A] hover:text-[#F3FBE6]"
+                  >
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
                 </div>
 
                 {/* Partner Name & Role */}
