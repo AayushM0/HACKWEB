@@ -329,6 +329,7 @@ export const PR_LEAD = {
   name: 'Anshika Bisht',
   role: 'PR Lead',
   phone: '+91 8882146731',
+  email: '2024kucp1133@iiitkota.ac.in',
 };
 
 export const PR_TEAM: ContactPerson[] = [

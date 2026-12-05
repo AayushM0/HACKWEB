@@ -110,10 +110,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     </p>
                   </div>
 
-                  <div className="mt-8 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] group-hover:text-[#2E5D2C]">
+                  <div className="mt-8 inline-flex w-fit items-center gap-2 border-b-2 border-[#1B3B1A]/35 pb-1 font-sans text-sm font-bold tracking-tight text-[#1B3B1A] transition-colors duration-200 group-hover:border-[#2E5D2C] group-hover:text-[#2E5D2C]">
                     <span>{card.cta}</span>
                     <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5"
                       aria-hidden="true"
                     />
                   </div>

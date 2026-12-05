@@ -117,13 +117,22 @@ export function ContactPage() {
                   {PR_LEAD.role}
                 </p>
               </div>
-              <a
-                href={`tel:${PR_LEAD.phone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#1B3B1A] hover:text-[#2E5D2C]"
-              >
-                <Phone className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
-                <span>{PR_LEAD.phone}</span>
-              </a>
+              <div className="flex flex-col gap-1.5 sm:items-end">
+                <a
+                  href={`tel:${PR_LEAD.phone.replace(/\s+/g, '')}`}
+                  className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#1B3B1A] hover:text-[#2E5D2C]"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
+                  <span>{PR_LEAD.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${PR_LEAD.email}`}
+                  className="inline-flex items-center gap-2 font-mono text-xs text-[#4B644A] hover:text-[#1B3B1A]"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
+                  <span>{PR_LEAD.email}</span>
+                </a>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -253,10 +262,10 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* 4 Link Columns */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
             <div>
-              <h3 className="font-mono mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8FCF6A]">
+              <h3 className="font-display mb-4 text-lg font-semibold tracking-tight text-[#8FCF6A]">
                 Pages
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/80">
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/90">
                 <li>
                   <a href="/" onClick={(e) => handleNav(e, '/')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     Home
@@ -286,10 +295,10 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div>
-              <h3 className="font-mono mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8FCF6A]">
+              <h3 className="font-display mb-4 text-lg font-semibold tracking-tight text-[#8FCF6A]">
                 Participate
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/80">
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/90">
                 <li>
                   <a href="/register" onClick={(e) => handleNav(e, '/register')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     Register Team
@@ -314,10 +323,10 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div>
-              <h3 className="font-mono mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8FCF6A]">
+              <h3 className="font-display mb-4 text-lg font-semibold tracking-tight text-[#8FCF6A]">
                 Campus Body
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/80">
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/90">
                 <li>
                   <a href="/about" onClick={(e) => handleNav(e, '/about')} className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6]">
                     GFG IIIT Kota
@@ -337,10 +346,10 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div>
-              <h3 className="font-mono mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8FCF6A]">
+              <h3 className="font-display mb-4 text-lg font-semibold tracking-tight text-[#8FCF6A]">
                 Connect
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/80">
+              <ul className="space-y-2.5 text-sm text-[#C7E9A5]/90">
                 <li>
                   <a
                     href={`mailto:${EVENT_INFO.chapterEmail}`}
