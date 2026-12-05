@@ -1,0 +1,121 @@
+import { ArrowRight } from 'lucide-react';
+import { EVENT_INFO } from '../data/hackathonData';
+import { Hero } from './Hero';
+import type { RoutePath } from './Navbar';
+
+interface HomePageProps {
+  onNavigate: (path: RoutePath) => void;
+}
+
+const SNAPSHOT = [
+  { label: 'When', value: 'January 2027 (Tentative)' },
+  { label: 'Where', value: 'IIIT Kota Campus, Rajasthan' },
+  { label: 'Format', value: '30-Hr Offline · 3–4 Members' },
+  { label: 'Eligibility', value: 'Inter-College + First-Year Track' },
+];
+
+const PAGE_PREVIEWS: {
+  index: string;
+  title: string;
+  summary: string;
+  cta: string;
+  path: RoutePath;
+}[] = [
+  {
+    index: '01',
+    title: 'About & 6 Pillars',
+    summary:
+      'How GFG Campus Body IIIT Kota runs Hack-O-Vation with expert mentorship, mid-evaluations, and surprise twists.',
+    cta: 'Read About Event',
+    path: '/about',
+  },
+  {
+    index: '02',
+    title: '2026 Track Record',
+    summary:
+      '250+ participants, 61+ prototypes, ₹1.5L+ prize pool, and an esteemed jury from Google and Microsoft.',
+    cta: 'View 2026 Impact',
+    path: '/track-record',
+  },
+  {
+    index: '03',
+    title: 'Sponsorship & Partners',
+    summary:
+      'Explore Title, Associate, and Supporting Partner opportunities to connect with student builders across campuses.',
+    cta: 'Explore Partnerships',
+    path: '/sponsors',
+  },
+];
+
+export function HomePage({ onNavigate }: HomePageProps) {
+  return (
+    <>
+      <Hero onNavigate={onNavigate} />
+
+      {/* Hairline Event Snapshot Strip */}
+      <section className="border-b border-[#1B3B1A]/15 bg-[#ECE8DC]/55">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#1B3B1A]/15 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          {SNAPSHOT.map((item) => (
+            <div key={item.label} className="px-6 py-8 lg:px-8">
+              <p className="font-mono mb-2 text-[11px] font-medium uppercase tracking-widest text-[#4B644A]">
+                {item.label}
+              </p>
+              <p className="font-sans text-sm font-semibold text-[#1B3B1A] sm:text-base">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Editorial Overview & Hairline Grid */}
+      <section className="py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <div className="mb-14 max-w-2xl">
+            <p className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
+              {EVENT_INFO.organizer}
+            </p>
+            <h2 className="font-display mb-5 text-3xl font-semibold tracking-[-0.02em] text-[#1B3B1A] sm:text-5xl">
+              Flagship 30-hour offline hackathon at{' '}
+              <span className="italic text-[#2E5D2C]">IIIT Kota.</span>
+            </h2>
+            <p className="text-base leading-relaxed text-[#4B644A]">
+              {EVENT_INFO.aboutEvent}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-px border border-[#1B3B1A]/15 bg-[#1B3B1A]/15 md:grid-cols-3">
+            {PAGE_PREVIEWS.map((card) => (
+              <button
+                key={card.path}
+                type="button"
+                onClick={() => onNavigate(card.path)}
+                className="reveal-card group flex flex-col justify-between bg-[#F7F5EE] p-8 text-left transition-colors duration-200 hover:bg-[#ECE8DC]/75 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1B3B1A]"
+              >
+                <div>
+                  <span className="font-mono mb-6 inline-block text-xs font-medium text-[#5B8F43]">
+                    {card.index}
+                  </span>
+                  <h3 className="font-display mb-3 text-2xl font-semibold tracking-tight text-[#1B3B1A]">
+                    {card.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#4B644A]">
+                    {card.summary}
+                  </p>
+                </div>
+
+                <div className="mt-8 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] group-hover:text-[#2E5D2C]">
+                  <span>{card.cta}</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

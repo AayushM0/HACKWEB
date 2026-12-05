@@ -1,0 +1,121 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Navbar, type RoutePath } from './components/Navbar';
+import { HomePage } from './components/HomePage';
+import { AboutPillars } from './components/AboutPillars';
+import { TrackRecord } from './components/TrackRecord';
+import { Sponsorship } from './components/Sponsorship';
+import { ContactPage, Footer } from './components/ContactFooter';
+
+const VALID_PATHS: RoutePath[] = ['/', '/about', '/track-record', '/sponsors', '/contact'];
+
+const PAGE_TITLES: Record<RoutePath, string> = {
+  '/': 'Hack-O-Vation 2027 — GFG Campus Body, IIIT Kota',
+  '/about': 'About & Pillars · Hack-O-Vation 2027 — IIIT Kota',
+  '/track-record': '2026 Track Record · Hack-O-Vation 2027 — IIIT Kota',
+  '/sponsors': 'Sponsorship & Partners · Hack-O-Vation 2027 — IIIT Kota',
+  '/contact': 'Contact & Organizing Team · Hack-O-Vation 2027 — IIIT Kota',
+};
+
+function normalizePath(pathname: string): RoutePath {
+  return VALID_PATHS.includes(pathname as RoutePath) ? (pathname as RoutePath) : '/';
+}
+
+export function App() {
+  const [currentPath, setCurrentPath] = useState<RoutePath>(() =>
+    normalizePath(window.location.pathname)
+  );
+  const mainRef = useRef<HTMLElement>(null);
+
+  // Sync dynamic <title> tag per route
+  useEffect(() => {
+    document.title = PAGE_TITLES[currentPath];
+  }, [currentPath]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigate = useCallback(
+    (path: RoutePath) => {
+      if (path === currentPath) return;
+
+      const update = () => {
+        window.history.pushState({}, '', path);
+        setCurrentPath(path);
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      };
+
+      if (document.startViewTransition) {
+        const transition = document.startViewTransition(update);
+        transition.finished.finally(() => {
+          mainRef.current?.focus({ preventScroll: true });
+        });
+      } else {
+        update();
+        mainRef.current?.focus({ preventScroll: true });
+      }
+    },
+    [currentPath]
+  );
+
+  // IntersectionObserver fallback for scroll-driven card reveals
+  useEffect(() => {
+    const supportsScrollTimeline = CSS.supports(
+      '(animation-timeline: view()) and (animation-range: entry)'
+    );
+    const prefersNoMotion = window.matchMedia(
+      '(prefers-reduced-motion: no-preference)'
+    ).matches;
+
+    if (supportsScrollTimeline || !prefersNoMotion) {
+      return;
+    }
+
+    const cards = document.querySelectorAll<HTMLElement>('.reveal-card');
+    cards.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 0.45s ease-out, transform 0.45s ease-out';
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const target = entry.target as HTMLElement;
+            target.style.opacity = '1';
+            target.style.transform = 'translateY(0)';
+            observer.unobserve(target);
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    cards.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, [currentPath]);
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#F7F5EE] text-[#1B3B1A]">
+      <Navbar currentPath={currentPath} onNavigate={navigate} />
+      <main ref={mainRef} tabIndex={-1} className="page-shell flex-1 outline-none">
+        <div key={currentPath} className={!document.startViewTransition ? 'route-enter' : ''}>
+          {currentPath === '/' && <HomePage onNavigate={navigate} />}
+          {currentPath === '/about' && <AboutPillars onNavigate={navigate} />}
+          {currentPath === '/track-record' && <TrackRecord onNavigate={navigate} />}
+          {currentPath === '/sponsors' && <Sponsorship />}
+          {currentPath === '/contact' && <ContactPage />}
+        </div>
+      </main>
+      <Footer onNavigate={navigate} />
+    </div>
+  );
+}
+
+export default App;
