@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import { Navbar, type RoutePath } from './components/Navbar';
 import { HomePage } from './components/HomePage';
 import { AboutPillars } from './components/AboutPillars';
@@ -37,10 +39,37 @@ export function App() {
     normalizePath(window.location.pathname)
   );
   const mainRef = useRef<HTMLElement>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
-  // Sync dynamic <title> tag per route
+  // Initialize Lenis smooth scrolling (disabled when user prefers reduced motion)
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const lenis = new Lenis({
+      lerp: 0.1,
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Recalculate Lenis bounds and sync dynamic <title> tag per route
   useEffect(() => {
     document.title = PAGE_TITLES[currentPath];
+    lenisRef.current?.resize();
   }, [currentPath]);
 
   useEffect(() => {
@@ -58,7 +87,11 @@ export function App() {
       const update = () => {
         window.history.pushState({}, '', path);
         setCurrentPath(path);
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { immediate: true });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }
       };
 
       if (document.startViewTransition) {
