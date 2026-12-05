@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Pause, Play } from 'lucide-react';
-import { GfgLogoMark, type RoutePath } from './Navbar';
+import type { RoutePath } from './Navbar';
 
 interface HeroProps {
   onNavigate: (path: RoutePath) => void;
@@ -316,14 +316,17 @@ export function Hero({ onNavigate }: HeroProps) {
         style={{
           transform: `translate3d(${(pendantX - 30).toFixed(2)}px, ${(pendantY - 30).toFixed(2)}px, 0) rotate(${((-angle * 180) / Math.PI).toFixed(2)}deg)`,
           touchAction: 'none',
-          backgroundColor: wipeTheme.badgeBg,
-          color: wipeTheme.badgeText,
         }}
-        className={`absolute left-0 top-0 z-30 flex h-[60px] w-[60px] items-center justify-center rounded-xl border border-[#8FCF6A]/45 shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3B1A] ${
+        className={`absolute left-0 top-0 z-30 flex h-[60px] w-[60px] items-center justify-center overflow-hidden rounded-full border-2 border-[#8FCF6A] bg-white p-0.5 shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3B1A] ${
           isDragging ? 'cursor-grabbing scale-110' : 'cursor-grab'
         }`}
       >
-        <GfgLogoMark className="h-5 w-9" />
+        <img
+          src="/gfg-logo.png"
+          alt=""
+          draggable={false}
+          className="h-full w-full rounded-full object-cover"
+        />
       </button>
 
       {/* CLEAN BOTTOM BAR */}

@@ -63,9 +63,11 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             onClick={(e) => handleLinkClick(e, '/')}
             className="group flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A]"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#2F8D46] transition-transform duration-200 group-hover:scale-105">
-              <GfgLogoMark className="h-4 w-6" />
-            </span>
+            <img
+              src="/gfg-logo.png"
+              alt="GeeksforGeeks"
+              className="h-9 w-9 rounded-full border border-[#C7E9A5]/30 bg-white object-cover transition-transform duration-200 group-hover:scale-105"
+            />
             <span className="font-sans text-sm font-bold tracking-tight text-[#F3FBE6] sm:text-base">
               Hack-O-Vation
             </span>
