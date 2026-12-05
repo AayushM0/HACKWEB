@@ -325,6 +325,12 @@ export const CAMPUS_MANTRIS: ContactPerson[] = [
   },
 ];
 
+export const PR_LEAD = {
+  name: 'Anshika Bisht',
+  role: 'PR Lead',
+  phone: '+91 8882146731',
+};
+
 export const PR_TEAM: ContactPerson[] = [
   {
     name: 'Vinayak',

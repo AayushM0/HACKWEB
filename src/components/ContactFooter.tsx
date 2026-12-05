@@ -1,5 +1,5 @@
 import { Mail, Phone, Users } from 'lucide-react';
-import { CAMPUS_MANTRIS, EVENT_INFO, PR_TEAM } from '../data/hackathonData';
+import { CAMPUS_MANTRIS, EVENT_INFO, PR_LEAD, PR_TEAM } from '../data/hackathonData';
 import type { RoutePath } from './Navbar';
 
 interface FooterProps {
@@ -104,6 +104,26 @@ export function ContactPage() {
                 PR Team
               </span>
             </div>
+
+            {/* PR Lead Card */}
+            <div className="mb-4 flex flex-col justify-between gap-3 border border-[#1B3B1A]/20 bg-[#ECE8DC]/80 p-5 transition-colors duration-200 hover:border-[#1B3B1A]/40 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="font-display text-lg font-semibold text-[#1B3B1A]">
+                  {PR_LEAD.name}
+                </h2>
+                <p className="font-mono text-xs font-medium text-[#2E5D2C]">
+                  {PR_LEAD.role}
+                </p>
+              </div>
+              <a
+                href={`tel:${PR_LEAD.phone.replace(/\s+/g, '')}`}
+                className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#1B3B1A] hover:text-[#2E5D2C]"
+              >
+                <Phone className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
+                <span>{PR_LEAD.phone}</span>
+              </a>
+            </div>
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {PR_TEAM.map((person) => (
                 <div
