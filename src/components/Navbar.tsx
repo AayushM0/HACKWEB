@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { MovingBorderLink } from './MovingBorder';
 
 export type RoutePath = '/' | '/about' | '/track-record' | '/sponsors' | '/sponsor-us' | '/register' | '/contact';
 
@@ -116,14 +117,16 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               Sponsor Us
             </a>
 
-            <a
+            <MovingBorderLink
               href="/register"
               onClick={(e) => handleLinkClick(e, '/register')}
               aria-current={currentPath === '/register' ? 'page' : undefined}
-              className="hidden items-center justify-center rounded-lg bg-[#F3FBE6] px-4 py-2 text-xs font-semibold text-[#1B3B1A] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C7E9A5] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A] sm:inline-flex"
+              borderClassName="bg-[conic-gradient(from_0deg,transparent_60%,#8FCF6A_82%,#5B8F43_92%,transparent_100%)]"
+              innerClassName="bg-[#F3FBE6] text-[#1B3B1A] hover:bg-[#C7E9A5]"
+              className="hidden sm:inline-flex"
             >
               Register
-            </a>
+            </MovingBorderLink>
 
             <button
               type="button"

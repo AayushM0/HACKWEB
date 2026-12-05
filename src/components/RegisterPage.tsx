@@ -1,6 +1,7 @@
 import { ArrowRight, Calendar, CheckCircle2, GraduationCap, Loader2, Mail, MapPin, Users } from 'lucide-react';
 import { useState } from 'react';
 import { EVENT_INFO } from '../data/hackathonData';
+import { MovingBorderButton } from './MovingBorder';
 import { BlurFadeIn } from './TextAnimations';
 
 export function RegisterPage() {
@@ -302,10 +303,12 @@ export function RegisterPage() {
                   </div>
                 )}
 
-                <button
+                <MovingBorderButton
                   type="submit"
                   disabled={isSending}
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#1B3B1A] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F3FBE6] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E5D2C] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="w-full"
+                  borderClassName="bg-[conic-gradient(from_0deg,transparent_60%,#8FCF6A_82%,#F3FBE6_94%,transparent_100%)]"
+                  innerClassName="bg-[#1B3B1A] text-[#F3FBE6] hover:bg-[#2E5D2C]"
                 >
                   {isSending ? (
                     <>
@@ -321,7 +324,7 @@ export function RegisterPage() {
                       />
                     </>
                   )}
-                </button>
+                </MovingBorderButton>
               </form>
             )}
           </div>

@@ -165,6 +165,8 @@ export function ContactPage() {
 export function Footer({ onNavigate }: FooterProps) {
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
   const [hovered, setHovered] = useState(false);
+  const [wordPos, setWordPos] = useState({ x: 0, y: 0 });
+  const [wordHovered, setWordHovered] = useState(false);
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: RoutePath) => {
     e.preventDefault();
@@ -174,6 +176,14 @@ export function Footer({ onNavigate }: FooterProps) {
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
+  const handleWordMove = (e: React.MouseEvent<HTMLSpanElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setWordPos({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     });
@@ -360,13 +370,27 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Single-line Giant Watermark Wordmark with HeroHighlight */}
+        {/* Single-line Giant Watermark Wordmark with localized text-only hover spotlight */}
         <div
-          className="pointer-events-none select-none overflow-hidden pt-4 text-center"
+          className="select-none overflow-hidden pt-4 text-center"
           aria-hidden="true"
         >
-          <span className="hero-highlight-text inline-block rounded-2xl px-6 py-2 font-sans whitespace-nowrap text-[clamp(2.2rem,8.6vw,7.6rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-[#F3FBE6]/85">
+          <span
+            onMouseMove={handleWordMove}
+            onMouseEnter={() => setWordHovered(true)}
+            onMouseLeave={() => setWordHovered(false)}
+            className="relative inline-block cursor-default font-sans whitespace-nowrap text-[clamp(2.2rem,8.6vw,7.6rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-[#C7E9A5]/20"
+          >
             Hack-O-Vation
+            <span
+              className="pointer-events-none absolute inset-0 bg-clip-text text-transparent transition-opacity duration-200"
+              style={{
+                opacity: wordHovered ? 1 : 0,
+                backgroundImage: `radial-gradient(150px circle at ${wordPos.x}px ${wordPos.y}px, #8FCF6A 0%, #F3FBE6 38%, transparent 72%)`,
+              }}
+            >
+              Hack-O-Vation
+            </span>
           </span>
         </div>
       </div>

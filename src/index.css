@@ -112,6 +112,20 @@
     animation: container-flip-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
+  /* Aceternity-inspired Moving Border Beam */
+  @keyframes moving-border-rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .moving-border-beam {
+    animation: moving-border-rotate 2.8s linear infinite;
+  }
+
   /* Aceternity-inspired Hero Highlight Sweep */
   @keyframes highlight-sweep {
     0% {
