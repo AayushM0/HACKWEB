@@ -1,9 +1,11 @@
-import { ArrowRight, Calendar, CheckCircle2, GraduationCap, Mail, MapPin, Users } from 'lucide-react';
+import { ArrowRight, Calendar, CheckCircle2, GraduationCap, Loader2, Mail, MapPin, Users } from 'lucide-react';
 import { useState } from 'react';
 import { EVENT_INFO } from '../data/hackathonData';
 
 export function RegisterPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [teamName, setTeamName] = useState('');
   const [leaderName, setLeaderName] = useState('');
   const [email, setEmail] = useState('');
@@ -28,11 +30,42 @@ export function RegisterPage() {
     return `mailto:aayushmittal0813@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoUrl = buildMailtoHref();
-    window.location.href = mailtoUrl;
-    setSubmitted(true);
+    setIsSending(true);
+    setSendError(null);
+
+    const trackLabel = track === 'first-year' ? 'First-Year Track' : 'Open Track';
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/aayushmittal0813@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `Hack-O-Vation 2027 Pre-Registration: ${teamName}`,
+          _template: 'table',
+          'Team Name': teamName,
+          'Team Leader': leaderName,
+          'Leader Email': email,
+          'College / Institute': institute,
+          'Team Size': `${teamSize} Members`,
+          Category: trackLabel,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send registration');
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSendError('Could not auto-send right now. Please use the email draft button below.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -255,15 +288,38 @@ export function RegisterPage() {
                   </div>
                 </div>
 
+                {sendError && (
+                  <div className="rounded-sm border border-[#1B3B1A]/25 bg-[#ECE8DC] p-4 text-xs text-[#1B3B1A]">
+                    <p className="mb-2 font-medium">{sendError}</p>
+                    <a
+                      href={buildMailtoHref()}
+                      className="inline-flex items-center gap-1.5 font-mono font-semibold underline"
+                    >
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Open Email Draft</span>
+                    </a>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#1B3B1A] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F3FBE6] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E5D2C] active:translate-y-0"
+                  disabled={isSending}
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#1B3B1A] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F3FBE6] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E5D2C] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <span>Submit Pre-Registration</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
+                  {isSending ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <span>Sending Pre-Registration...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Submit Pre-Registration</span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </>
+                  )}
                 </button>
               </form>
             )}
