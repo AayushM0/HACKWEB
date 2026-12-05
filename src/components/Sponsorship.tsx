@@ -15,6 +15,7 @@ import {
   SPONSOR_BENEFITS,
   SUPPORT_WAYS,
 } from '../data/hackathonData';
+import { CardHoverGrid } from './CardHoverEffect';
 import { BlurFadeIn } from './TextAnimations';
 
 const BENEFIT_ICONS = [
@@ -262,32 +263,31 @@ export function Sponsorship() {
               Tangible brand visibility, product adoption, and early campus talent access.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <CardHoverGrid className="grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {SPONSOR_BENEFITS.map((benefit, index) => {
               const Icon = BENEFIT_ICONS[index] ?? Eye;
               return (
-                <div
-                  key={benefit.number}
-                  className="reveal-card group rounded-2xl border border-[#1B3B1A]/15 bg-white/80 p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B3B1A]/35 hover:shadow-md"
-                >
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECE8DC] text-[#2E5D2C] transition-transform duration-200 group-hover:scale-105">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="font-mono text-xs font-medium text-[#5B8F43]">
-                      {benefit.number}
-                    </span>
+                <div key={benefit.number} data-hover-card="true" className="relative z-10 p-2">
+                  <div className="reveal-card group h-full rounded-2xl border border-[#1B3B1A]/15 bg-white/90 p-7 transition-colors duration-200 hover:border-[#1B3B1A]/35">
+                    <div className="mb-4 flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECE8DC] text-[#2E5D2C] transition-transform duration-200 group-hover:scale-105">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-xs font-medium text-[#5B8F43]">
+                        {benefit.number}
+                      </span>
+                    </div>
+                    <h3 className="font-display mb-1.5 text-xl font-semibold text-[#1B3B1A]">
+                      {benefit.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#4B644A]">
+                      {benefit.description}
+                    </p>
                   </div>
-                  <h3 className="font-display mb-1.5 text-xl font-semibold text-[#1B3B1A]">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#4B644A]">
-                    {benefit.description}
-                  </p>
                 </div>
               );
             })}
-          </div>
+          </CardHoverGrid>
         </div>
       </div>
     </div>

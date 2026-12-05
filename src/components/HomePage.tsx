@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { EVENT_INFO } from '../data/hackathonData';
 import { Hero } from './Hero';
+import { CardHoverGrid } from './CardHoverEffect';
 import { BlurFadeIn, FlipWords } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
@@ -89,36 +90,37 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </BlurFadeIn>
           </div>
 
-          <div className="grid grid-cols-1 gap-px border border-[#1B3B1A]/15 bg-[#1B3B1A]/15 md:grid-cols-3">
+          <CardHoverGrid className="grid-cols-1 gap-2 md:grid-cols-3">
             {PAGE_PREVIEWS.map((card) => (
-              <button
-                key={card.path}
-                type="button"
-                onClick={() => onNavigate(card.path)}
-                className="reveal-card group flex flex-col justify-between bg-[#F7F5EE] p-8 text-left transition-colors duration-200 hover:bg-[#ECE8DC]/75 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1B3B1A]"
-              >
-                <div>
-                  <span className="font-mono mb-6 inline-block text-xs font-medium text-[#5B8F43]">
-                    {card.index}
-                  </span>
-                  <h3 className="font-display mb-3 text-2xl font-semibold tracking-tight text-[#1B3B1A]">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#4B644A]">
-                    {card.summary}
-                  </p>
-                </div>
+              <div key={card.path} data-hover-card="true" className="relative z-10 p-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate(card.path)}
+                  className="reveal-card group flex h-full w-full flex-col justify-between rounded-2xl border border-[#1B3B1A]/15 bg-[#F7F5EE] p-7 text-left transition-colors duration-200 hover:border-[#1B3B1A]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B1A]"
+                >
+                  <div>
+                    <span className="font-mono mb-6 inline-block text-xs font-medium text-[#5B8F43]">
+                      {card.index}
+                    </span>
+                    <h3 className="font-display mb-3 text-2xl font-semibold tracking-tight text-[#1B3B1A]">
+                      {card.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#4B644A]">
+                      {card.summary}
+                    </p>
+                  </div>
 
-                <div className="mt-8 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] group-hover:text-[#2E5D2C]">
-                  <span>{card.cta}</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
-              </button>
+                  <div className="mt-8 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] group-hover:text-[#2E5D2C]">
+                    <span>{card.cta}</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </button>
+              </div>
             ))}
-          </div>
+          </CardHoverGrid>
         </div>
       </section>
     </>
