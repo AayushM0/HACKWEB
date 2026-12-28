@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Pause, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { RoutePath } from './Navbar';
 
 interface HeroProps {
@@ -68,7 +68,6 @@ export function Hero({ onNavigate }: HeroProps) {
   const [baseThemeIdx, setBaseThemeIdx] = useState(0);
   const [wipeThemeIdx, setWipeThemeIdx] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
   const [containerSize, setContainerSize] = useState({ width: 1200, height: 700 });
 
   // Physics + auto-cycle state in refs for 60fps loop
@@ -77,15 +76,10 @@ export function Hero({ onNavigate }: HeroProps) {
   const velocityRef = useRef(0);
   const throwBlendRef = useRef(0); // > 0 right after user throws, decays back to auto-swing
   const isDraggingRef = useRef(false);
-  const isPausedRef = useRef(false);
   const lastExtremeRef = useRef<'left' | 'right' | null>('left');
   const baseIdxRef = useRef(0);
   const wipeIdxRef = useRef(1);
   const lastPointerRef = useRef<{ angle: number; time: number } | null>(null);
-
-  useEffect(() => {
-    isPausedRef.current = isPaused;
-  }, [isPaused]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -107,8 +101,9 @@ export function Hero({ onNavigate }: HeroProps) {
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      angleRef.current = 0;
-      setAngle(0);
+      // Rest at full sweep so one slide is shown whole (0 would split the headline in half)
+      angleRef.current = SWEEP_AMPLITUDE;
+      setAngle(SWEEP_AMPLITUDE);
       return;
     }
 
@@ -119,7 +114,7 @@ export function Hero({ onNavigate }: HeroProps) {
       const dt = Math.min((now - lastTime) / 1000, 0.04);
       lastTime = now;
 
-      if (!isDraggingRef.current && !isPausedRef.current) {
+      if (!isDraggingRef.current) {
         if (throwBlendRef.current > 0.02) {
           // Damped free-swing after a user throw
           const accel = -14.0 * Math.sin(angleRef.current);
@@ -314,11 +309,11 @@ export function Hero({ onNavigate }: HeroProps) {
         onPointerCancel={handlePointerUp}
         aria-label="Interactive Hack-O-Vation GFG pendant. Grab and throw to wipe across the hero."
         style={{
-          transform: `translate3d(${(pendantX - 30).toFixed(2)}px, ${(pendantY - 30).toFixed(2)}px, 0) rotate(${((-angle * 180) / Math.PI).toFixed(2)}deg)`,
+          transform: `translate3d(${(pendantX - 30).toFixed(2)}px, ${(pendantY - 30).toFixed(2)}px, 0) rotate(${((-angle * 180) / Math.PI).toFixed(2)}deg) scale(${isDragging ? 1.1 : 1})`,
           touchAction: 'none',
         }}
         className={`absolute left-0 top-0 z-30 flex h-[60px] w-[60px] items-center justify-center overflow-hidden rounded-full border-2 border-[#8FCF6A] bg-white p-0.5 shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3B1A] ${
-          isDragging ? 'cursor-grabbing scale-110' : 'cursor-grab'
+          isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
         <img
@@ -330,43 +325,27 @@ export function Hero({ onNavigate }: HeroProps) {
       </button>
 
       {/* CLEAN BOTTOM BAR */}
-      <div className="relative z-30 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 pb-6 lg:px-8">
-        {/* Improvised Pendulum Control Pill */}
-        <div className="inline-flex items-center gap-1 rounded-full border border-[#1B3B1A]/25 bg-[#F7F5EE] p-1 shadow-md shadow-[#1B3B1A]/10">
-          <span className="inline-flex items-center gap-2 pl-3 pr-2 font-mono text-[11px] font-medium text-[#1B3B1A]">
-            <span
-              className={`h-2 w-2 rounded-full transition-colors duration-200 ${
-                isPaused ? 'bg-[#4B644A]/50' : 'bg-[#5B8F43] animate-pulse'
-              }`}
-              aria-hidden="true"
-            />
-            <span>Grab &amp; throw</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => setIsPaused((p) => !p)}
-            aria-label={isPaused ? 'Resume pendulum swing' : 'Pause pendulum swing'}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#1B3B1A] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#F3FBE6] transition-all duration-200 hover:bg-[#2E5D2C] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B1A]"
+      <div className="relative z-30 mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 pb-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 lg:px-8">
+        {/* Primary CTA */}
+        <button
+          type="button"
+          onClick={() => onNavigate('/register')}
+          className="group inline-flex w-full items-center justify-center gap-3 whitespace-nowrap rounded-full border-[1.5px] border-[#1B3B1A] bg-[#8FCF6A] py-2 pl-6 pr-2 font-sans text-sm font-bold text-[#1B3B1A] shadow-lg shadow-[#1B3B1A]/25 transition-[translate,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#C7E9A5] active:translate-y-0 active:shadow-md active:shadow-[#1B3B1A]/25 focus-visible:ring-4 focus-visible:ring-[#F7F5EE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3B1A] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
+        >
+          <span>Register Now</span>
+          <span
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1B3B1A] text-[#8FCF6A]"
+            aria-hidden="true"
           >
-            {isPaused ? (
-              <>
-                <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-                <span>Play</span>
-              </>
-            ) : (
-              <>
-                <Pause className="h-3 w-3 fill-current" aria-hidden="true" />
-                <span>Pause</span>
-              </>
-            )}
-          </button>
-        </div>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+          </span>
+        </button>
 
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => onNavigate('/about')}
-            className="group inline-flex items-center gap-2 rounded-full border border-[#1B3B1A]/25 bg-[#F7F5EE] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] shadow-md shadow-[#1B3B1A]/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ECE8DC] active:translate-y-0"
+            className="group inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#1B3B1A]/25 bg-[#F7F5EE] px-3 sm:flex-none sm:px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] shadow-md shadow-[#1B3B1A]/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ECE8DC] active:translate-y-0"
           >
             <span>Explore Event</span>
             <ArrowRight
@@ -377,7 +356,7 @@ export function Hero({ onNavigate }: HeroProps) {
           <button
             type="button"
             onClick={() => onNavigate('/sponsor-us')}
-            className="inline-flex items-center gap-2 rounded-full border border-[#F3FBE6]/40 bg-[#1B3B1A] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#F3FBE6] shadow-md shadow-[#1B3B1A]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E5D2C] active:translate-y-0"
+            className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#F3FBE6]/40 bg-[#1B3B1A] px-3 sm:flex-none sm:px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#F3FBE6] shadow-md shadow-[#1B3B1A]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E5D2C] active:translate-y-0"
           >
             <span>Sponsor Us</span>
           </button>

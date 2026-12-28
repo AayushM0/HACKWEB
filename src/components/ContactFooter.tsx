@@ -7,7 +7,7 @@ import {
   PR_TEAM,
   type ContactPerson,
 } from '../data/hackathonData';
-import { BlurFadeIn, ContainerTextFlip } from './TextAnimations';
+import { BlurFadeIn } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
 interface FooterProps {
@@ -278,7 +278,7 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="relative z-10 mx-auto max-w-6xl px-6 pt-16 pb-10 lg:px-8">
         {/* Top Row: Brand Left + 4 Link Columns Right */}
         <div className="mb-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Brand Column with ContainerTextFlip */}
+          {/* Brand Column */}
           <div className="lg:col-span-4">
             <a
               href="/"
@@ -296,17 +296,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </span>
             </a>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <ContainerTextFlip
-                words={[
-                  'Hack-O-Vation 2027',
-                  'GFG Campus Body',
-                  'IIIT Kota, Rajasthan',
-                ]}
-              />
-            </div>
-
-            <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#C7E9A5]/75">
+            <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#C7E9A5]/75">
               © 2027 {EVENT_INFO.organizer}. All rights reserved.
             </p>
           </div>

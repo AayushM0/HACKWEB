@@ -21,9 +21,9 @@ const VALID_PATHS: RoutePath[] = [
 ];
 
 const PAGE_TITLES: Record<RoutePath, string> = {
-  '/': 'Hack-O-Vation 2027 | GFG IIIT Kota',
+  '/': 'Hack-O-Vation 2027',
   '/about': 'About | Hack-O-Vation 2027',
-  '/track-record': 'Hack-O-Vation 1.0 | GFG IIIT Kota',
+  '/track-record': 'Hack-O-Vation 1.0',
   '/sponsors': 'Sponsors | Hack-O-Vation 2027',
   '/sponsor-us': 'Sponsor Us | Hack-O-Vation 2027',
   '/register': 'Register | Hack-O-Vation 2027',

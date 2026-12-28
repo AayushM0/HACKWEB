@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Calendar, GraduationCap, MapPin, Timer } from 'lucide-react';
 import { EVENT_INFO } from '../data/hackathonData';
 import { Hero } from './Hero';
 import { CardHoverGrid } from './CardHoverEffect';
@@ -10,10 +10,10 @@ interface HomePageProps {
 }
 
 const SNAPSHOT = [
-  { label: 'When', value: 'January 2027 (Tentative)' },
-  { label: 'Where', value: 'IIIT Kota Campus, Rajasthan' },
-  { label: 'Format', value: '30-Hr Offline · 3–4 Members' },
-  { label: 'Eligibility', value: 'Inter-College + First-Year Track' },
+  { icon: Calendar, label: 'When', value: 'January 2027', detail: 'Tentative dates' },
+  { icon: MapPin, label: 'Where', value: 'IIIT Kota', detail: 'Campus, Rajasthan' },
+  { icon: Timer, label: 'Format', value: '30 Hours', detail: 'Offline, teams of 3–4' },
+  { icon: GraduationCap, label: 'Eligibility', value: 'All Colleges', detail: 'With a first-year track' },
 ];
 
 const PAGE_PREVIEWS: {
@@ -54,20 +54,30 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <>
       <Hero onNavigate={onNavigate} />
 
-      {/* Hairline Event Snapshot Strip */}
-      <section className="border-b border-[#1B3B1A]/15 bg-[#ECE8DC]/55">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#1B3B1A]/15 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-          {SNAPSHOT.map((item) => (
-            <div key={item.label} className="px-6 py-8 lg:px-8">
-              <p className="font-mono mb-2 text-[11px] font-medium uppercase tracking-widest text-[#4B644A]">
-                {item.label}
-              </p>
-              <p className="font-sans text-sm font-semibold text-[#1B3B1A] sm:text-base">
-                {item.value}
-              </p>
+      {/* Editorial Event Info Band */}
+      <section aria-label="Event details" className="border-b border-[#1B3B1A]/15 bg-[#F7F5EE]">
+        <dl className="mx-auto grid max-w-6xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {SNAPSHOT.map(({ icon: Icon, label, value, detail }) => (
+            <div
+              key={label}
+              className="group relative border-[#1B3B1A]/15 py-6 pl-20 pr-6 transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] not-first:border-t after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-[#8FCF6A] after:transition-transform after:duration-250 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#C7E9A5]/25 hover:after:scale-x-100 motion-reduce:after:transition-none sm:px-6 sm:py-9 lg:px-8 sm:even:border-l sm:nth-2:border-t-0 lg:not-first:border-l lg:not-first:border-t-0"
+            >
+              <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#2E5D2C]">
+                <span
+                  className="absolute left-6 top-6 flex h-10 w-10 items-center justify-center rounded-xl bg-[#C7E9A5]/45 text-[#2E5D2C] transition-colors duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#1B3B1A] group-hover:text-[#8FCF6A] sm:static sm:mb-6"
+                  aria-hidden="true"
+                >
+                  <Icon className="h-5 w-5" strokeWidth={1.75} />
+                </span>
+                {label}
+              </dt>
+              <dd className="font-display mt-1.5 whitespace-nowrap text-[28px] font-semibold leading-tight tracking-[-0.025em] text-[#1B3B1A] lg:text-[32px] xl:text-[34px]">
+                {value}
+              </dd>
+              <dd className="mt-1.5 font-sans text-sm text-[#4B644A]">{detail}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
       {/* Editorial Overview & Hairline Grid */}

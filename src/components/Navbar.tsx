@@ -65,11 +65,18 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             onClick={(e) => handleLinkClick(e, '/')}
             className="group flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A]"
           >
-            <img
-              src="/gfg-logo.png"
-              alt="GeeksforGeeks"
-              className="h-9 w-9 rounded-full border border-[#C7E9A5]/30 bg-white object-cover transition-transform duration-200 group-hover:scale-105"
-            />
+            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#C7E9A5]/30 bg-white transition-[scale,background-color,border-color] duration-250 group-hover:scale-105 group-hover:border-[#8FCF6A] group-hover:bg-[#2E5D2C] group-focus-visible:border-[#8FCF6A] group-focus-visible:bg-[#2E5D2C] motion-reduce:group-hover:scale-100">
+              <img
+                src="/gfg-logo.png"
+                alt="GeeksforGeeks"
+                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-250 group-hover:opacity-0 group-focus-visible:opacity-0"
+              />
+              <img
+                src="/gfg-mark-white.png"
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-250 group-hover:opacity-100 group-focus-visible:opacity-100"
+              />
+            </span>
             <span className="font-sans text-sm font-bold tracking-tight text-[#F3FBE6] sm:text-base">
               Hack-O-Vation
             </span>
@@ -85,16 +92,16 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   href={item.path}
                   onClick={(e) => handleLinkClick(e, item.path)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`group relative py-1 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A] ${
+                  className={`nav-glow relative py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A] ${
                     isActive
                       ? 'font-semibold text-[#F3FBE6]'
-                      : 'font-medium text-[#C7E9A5]/80 hover:text-[#F3FBE6]'
+                      : 'font-medium text-[#C7E9A5]/80'
                   }`}
                 >
                   {item.label}
                   <span
                     className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-[#8FCF6A] transition-transform duration-200 ${
-                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
                     aria-hidden="true"
                   />
