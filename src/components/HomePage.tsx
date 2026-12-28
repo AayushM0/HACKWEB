@@ -1,8 +1,10 @@
+import type { ComponentProps } from 'react';
 import { ArrowRight, Calendar, GraduationCap, MapPin, Timer } from 'lucide-react';
 import { EVENT_INFO } from '../data/hackathonData';
 import { Hero } from './Hero';
 import { CardHoverGrid } from './CardHoverEffect';
-import { BlurFadeIn, FlipWords } from './TextAnimations';
+import { ChangingWord, MarkedText } from './HandMarks';
+import { BlurFadeIn } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
 interface HomePageProps {
@@ -14,6 +16,19 @@ const SNAPSHOT = [
   { icon: MapPin, label: 'Where', value: 'IIIT Kota', detail: 'Campus, Rajasthan' },
   { icon: Timer, label: 'Format', value: '30 Hours', detail: 'Offline, teams of 3–4' },
   { icon: GraduationCap, label: 'Eligibility', value: 'All Colleges', detail: 'With a first-year track' },
+];
+
+const INTRO_WORDS: ComponentProps<typeof ChangingWord>['words'] = [
+  { text: '30-hour offline', mark: 'ellipse' },
+  { text: 'inter-college', mark: 'double' },
+  { text: 'mentor-led', mark: 'wavy' },
+  { text: 'prototype-first', mark: 'hook' },
+];
+
+const INTRO_MARKS: ComponentProps<typeof MarkedText>['marks'] = [
+  { phrase: 'working prototype', mark: 'underline' },
+  { phrase: '30 hours', mark: 'ellipse' },
+  { phrase: 'first-year teams', mark: 'highlight' },
 ];
 
 const PAGE_PREVIEWS: {
@@ -81,22 +96,29 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Editorial Overview & Hairline Grid */}
-      <section className="py-20 lg:py-28">
+      <section className="pt-18 pb-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <div className="mb-14 max-w-2xl">
-            <BlurFadeIn as="p" delay={0} className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
+          <div className="mb-20 text-center">
+            <BlurFadeIn as="p" delay={0} className="font-mono mb-6 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
               {EVENT_INFO.organizer}
             </BlurFadeIn>
-            <BlurFadeIn as="h2" delay={80} className="font-display mb-5 text-3xl font-semibold tracking-[-0.02em] text-[#1B3B1A] sm:text-5xl">
-              Flagship{' '}
-              <FlipWords
-                words={['30-hour offline', 'inter-college', 'mentor-led', 'prototype-first']}
-                className="italic text-[#2E5D2C]"
-              />{' '}
-              hackathon at <span className="italic text-[#2E5D2C]">IIIT Kota.</span>
+            <BlurFadeIn as="h2" delay={80} className="font-display mb-8 text-[clamp(2rem,5vw,4rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-[#1B3B1A] lg:mb-10">
+              <span className="sr-only">
+                Flagship 30-hour offline, inter-college hackathon at IIIT Kota.
+              </span>
+              <span aria-hidden="true" className="block">
+                <span className="block">Flagship</span>
+                <ChangingWord
+                  words={INTRO_WORDS}
+                  className="text-[clamp(2.5rem,8.5vw,6.5rem)] italic text-[#2E5D2C]"
+                />
+                <span className="block">
+                  hackathon at <span className="whitespace-nowrap italic text-[#2E5D2C]">IIIT Kota.</span>
+                </span>
+              </span>
             </BlurFadeIn>
-            <BlurFadeIn as="p" delay={160} className="text-base leading-relaxed text-[#4B644A]">
-              {EVENT_INFO.aboutEvent}
+            <BlurFadeIn as="p" delay={160} className="mx-auto max-w-[46rem] text-balance text-[17px] leading-[1.75] text-[#4B644A] lg:text-xl lg:leading-[1.75]">
+              <MarkedText text={EVENT_INFO.aboutEvent} marks={INTRO_MARKS} />
             </BlurFadeIn>
           </div>
 

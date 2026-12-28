@@ -94,6 +94,43 @@
     animation: flip-word-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
+  /* Hand-drawn pen marks (HandMarks.tsx). With reduced motion none of this applies: marks show fully drawn. */
+  @keyframes hand-mark-draw {
+    0% {
+      opacity: 0;
+      stroke-dashoffset: 1.04;
+    }
+    3% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes hand-mark-swipe {
+    from {
+      clip-path: inset(-10px 110% -10px -10px);
+    }
+    to {
+      clip-path: inset(-10px -10px -10px -10px);
+    }
+  }
+
+  .hand-mark-wait {
+    opacity: 0;
+  }
+
+  .hand-mark-draw {
+    stroke-dasharray: 1.02 2;
+    animation: hand-mark-draw var(--mark-duration) cubic-bezier(0.3, 0.6, 0.3, 1) var(--mark-delay) both;
+  }
+
+  .hand-mark-swipe {
+    animation: hand-mark-swipe var(--mark-duration) cubic-bezier(0.3, 0.6, 0.3, 1) var(--mark-delay) both;
+  }
+
   /* Aceternity-inspired Moving Border Beam */
   @keyframes moving-border-rotate {
     from {

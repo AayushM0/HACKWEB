@@ -31,5 +31,6 @@ Instead of crowding everything onto one long page, content is organized into ded
 
 ## 5. Motion & Transition System
 - **Interactive Pendulum Swinging-Logo Wipe (Hero)**: Anchored at the bottom-center of the navbar, a grabbable logo pendant swings with damped pendulum physics. Its live rope angle drives a diagonal `clip-path: polygon(...)` wipe across two full-bleed typographic states, paired with a live 3-theme switcher and a primary `Register Now` button. With `prefers-reduced-motion`, the pendulum rests at full sweep so one slide is shown whole.
+- **Hand-Drawn Pen Marks (Home intro)**: `HandMarks.tsx` draws irregular meadow pen strokes and a sage marker swipe behind measured words; with `prefers-reduced-motion` they show fully drawn.
 - **View Transitions**: `document.startViewTransition()` wraps route changes and interactive tier selections.
 - **Scroll-Driven Reveals**: Native `animation-timeline: view()` with `IntersectionObserver` fallback.
