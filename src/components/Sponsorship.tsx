@@ -1,295 +1,209 @@
-import {
-  ArrowUpRight,
-  Check,
-  Cpu,
-  Eye,
-  HeartHandshake,
-  Mail,
-  Megaphone,
-  Plus,
-  ShieldCheck,
-  UserCheck,
-} from 'lucide-react';
-import {
-  EVENT_INFO,
-  SPONSOR_BENEFITS,
-  SUPPORT_WAYS,
-} from '../data/hackathonData';
-import { CardHoverGrid } from './CardHoverEffect';
+import { useRef, useState, type FormEvent } from 'react';
+import { Check, Mail } from 'lucide-react';
+import { EVENT_INFO, SPONSORSHIP_TIERS, SPONSOR_BENEFITS, SUPPORT_WAYS } from '../data/hackathonData';
+import { BackgroundWordmark } from './BackgroundWordmark';
+import { BrandPreview, type TierName } from './BrandPreview';
+import { PitchSurface } from './Pitch';
 import { BlurFadeIn } from './TextAnimations';
 
-const BENEFIT_ICONS = [
-  Eye,
-  ShieldCheck,
-  UserCheck,
-  Cpu,
-  Megaphone,
-  HeartHandshake,
-];
+const CUSTOM = 'Custom or in-kind support';
 
-interface TierCard {
-  name: string;
-  badge?: string;
-  tagline: string;
-  scopeLabel: string;
-  scopeSub: string;
-  featured: boolean;
-  ctaLabel: string;
-  features: string[];
-}
-
-const TIER_CARDS: TierCard[] = [
-  {
-    name: 'Supporting Partner',
-    tagline: 'Targeted community & track support for student builders.',
-    scopeLabel: 'Community',
-    scopeSub: 'Perks, kits & outreach',
-    featured: false,
-    ctaLabel: 'Partner as Supporting',
-    features: [
-      'Logo placement on website, certificates & banners',
-      'Support specific perks, participant kits, or fun challenges',
-      'Social media & event coverage mentions',
-      'Connect with top first-year & senior builders',
-    ],
-  },
-  {
-    name: 'Title Partner',
-    badge: 'Flagship Tier',
-    tagline: 'Headline ownership of Hack-O-Vation 2027 across all touchpoints.',
-    scopeLabel: 'Headline',
-    scopeSub: 'Co-branded flagship edition',
-    featured: true,
-    ctaLabel: 'Become Title Partner',
-    features: [
-      'Co-branded event title & main stage presence',
-      'Dedicated keynote during opening & closing ceremony',
-      'Custom sponsor problem statement & judging seat',
-      'Priority talent access, resume book & internship outreach',
-      'Prominent branding on posters, kits & digital campaigns',
-    ],
-  },
-  {
-    name: 'Associate Partner',
-    tagline: 'High-impact brand visibility & hands-on developer engagement.',
-    scopeLabel: 'Associate',
-    scopeSub: 'Workshops & mentorship',
-    featured: false,
-    ctaLabel: 'Partner as Associate',
-    features: [
-      'Prominent logo on all digital & print collateral',
-      'Dedicated API / SDK product showcase workshop',
-      'Mentorship & mid-evaluation panel participation',
-      'Direct campus recruiting & booth presence',
-    ],
-  },
-];
+const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B1A]';
+const CONTROL = `w-full rounded-md border border-[#1B3B1A]/40 bg-white px-3.5 py-2.5 text-base text-[#1B3B1A] sm:text-sm ${FOCUS}`;
+const HEADING = 'font-display text-3xl font-semibold tracking-[-0.02em] sm:text-4xl';
 
 export function Sponsorship() {
+  const [tier, setTier] = useState<TierName>(SPONSORSHIP_TIERS[0].tier);
+  const [custom, setCustom] = useState(false);
+  const [company, setCompany] = useState('');
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
+  const [opened, setOpened] = useState(false);
+  const enquiryRef = useRef<HTMLHeadingElement>(null);
+
+  const choice = custom ? CUSTOM : tier;
+  const chooseTier = (next: TierName) => {
+    setTier(next);
+    setCustom(false);
+  };
+
+  const enquire = (next: TierName | null) => {
+    if (next) chooseTier(next);
+    else setCustom(true);
+    enquiryRef.current?.focus({ preventScroll: true });
+    enquiryRef.current?.scrollIntoView({ block: 'start' });
+  };
+
+  const openEmail = (e: FormEvent) => {
+    e.preventDefault();
+    const subject = `${EVENT_INFO.fullTitle} sponsorship: ${choice}`;
+    const body = [`Company: ${company.trim()}`, `Contact: ${name.trim()}`, `Interested in: ${choice}`, '', message.trim()].join('\n');
+    const link = document.createElement('a');
+    link.href = `mailto:${EVENT_INFO.chapterEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    link.click();
+    setOpened(true);
+  };
+
   return (
-    <div className="py-16 lg:py-24">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        {/* Centered Editorial Header */}
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <BlurFadeIn as="p" delay={0} className="font-mono mb-3 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
-            03 — Partnership &amp; Looking Ahead
+    <>
+      <section className="relative isolate overflow-hidden pt-14 pb-16 lg:pt-20 lg:pb-24">
+        <BackgroundWordmark variant="tifo" className="items-start pt-6" />
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <BlurFadeIn as="h1" className="font-display mb-4 max-w-3xl text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+            Sponsor us: <span className="text-[#2E5D2C] italic">see your brand at the ground.</span>
           </BlurFadeIn>
-          <BlurFadeIn as="h1" delay={80} className="font-display mb-4 text-4xl font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
-            Partner With{' '}
-            <span className="italic text-[#2E5D2C]">Hack-O-Vation 2027.</span>
-          </BlurFadeIn>
-          <BlurFadeIn as="p" delay={140} className="text-base leading-relaxed text-[#4B644A] sm:text-lg">
+          <BlurFadeIn as="p" delay={80} className="mb-11 max-w-3xl text-base leading-relaxed text-[#4B644A] sm:text-lg">
             {EVENT_INFO.plans2027}
           </BlurFadeIn>
+          <h2 className="sr-only">Preview your brand</h2>
+          <BrandPreview tier={tier} onTierChange={chooseTier} company={company} onCompanyChange={setCompany} />
         </div>
+      </section>
 
-        {/* 3-Card Featured Tier Grid (Aceternity Featured + Enterprise Pattern) */}
-        <div className="mb-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
-          {TIER_CARDS.map((tier) => {
-            const mailHref = `mailto:aayushmittal0813@gmail.com?subject=${encodeURIComponent(
-              `Hack-O-Vation 2027 — ${tier.name} Inquiry`
-            )}`;
-
-            return (
-              <div
-                key={tier.name}
-                className={`reveal-card relative flex flex-col justify-between rounded-2xl p-8 transition-all duration-200 ${
-                  tier.featured
-                    ? 'border-2 border-[#2E5D2C] bg-[#1B3B1A] text-[#F3FBE6] shadow-2xl shadow-[#1B3B1A]/20 lg:-my-3'
-                    : 'border border-[#1B3B1A]/15 bg-white/85 text-[#1B3B1A] hover:-translate-y-0.5 hover:border-[#1B3B1A]/35 hover:shadow-lg hover:shadow-[#1B3B1A]/5'
+      <section aria-labelledby="tiers-title" className="mx-auto max-w-6xl px-6 pb-16 lg:px-8 lg:pb-24">
+        <h2 id="tiers-title" className={`${HEADING} mb-9 text-[#1B3B1A]`}>
+          What each tier includes
+        </h2>
+        <div className="grid gap-x-10 gap-y-12 lg:grid-cols-3">
+          {SPONSORSHIP_TIERS.map((item) => (
+            <div key={item.tier} className="flex flex-col border-t-[3px] border-double border-[#1B3B1A]/35 pt-5">
+              <h3 className="font-display text-2xl font-semibold text-[#1B3B1A]">{item.tier}</h3>
+              <p className="mt-1 mb-5 leading-relaxed text-[#4B644A]">{item.tagline}</p>
+              <ul className="mb-7 space-y-3">
+                {item.highlights.map((highlight) => (
+                  <li key={highlight} className="flex gap-2.5 text-[#1B3B1A]">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#2E5D2C]" aria-hidden="true" />
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={() => enquire(item.tier)}
+                className={`mt-auto w-full rounded-full border-2 border-[#1B3B1A] px-5 py-2.5 text-sm font-bold transition-colors duration-200 ${FOCUS} ${
+                  item.accent ? 'bg-[#1B3B1A] text-[#F3FBE6] hover:bg-[#2E5D2C]' : 'text-[#1B3B1A] hover:bg-[#E4F3D2]'
                 }`}
               >
-                <div>
-                  {/* Card Header */}
-                  <div className="mb-5 flex items-center justify-between gap-2">
-                    <h2 className="font-display text-2xl font-semibold">
-                      {tier.name}
-                    </h2>
-                    {tier.badge && (
-                      <span className="font-mono rounded-full bg-[#8FCF6A] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#1B3B1A]">
-                        {tier.badge}
-                      </span>
-                    )}
-                  </div>
-
-                  <p
-                    className={`mb-6 text-sm leading-relaxed ${
-                      tier.featured ? 'text-[#C7E9A5]/90' : 'text-[#4B644A]'
-                    }`}
-                  >
-                    {tier.tagline}
-                  </p>
-
-                  {/* Scope / Package Display */}
-                  <div className="mb-6">
-                    <div className="font-display text-3xl font-semibold tracking-tight tabular-nums">
-                      {tier.scopeLabel}
-                    </div>
-                    <p
-                      className={`font-mono mt-1 text-xs ${
-                        tier.featured ? 'text-[#8FCF6A]' : 'text-[#5B8F43]'
-                      }`}
-                    >
-                      {tier.scopeSub}
-                    </p>
-                  </div>
-
-                  {/* Full-width Tier CTA */}
-                  <a
-                    href={mailHref}
-                    className={`group inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 ${
-                      tier.featured
-                        ? 'bg-[#F3FBE6] text-[#1B3B1A] hover:bg-[#C7E9A5]'
-                        : 'bg-[#1B3B1A] text-[#F3FBE6] hover:bg-[#2E5D2C]'
-                    }`}
-                  >
-                    <span>{tier.ctaLabel}</span>
-                    <ArrowUpRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </a>
-
-                  {/* Divider with centered + badge */}
-                  <div className="relative my-7 flex items-center justify-center">
-                    <div
-                      className={`w-full border-t ${
-                        tier.featured ? 'border-[#C7E9A5]/20' : 'border-[#1B3B1A]/12'
-                      }`}
-                    />
-                    <span
-                      className={`absolute flex h-6 w-6 items-center justify-center rounded-full border ${
-                        tier.featured
-                          ? 'border-[#C7E9A5]/25 bg-[#1B3B1A] text-[#8FCF6A]'
-                          : 'border-[#1B3B1A]/15 bg-[#F7F5EE] text-[#2E5D2C]'
-                      }`}
-                      aria-hidden="true"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-
-                  {/* Checklist */}
-                  <ul className="space-y-3">
-                    {tier.features.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm">
-                        <Check
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            tier.featured ? 'text-[#8FCF6A]' : 'text-[#2E5D2C]'
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span
-                          className={
-                            tier.featured ? 'text-[#F3FBE6]/90' : 'text-[#1B3B1A]/90'
-                          }
-                        >
-                          {item}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Standalone Full-Width Enterprise / Custom Support Card */}
-        <div className="reveal-card mb-20 flex flex-col justify-between gap-8 rounded-2xl border border-[#1B3B1A]/15 bg-[#ECE8DC]/80 p-8 lg:flex-row lg:items-center lg:p-10">
-          <div className="max-w-2xl">
-            <p className="font-mono mb-2 text-xs font-semibold uppercase tracking-widest text-[#2E5D2C]">
-              Custom &amp; In-Kind Partnerships
-            </p>
-            <h2 className="font-display mb-2 text-2xl font-semibold text-[#1B3B1A] sm:text-3xl">
-              Tailored to your organization&apos;s goals
-            </h2>
-            <p className="mb-6 text-sm leading-relaxed text-[#4B644A]">
-              All contributions are utilized responsibly across event operations and
-              participant experience. Support us through any combination below:
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {SUPPORT_WAYS.map((way) => (
-                <span
-                  key={way.title}
-                  title={way.detail}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#1B3B1A]/15 bg-[#F7F5EE] px-3.5 py-1.5 text-xs font-medium text-[#1B3B1A]"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#5B8F43]" aria-hidden="true" />
-                  {way.title}
-                </span>
-              ))}
+                Enquire as {item.tier}
+              </button>
             </div>
-          </div>
-
-          <div className="shrink-0">
-            <a
-              href="mailto:aayushmittal0813@gmail.com?subject=Hack-O-Vation%202027%20Sponsorship%20Inquiry"
-              className="group inline-flex items-center gap-2.5 rounded-xl bg-[#1B3B1A] px-6 py-4 text-sm font-semibold text-[#F3FBE6] shadow-lg shadow-[#1B3B1A]/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2E5D2C] active:translate-y-0"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>Request Custom Deck</span>
-            </a>
-          </div>
+          ))}
         </div>
+      </section>
 
-        {/* What You Get — Clean Bento Cards */}
+      <section aria-labelledby="benefits-title" className="relative isolate overflow-hidden py-16 text-[#F3FBE6] lg:py-24">
+        <div className="absolute inset-0 -z-10">
+          <PitchSurface tone="forest" />
+        </div>
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <h2 id="benefits-title" className={`${HEADING} mb-9`}>
+            What you get as a sponsor
+          </h2>
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {SPONSOR_BENEFITS.map((benefit) => (
+              <div key={benefit.number} className="border-t border-[#F3FBE6]/50 pt-4">
+                <dt className="font-display mb-1.5 text-xl font-semibold">{benefit.title}</dt>
+                <dd className="leading-relaxed text-[#E4F3D2]">{benefit.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-14 px-6 py-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
         <div>
-          <div className="mb-8 max-w-2xl">
-            <h2 className="font-display mb-2 text-3xl font-semibold tracking-tight text-[#1B3B1A]">
-              What You Get
-            </h2>
-            <p className="text-sm text-[#4B644A] sm:text-base">
-              Tangible brand visibility, product adoption, and early campus talent access.
-            </p>
-          </div>
-          <CardHoverGrid className="grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {SPONSOR_BENEFITS.map((benefit, index) => {
-              const Icon = BENEFIT_ICONS[index] ?? Eye;
-              return (
-                <div key={benefit.number} data-hover-card="true" className="relative z-10 p-2">
-                  <div className="reveal-card group h-full rounded-2xl border border-[#1B3B1A]/15 bg-white/90 p-7 transition-colors duration-200 hover:border-[#1B3B1A]/35">
-                    <div className="mb-4 flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECE8DC] text-[#2E5D2C] transition-transform duration-200 group-hover:scale-105">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-xs font-medium text-[#5B8F43]">
-                        {benefit.number}
-                      </span>
-                    </div>
-                    <h3 className="font-display mb-1.5 text-xl font-semibold text-[#1B3B1A]">
-                      {benefit.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#4B644A]">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </CardHoverGrid>
+          <h2 className={`${HEADING} mb-3 text-[#1B3B1A]`}>Other ways to support</h2>
+          <p className="mb-6 leading-relaxed text-[#4B644A]">
+            All contributions are utilized responsibly across event operations and participant experience. Support us through any combination below.
+          </p>
+          <dl className="mb-6 border-y border-[#1B3B1A]/25">
+            {SUPPORT_WAYS.map((way) => (
+              <div key={way.title} className="border-[#1B3B1A]/15 py-3 not-last:border-b">
+                <dt className="font-semibold text-[#1B3B1A]">{way.title}</dt>
+                <dd className="text-[#4B644A]">{way.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <button
+            type="button"
+            onClick={() => enquire(null)}
+            className={`rounded font-bold text-[#1B3B1A] underline decoration-[#8FCF6A] decoration-2 underline-offset-4 hover:decoration-[#2E5D2C] ${FOCUS}`}
+          >
+            Enquire about custom or in-kind support
+          </button>
         </div>
-      </div>
-    </div>
+
+        <form onSubmit={openEmail}>
+          <h2 ref={enquiryRef} tabIndex={-1} className={`${HEADING} mb-3 scroll-mt-28 text-[#1B3B1A] outline-none`}>
+            Send an enquiry
+          </h2>
+          <p className="mb-6 leading-relaxed text-[#4B644A]">This opens your own email app with the details filled in. You press send there.</p>
+          <div className="space-y-5 text-sm font-semibold text-[#1B3B1A]">
+            <label className="block">
+              <span className="mb-1.5 block">Interested in</span>
+              <select
+                value={choice}
+                onChange={(e) => (e.target.value === CUSTOM ? setCustom(true) : chooseTier(e.target.value))}
+                className={CONTROL}
+              >
+                {SPONSORSHIP_TIERS.map((item) => (
+                  <option key={item.tier}>{item.tier}</option>
+                ))}
+                <option>{CUSTOM}</option>
+              </select>
+            </label>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-1.5 block">Company</span>
+                <input
+                  type="text"
+                  required
+                  pattern=".*\S.*"
+                  title="Enter your company name"
+                  maxLength={40}
+                  autoComplete="organization"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  className={CONTROL}
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block">Your name</span>
+                <input
+                  type="text"
+                  required
+                  pattern=".*\S.*"
+                  title="Enter your name"
+                  maxLength={100}
+                  autoComplete="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className={CONTROL}
+                />
+              </label>
+            </div>
+            <label className="block">
+              <span className="mb-1.5 block">Message (optional)</span>
+              {/* Kept short because some email apps cut off long pre-filled messages */}
+              <textarea rows={5} maxLength={800} value={message} onChange={(e) => setMessage(e.target.value)} className={`${CONTROL} resize-y font-normal`} />
+            </label>
+          </div>
+          <button
+            type="submit"
+            className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B3B1A] px-6 py-3 text-sm font-bold text-[#F3FBE6] transition-colors duration-200 hover:bg-[#2E5D2C] sm:w-auto ${FOCUS}`}
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            Open in email app
+          </button>
+          <p role="status" className="mt-4 min-h-12 text-sm leading-relaxed text-[#1B3B1A]">
+            {opened && (
+              <>
+                <strong>Your enquiry is not sent yet.</strong> Press send in your email app. If no app opened, write to {EVENT_INFO.chapterEmail}.
+              </>
+            )}
+          </p>
+        </form>
+      </section>
+    </>
   );
 }

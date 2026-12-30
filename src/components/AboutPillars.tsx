@@ -1,351 +1,198 @@
-import {
-  ArrowRight,
-  CheckCircle2,
-  Code2,
-  Globe2,
-  Lightbulb,
-  Presentation,
-  Terminal,
-  Zap,
-} from 'lucide-react';
+import { useState, type CSSProperties } from 'react';
 import { EVENT_INFO, PILLARS } from '../data/hackathonData';
+import { BackgroundWordmark } from './BackgroundWordmark';
+import { NextPageBand } from './NextPageBand';
+import { PitchSurface } from './Pitch';
 import { BlurFadeIn } from './TextAnimations';
 import type { RoutePath } from './Navbar';
 
-interface AboutPillarsProps {
-  onNavigate: (path: RoutePath) => void;
-}
-
-const EVENT_SPECS = [
+const MATCH_FACTS = [
   { label: 'Event', value: EVENT_INFO.fullTitle },
   { label: 'Format', value: EVENT_INFO.format },
-  { label: 'Team Size', value: EVENT_INFO.teamSize },
+  { label: 'Team size', value: EVENT_INFO.teamSize },
   { label: 'Venue', value: EVENT_INFO.location },
   { label: 'Participants', value: EVENT_INFO.participants },
-  { label: 'Proposed Dates', value: EVENT_INFO.proposedDates },
+  { label: 'Proposed dates', value: EVENT_INFO.proposedDates },
 ];
 
-export function AboutPillars({ onNavigate }: AboutPillarsProps) {
+const JUDGING_CRITERIA = ['Working Prototype & Execution', 'Innovation & Problem Fit', 'Live Demo & Pitch Clarity'];
+
+/** Where each pillar stands on the 1000 x 600 board. The move runs from left to right, towards the goal. */
+const SPOTS: [x: number, y: number][] = [
+  [130, 330],
+  [300, 130],
+  [420, 420],
+  [580, 180],
+  [715, 430],
+  [870, 270],
+];
+const KICK_OFF: [number, number] = [30, 170];
+
+/** Coach's arrow that bends from the previous marker to this one, stopping short of both */
+function arrowTo(index: number) {
+  const [x1, y1] = index ? SPOTS[index - 1] : KICK_OFF;
+  const [x2, y2] = SPOTS[index];
+  const bend = index % 2 ? -0.38 : 0.2;
+  const cx = (x1 + x2) / 2 - (y2 - y1) * bend;
+  const cy = (y1 + y2) / 2 + (x2 - x1) * bend;
+  const out = Math.atan2(cy - y1, cx - x1);
+  const into = Math.atan2(y2 - cy, x2 - cx);
+  // Moves that start downwards clear the label under the marker
+  const startGap = !index ? 0 : index % 2 ? 48 : 98;
+  const sx = x1 + Math.cos(out) * startGap;
+  const sy = y1 + Math.sin(out) * startGap;
+  const ex = x2 - Math.cos(into) * 50;
+  const ey = y2 - Math.sin(into) * 50;
+  const wing = (turn: number) => `${(ex - Math.cos(into + turn) * 26).toFixed(1)} ${(ey - Math.sin(into + turn) * 26).toFixed(1)}`;
+  return {
+    line: `M${sx.toFixed(1)} ${sy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
+    head: `M${wing(0.5)}L${ex.toFixed(1)} ${ey.toFixed(1)}L${wing(-0.5)}`,
+  };
+}
+const ARROWS = SPOTS.map((_, i) => arrowTo(i));
+
+const draw = (duration: number, delay: number) =>
+  ({ '--mark-duration': `${duration}ms`, '--mark-delay': `${delay}ms` }) as CSSProperties;
+
+function TacticsBoard() {
+  const [active, setActive] = useState(0);
+  const pillar = PILLARS[active];
+
   return (
-    <div className="py-16 lg:py-24">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        {/* Balanced Editorial Hero */}
-        <div className="mb-16 border-b border-[#1B3B1A]/15 pb-14">
-          <BlurFadeIn as="p" delay={0} className="font-mono mb-4 text-xs font-medium uppercase tracking-widest text-[#2E5D2C]">
-            01 — About Us &amp; The Event
-          </BlurFadeIn>
-          <BlurFadeIn as="h1" delay={80} className="font-display mb-10 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
-            Practical skills, problem solving &amp;{' '}
-            <span className="italic text-[#2E5D2C]">peer learning.</span>
-          </BlurFadeIn>
-          <BlurFadeIn delay={150} className="grid grid-cols-1 gap-px border border-[#1B3B1A]/15 bg-[#1B3B1A]/15 lg:grid-cols-2">
-            <div className="bg-[#F7F5EE] p-7 lg:p-8">
-              <p className="font-mono mb-2 text-[11px] font-semibold uppercase tracking-widest text-[#5B8F43]">
-                About Hack-O-Vation
-              </p>
-              <p className="text-base leading-relaxed text-[#4B644A]">
-                {EVENT_INFO.aboutEvent}
-              </p>
-            </div>
-            <div className="bg-[#ECE8DC]/60 p-7 lg:p-8">
-              <p className="font-mono mb-2 text-[11px] font-semibold uppercase tracking-widest text-[#2E5D2C]">
-                {EVENT_INFO.organizer}
-              </p>
-              <p className="text-base leading-relaxed text-[#1B3B1A]/90">
-                {EVENT_INFO.aboutChapter}
-              </p>
-            </div>
-          </BlurFadeIn>
-        </div>
-
-        {/* Event Specification Table */}
-        <div className="mb-20">
-          <h2 className="font-display mb-6 text-2xl font-semibold tracking-tight text-[#1B3B1A]">
-            Event Overview
-          </h2>
-          <div className="divide-y divide-[#1B3B1A]/15 border border-[#1B3B1A]/15 bg-[#F7F5EE]">
-            {EVENT_SPECS.map((spec) => (
-              <div
-                key={spec.label}
-                className="grid grid-cols-1 gap-2 px-6 py-4 sm:grid-cols-12 sm:items-center"
-              >
-                <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#4B644A] sm:col-span-4">
-                  {spec.label}
-                </span>
-                <span className="text-sm font-medium text-[#1B3B1A] sm:col-span-8 sm:text-base">
-                  {spec.value}
-                </span>
-              </div>
+    <div className="hidden gap-8 sm:grid lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] lg:gap-10">
+      <div className="relative aspect-[5/3] rounded-lg border-2 border-[#F3FBE6]/60">
+        <svg viewBox="0 0 1000 600" className="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
+          <g stroke="#F3FBE6" strokeOpacity="0.3" strokeWidth="2.5">
+            <path d="M500 0V600M0 140H140V460H0M0 225H55V375H0M1000 140H860V460H1000M1000 225H945V375H1000" />
+            <circle cx="500" cy="300" r="85" />
+          </g>
+          {/* The whole move, faintly */}
+          <g stroke="#C7E9A5" strokeOpacity="0.45" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round">
+            {ARROWS.map((arrow) => (
+              <path key={arrow.line} d={arrow.line} />
             ))}
-          </div>
-        </div>
-
-        {/* 6 Pillars — Aceternity Feature Grid with Illustrations & Bento */}
-        <div className="mb-16">
-          <div className="mb-10 max-w-2xl">
-            <h2 className="font-display mb-3 text-3xl font-semibold tracking-tight text-[#1B3B1A]">
-              What Makes Hack-O-Vation Different?
-            </h2>
-            <p className="text-base text-[#4B644A]">
-              Six structured pillars designed to turn 30 hours of coding into real,
-              demo-ready prototypes.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-6">
-            {/* 01 Expert Mentorship (3 cols) */}
-            <article className="reveal-card group flex flex-col justify-between rounded-2xl border border-[#1B3B1A]/15 bg-white/85 p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B3B1A]/35 hover:shadow-xl hover:shadow-[#1B3B1A]/5 md:col-span-3">
-              {/* Illustration Skeleton */}
-              <div className="mb-6 rounded-xl border border-[#1B3B1A]/10 bg-[#F7F5EE] p-4">
-                <div className="mb-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1B3B1A] font-mono text-[10px] font-bold text-[#F3FBE6]">
-                      M1
-                    </span>
-                    <div>
-                      <p className="font-sans text-xs font-semibold text-[#1B3B1A]">
-                        1-on-1 Mentor Session
-                      </p>
-                      <p className="font-mono text-[10px] text-[#4B644A]">
-                        Architecture &amp; Pitch Review
-                      </p>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#C7E9A5]/60 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#1B3B1A]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#2E5D2C] animate-pulse" />
-                    Live
-                  </span>
-                </div>
-                <div className="space-y-2">
-                  <div className="w-4/5 rounded-lg border border-[#1B3B1A]/10 bg-white px-3 py-2 text-[11px] text-[#4B644A] transition-transform duration-200 group-hover:translate-x-1">
-                    &ldquo;Tighten the API latency before Round 2 eval.&rdquo;
-                  </div>
-                  <div className="ml-auto w-3/5 rounded-lg bg-[#1B3B1A] px-3 py-2 text-[11px] text-[#F3FBE6] transition-transform duration-200 group-hover:-translate-x-1">
-                    &ldquo;Got it — caching layer added!&rdquo;
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[#5B8F43]">
-                    {PILLARS[0].number}
-                  </span>
-                  <Lightbulb className="h-4 w-4 text-[#2E5D2C]" aria-hidden="true" />
-                </div>
-                <h3 className="font-display mb-2 text-xl font-semibold text-[#1B3B1A]">
-                  {PILLARS[0].title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#4B644A]">
-                  {PILLARS[0].description}
-                </p>
-              </div>
-            </article>
-
-            {/* 02 Mid-Evaluation Rounds (3 cols) */}
-            <article className="reveal-card group flex flex-col justify-between rounded-2xl border border-[#1B3B1A]/15 bg-white/85 p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B3B1A]/35 hover:shadow-xl hover:shadow-[#1B3B1A]/5 md:col-span-3">
-              {/* Illustration Skeleton */}
-              <div className="mb-6 rounded-xl border border-[#1B3B1A]/10 bg-[#F7F5EE] p-4">
-                <div className="mb-3 flex items-center justify-between font-mono text-[10px] text-[#4B644A]">
-                  <span>CHECKPOINT_PROGRESS</span>
-                  <span className="font-semibold text-[#2E5D2C]">2 / 3 PASSED</span>
-                </div>
-                <div className="space-y-2">
-                  {[
-                    { label: 'Problem & Wireframe Approval', done: true },
-                    { label: 'Mid-Event Working Prototype', done: true },
-                    { label: 'Final Jury Demo Readiness', done: false },
-                  ].map((step) => (
-                    <div
-                      key={step.label}
-                      className="flex items-center justify-between rounded-lg border border-[#1B3B1A]/10 bg-white px-3 py-2 text-[11px]"
-                    >
-                      <span className="font-medium text-[#1B3B1A]">{step.label}</span>
-                      <span
-                        className={`font-mono text-[10px] font-semibold ${
-                          step.done ? 'text-[#2E5D2C]' : 'text-[#4B644A]/70'
-                        }`}
-                      >
-                        {step.done ? '✓ Done' : 'Next'}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[#5B8F43]">
-                    {PILLARS[1].number}
-                  </span>
-                  <CheckCircle2 className="h-4 w-4 text-[#2E5D2C]" aria-hidden="true" />
-                </div>
-                <h3 className="font-display mb-2 text-xl font-semibold text-[#1B3B1A]">
-                  {PILLARS[1].title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#4B644A]">
-                  {PILLARS[1].description}
-                </p>
-              </div>
-            </article>
-
-            {/* 03 Surprise Twists & Challenges (2 cols) */}
-            <article className="reveal-card group flex flex-col justify-between rounded-2xl border border-[#1B3B1A]/15 bg-white/85 p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B3B1A]/35 hover:shadow-xl hover:shadow-[#1B3B1A]/5 md:col-span-2">
-              <div className="mb-6 rounded-xl border border-[#1B3B1A]/10 bg-[#ECE8DC]/75 p-4 transition-transform duration-200 group-hover:scale-[1.02]">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono rounded bg-[#1B3B1A] px-2 py-0.5 text-[10px] font-semibold text-[#8FCF6A]">
-                    TWIST_UNLOCKED
-                  </span>
-                  <Zap className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
-                </div>
-                <p className="font-sans text-xs font-semibold text-[#1B3B1A]">
-                  Live Technical Constraint
-                </p>
-                <p className="mt-1 font-mono text-[10px] text-[#4B644A]">
-                  Adapt &amp; ship bonus feature within 90 mins
-                </p>
-              </div>
-
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[#5B8F43]">
-                    {PILLARS[2].number}
-                  </span>
-                  <Zap className="h-4 w-4 text-[#2E5D2C]" aria-hidden="true" />
-                </div>
-                <h3 className="font-display mb-2 text-xl font-semibold text-[#1B3B1A]">
-                  {PILLARS[2].title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#4B644A]">
-                  {PILLARS[2].description}
-                </p>
-              </div>
-            </article>
-
-            {/* 04 Real-World Building (2 cols) */}
-            <article className="reveal-card group flex flex-col justify-between rounded-2xl border border-[#1B3B1A]/15 bg-white/85 p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B3B1A]/35 hover:shadow-xl hover:shadow-[#1B3B1A]/5 md:col-span-2">
-              <div className="mb-6 rounded-xl bg-[#1B3B1A] p-4 font-mono text-[11px] text-[#C7E9A5]">
-                <div className="mb-2 flex items-center gap-1.5 text-[#8FCF6A]">
-                  <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>30h-sprint</span>
-                </div>
-                <p className="text-[#F3FBE6]">$ npm run build</p>
-                <p className="mt-1 text-[#8FCF6A]">✓ Prototype deployed</p>
-              </div>
-
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[#5B8F43]">
-                    {PILLARS[3].number}
-                  </span>
-                  <Code2 className="h-4 w-4 text-[#2E5D2C]" aria-hidden="true" />
-                </div>
-                <h3 className="font-display mb-2 text-xl font-semibold text-[#1B3B1A]">
-                  {PILLARS[3].title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#4B644A]">
-                  {PILLARS[3].description}
-                </p>
-              </div>
-            </article>
-
-            {/* 05 Inter-College Participation (2 cols) */}
-            <article className="reveal-card group flex flex-col justify-between rounded-2xl border border-[#1B3B1A]/15 bg-white/85 p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B3B1A]/35 hover:shadow-xl hover:shadow-[#1B3B1A]/5 md:col-span-2">
-              <div className="mb-6 rounded-xl border border-[#1B3B1A]/10 bg-[#F7F5EE] p-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {['IIIT Kota', 'NITs', 'State Univs', '1st-Year Track'].map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-[#1B3B1A]/15 bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-[#1B3B1A] transition-colors group-hover:border-[#2E5D2C]/40"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[#5B8F43]">
-                    {PILLARS[4].number}
-                  </span>
-                  <Globe2 className="h-4 w-4 text-[#2E5D2C]" aria-hidden="true" />
-                </div>
-                <h3 className="font-display mb-2 text-xl font-semibold text-[#1B3B1A]">
-                  {PILLARS[4].title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#4B644A]">
-                  {PILLARS[4].description}
-                </p>
-              </div>
-            </article>
-
-            {/* 06 Final Project Showcase (6 cols full-width bento) */}
-            <article className="reveal-card group grid grid-cols-1 items-center gap-8 rounded-2xl border border-[#1B3B1A]/15 bg-[#ECE8DC]/65 p-7 transition-all duration-200 hover:border-[#1B3B1A]/35 md:col-span-6 lg:grid-cols-12 lg:p-8">
-              <div className="lg:col-span-6">
-                <div className="mb-3 flex items-center gap-2.5">
-                  <span className="font-mono text-xs font-semibold text-[#5B8F43]">
-                    {PILLARS[5].number}
-                  </span>
-                  <Presentation className="h-4 w-4 text-[#2E5D2C]" aria-hidden="true" />
-                </div>
-                <h3 className="font-display mb-2.5 text-2xl font-semibold text-[#1B3B1A]">
-                  {PILLARS[5].title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#4B644A] sm:text-base">
-                  {PILLARS[5].description}
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-[#1B3B1A]/12 bg-white/90 p-5 lg:col-span-6">
-                <p className="font-mono mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#2E5D2C]">
-                  Jury Evaluation Criteria
-                </p>
-                <div className="space-y-2.5">
-                  {[
-                    { name: 'Working Prototype & Execution', pct: '92%' },
-                    { name: 'Innovation & Problem Fit', pct: '88%' },
-                    { name: 'Live Demo & Pitch Clarity', pct: '95%' },
-                  ].map((row) => (
-                    <div key={row.name}>
-                      <div className="mb-1 flex justify-between text-xs font-medium text-[#1B3B1A]">
-                        <span>{row.name}</span>
-                        <span className="font-mono text-[#2E5D2C]">{row.pct}</span>
-                      </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#ECE8DC]">
-                        <div
-                          className="h-full rounded-full bg-[#1B3B1A] transition-all duration-500"
-                          style={{ width: row.pct }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        {/* Next Page Callout */}
-        <div className="flex flex-col items-start justify-between gap-6 border border-[#1B3B1A] bg-[#1B3B1A] p-8 text-[#F3FBE6] sm:flex-row sm:items-center">
-          <div>
-            <p className="font-mono mb-1 text-xs uppercase tracking-widest text-[#8FCF6A]">
-              Next Page
-            </p>
-            <h3 className="font-display text-2xl font-semibold">
-              See what we achieved in Hack-O-Vation 1.0
-            </h3>
-          </div>
+          </g>
+          <g key={active} stroke="#8FCF6A" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+            <path d={ARROWS[active].line} pathLength={1} className="hand-mark-draw" style={draw(520, 0)} />
+            <path d={ARROWS[active].head} pathLength={1} className="hand-mark-draw" style={draw(180, 500)} />
+          </g>
+        </svg>
+        {PILLARS.map((item, i) => (
           <button
+            key={item.id}
             type="button"
-            onClick={() => onNavigate('/track-record')}
-            className="inline-flex items-center gap-2 rounded-sm bg-[#F3FBE6] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#1B3B1A] transition-colors hover:bg-[#C7E9A5]"
+            aria-pressed={i === active}
+            aria-controls="pillar-details"
+            onClick={() => setActive(i)}
+            style={{ left: `${SPOTS[i][0] / 10}%`, top: `${SPOTS[i][1] / 6}%` }}
+            className="group absolute -mt-7 flex w-32 -translate-x-1/2 flex-col items-center gap-1.5 rounded-md outline-none"
           >
-            <span>Hack-O-Vation 1.0</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span
+              className={`flex h-14 w-14 items-center justify-center rounded-full border-2 text-lg font-extrabold transition-[color,background-color,scale] duration-200 group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-[#F3FBE6] ${
+                i === active
+                  ? 'scale-110 border-[#F3FBE6] bg-[#8FCF6A] text-[#1B3B1A]'
+                  : 'border-[#C7E9A5] bg-[#122A12] text-[#F3FBE6] group-hover:bg-[#2E5D2C]'
+              }`}
+            >
+              {i + 1}
+            </span>
+            <span className="text-center text-[13px] leading-snug font-semibold text-[#F3FBE6] [text-shadow:0_0_5px_#122A12,0_0_2px_#122A12]">{item.title}</span>
           </button>
-        </div>
+        ))}
+      </div>
+
+      <div id="pillar-details" aria-live="polite" className="min-h-44 border-t-[3px] border-double border-[#F3FBE6]/50 pt-7 lg:self-center lg:pb-7">
+        <p className="mb-3 text-sm font-semibold text-[#C7E9A5]">
+          Pillar {active + 1} of {PILLARS.length}
+        </p>
+        <h3 className="font-display mb-3 text-3xl font-semibold tracking-[-0.02em] text-[#F3FBE6]">{pillar.title}</h3>
+        <p className="max-w-prose text-lg leading-relaxed text-[#E4F3D2]">{pillar.description}</p>
       </div>
     </div>
+  );
+}
+
+/** Phones: the same move played up a vertical pitch, with the details under each marker */
+function VerticalPitch() {
+  return (
+    <ol className="relative border-2 border-[#F3FBE6]/60 px-5 py-8 sm:hidden">
+      <li aria-hidden="true" className="absolute inset-x-0 top-1/2 h-0.5 bg-[#F3FBE6]/20" />
+      <li aria-hidden="true" className="absolute top-14 bottom-24 left-[46px] border-l-[3px] border-dotted border-[#8FCF6A]/70" />
+      {PILLARS.map((item, i) => (
+        <li key={item.id} className="relative grid grid-cols-[52px_1fr] gap-x-4 not-last:pb-9">
+          <span aria-hidden="true" className="flex h-13 w-13 items-center justify-center rounded-full border-2 border-[#F3FBE6] bg-[#8FCF6A] text-lg font-extrabold text-[#1B3B1A]">
+            {i + 1}
+          </span>
+          <h3 className="font-display self-center text-xl leading-tight font-semibold text-[#F3FBE6]">{item.title}</h3>
+          <p className="col-start-2 mt-1 text-[15px] leading-relaxed text-[#E4F3D2]">{item.description}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function AboutPillars({ onNavigate }: { onNavigate: (path: RoutePath) => void }) {
+  return (
+    <>
+      <section className="mx-auto max-w-6xl px-6 pt-14 pb-16 lg:px-8 lg:pt-20 lg:pb-20">
+        <BlurFadeIn as="h1" className="font-display mb-10 max-w-4xl text-4xl leading-[1.08] font-semibold tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
+          Practical skills, problem solving &amp; <span className="text-[#2E5D2C] italic">peer learning.</span>
+        </BlurFadeIn>
+        <BlurFadeIn delay={80} className="grid gap-9 md:grid-cols-2 lg:gap-14">
+          <div>
+            <h2 className="font-display mb-2 text-2xl font-semibold text-[#1B3B1A]">About Hack-O-Vation</h2>
+            <p className="leading-relaxed text-[#4B644A]">{EVENT_INFO.aboutEvent}</p>
+          </div>
+          <div>
+            <h2 className="font-display mb-2 text-2xl font-semibold text-[#1B3B1A]">{EVENT_INFO.organizer}</h2>
+            <p className="leading-relaxed text-[#4B644A]">{EVENT_INFO.aboutChapter}</p>
+          </div>
+        </BlurFadeIn>
+      </section>
+
+      <section aria-labelledby="pillars-title" className="relative isolate overflow-hidden py-14 lg:py-20">
+        <div className="absolute inset-0 -z-20">
+          <PitchSurface tone="forest" />
+        </div>
+        <BackgroundWordmark variant="chalk" />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h2 id="pillars-title" className="font-display mb-3 text-3xl font-semibold tracking-[-0.02em] text-[#F3FBE6] sm:text-4xl">
+            The game plan: six pillars
+          </h2>
+          <p className="mb-9 max-w-2xl leading-relaxed text-[#E4F3D2]">
+            Six parts of the event that help a team go from an idea to a demo in 30 hours.
+            <span className="hidden sm:inline"> Choose a marker to follow the move.</span>
+          </p>
+          <TacticsBoard />
+          <VerticalPitch />
+        </div>
+      </section>
+
+      <section aria-labelledby="facts-title" className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24">
+        <h2 id="facts-title" className="font-display mb-7 text-3xl font-semibold tracking-[-0.02em] text-[#1B3B1A] sm:text-4xl">
+          Match Facts: event overview
+        </h2>
+        <dl className="border-y-[3px] border-double border-[#1B3B1A]/35">
+          {MATCH_FACTS.map((fact) => (
+            <div key={fact.label} className="grid gap-1 border-b border-[#1B3B1A]/15 py-4 sm:grid-cols-[220px_1fr] sm:gap-6">
+              <dt className="text-[#4B644A]">{fact.label}</dt>
+              <dd className="font-semibold text-[#1B3B1A]">{fact.value}</dd>
+            </div>
+          ))}
+          <div className="grid gap-1 py-4 sm:grid-cols-[220px_1fr] sm:gap-6">
+            <dt className="text-[#4B644A]">Judged on</dt>
+            <dd>
+              <ul className="space-y-1.5 font-semibold text-[#1B3B1A]">
+                {JUDGING_CRITERIA.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <NextPageBand title="See what we achieved in Hack-O-Vation 1.0" cta="Hack-O-Vation 1.0" onClick={() => onNavigate('/track-record')} />
+    </>
   );
 }

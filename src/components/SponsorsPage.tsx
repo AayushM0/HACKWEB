@@ -1,113 +1,105 @@
-import { ArrowRight, ArrowUpRight, Award, Sparkles } from 'lucide-react';
-import { CURRENT_SPONSORS, CURRENT_SPONSORS_INTRO } from '../data/hackathonData';
-import { CardHoverGrid } from './CardHoverEffect';
+import type { CSSProperties } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { CURRENT_SPONSORS, CURRENT_SPONSORS_INTRO, SPONSORS_THANKS, type CurrentSponsor } from '../data/hackathonData';
+import { BackgroundWordmark } from './BackgroundWordmark';
+import { NextPageBand } from './NextPageBand';
+import { PitchSurface } from './Pitch';
 import { BlurFadeIn } from './TextAnimations';
+import { useInView } from './useInView';
 import type { RoutePath } from './Navbar';
 
-interface SponsorsPageProps {
-  onNavigate: (path: RoutePath) => void;
+/** An advertising board that always faces the viewer, so the logo is never distorted */
+function Board({ sponsor, order }: { sponsor: CurrentSponsor; order: number }) {
+  return (
+    <li className="board flex flex-col" style={{ '--board-delay': `${order * 130}ms` } as CSSProperties}>
+      <div className="flex flex-1 flex-col items-center justify-center gap-3 border-b-[6px] border-[#8FCF6A] bg-white px-3 py-6 text-center">
+        <img src={sponsor.logo} alt="" className="h-24 w-24 object-contain lg:h-28 lg:w-28" />
+        <span className="font-bold text-[#1B3B1A] lg:text-lg">{sponsor.name}</span>
+      </div>
+      {/* Feet and shadow on the grass */}
+      <div aria-hidden="true" className="mx-6 flex justify-between">
+        <span className="h-2.5 w-2 bg-[#F3FBE6]/70" />
+        <span className="h-2.5 w-2 bg-[#F3FBE6]/70" />
+      </div>
+      <div aria-hidden="true" className="-mt-1 h-2 rounded-[50%] bg-[#0B1C0B]/60" />
+    </li>
+  );
 }
 
-export function SponsorsPage({ onNavigate }: SponsorsPageProps) {
+function PitchSideBoards() {
+  const [ref, seen] = useInView<HTMLDivElement>({ threshold: 0.2 });
   return (
-    <div className="py-16 lg:py-24">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        {/* Editorial Header */}
-        <div className="mb-14 border-b border-[#1B3B1A]/15 pb-12">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#1B3B1A]/15 bg-[#ECE8DC]/80 px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-[#2E5D2C]">
-            <Sparkles className="h-3.5 w-3.5 text-[#5B8F43]" aria-hidden="true" />
-            <span>03 — Current Sponsors &amp; Partners</span>
-          </div>
-          <BlurFadeIn as="h1" delay={80} className="font-display mb-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1B3B1A] sm:text-5xl lg:text-6xl">
-            Backed by{' '}
-            <span className="italic text-[#2E5D2C]">industry &amp; developer</span>{' '}
-            partners.
+    <div ref={ref} className={`relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${seen ? 'boards-up' : ''}`}>
+      {/* The pitch in perspective, behind and between the boards */}
+      <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-x-0 top-28 bottom-0 -z-10 h-[calc(100%-7rem)] w-full" fill="none">
+        <path d="M190 60H810L1000 400H0Z" fill="#2E5D2C" />
+        <path d="M314 60H438L400 400H200ZM562 60H686L800 400H600Z" fill="#3B6E37" fillOpacity="0.6" />
+        <g stroke="#F3FBE6" strokeOpacity="0.7" strokeWidth="2.5">
+          <path d="M190 60H810L1000 400H0ZM500 60V400" vectorEffect="non-scaling-stroke" />
+          <ellipse cx="500" cy="205" rx="120" ry="52" vectorEffect="non-scaling-stroke" />
+        </g>
+      </svg>
+      <ul aria-label="Sponsor boards" className="grid grid-cols-2 gap-x-3 gap-y-5 pb-10 sm:gap-x-5 lg:grid-cols-4 lg:gap-y-10 lg:pb-14 lg:*:nth-6:col-start-4">
+        {CURRENT_SPONSORS.map((sponsor, i) => (
+          <Board key={sponsor.id} sponsor={sponsor} order={i} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function SponsorsPage({ onNavigate }: { onNavigate: (path: RoutePath) => void }) {
+  return (
+    <>
+      <section className="relative isolate overflow-hidden pt-14 lg:pt-20">
+        <div className="absolute inset-0 -z-20">
+          <PitchSurface tone="forest" />
+        </div>
+        <BackgroundWordmark variant="led" className="items-start pt-6" />
+        <div className="mx-auto mb-14 max-w-6xl px-6 lg:mb-16 lg:px-8">
+          <BlurFadeIn as="h1" className="font-display mb-5 max-w-3xl text-4xl leading-[1.08] font-semibold tracking-[-0.025em] text-[#F3FBE6] sm:text-5xl lg:text-6xl">
+            Our sponsors, <span className="text-[#C7E9A5] italic">right beside the pitch.</span>
           </BlurFadeIn>
-          <BlurFadeIn as="p" delay={140} className="max-w-3xl text-base leading-relaxed text-[#4B644A] sm:text-lg">
+          <BlurFadeIn as="p" delay={80} className="max-w-3xl text-base leading-relaxed text-[#E4F3D2] sm:text-lg">
             {CURRENT_SPONSORS_INTRO}
           </BlurFadeIn>
         </div>
+        <PitchSideBoards />
+      </section>
 
-        {/* Sponsors Card Grid with Gliding CardHoverEffect */}
-        <CardHoverGrid className="mb-16 grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
+      <section aria-labelledby="sponsor-list-title" className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24">
+        <h2 id="sponsor-list-title" className="font-display mb-3 text-3xl font-semibold tracking-[-0.02em] text-[#1B3B1A] sm:text-4xl">
+          Our sponsors and their roles
+        </h2>
+        <p className="mb-9 max-w-3xl leading-relaxed text-[#4B644A]">{SPONSORS_THANKS}</p>
+        <ul className="border-y-[3px] border-double border-[#1B3B1A]/35">
           {CURRENT_SPONSORS.map((sponsor) => (
-            <div key={sponsor.id} data-hover-card="true" className="relative z-10 p-2">
-              <article className="reveal-card group flex h-full flex-col justify-between rounded-2xl border border-[#1B3B1A]/15 bg-white/90 p-7 transition-colors duration-200 hover:border-[#1B3B1A]/35">
-                <div>
-                  {/* Top Row: Official Partner Logo + External Link */}
-                  <div className="mb-6 flex items-start justify-between gap-3">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#1B3B1A]/15 bg-white p-2.5 shadow-sm transition-transform duration-200 group-hover:scale-105">
-                      <img
-                        src={sponsor.logo}
-                        alt={`${sponsor.name} logo`}
-                        className="h-full w-full object-contain"
-                        loading="lazy"
-                      />
-                    </div>
-                    <a
-                      href={sponsor.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Visit ${sponsor.name} website`}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1B3B1A]/12 bg-[#F7F5EE] text-[#2E5D2C] transition-colors hover:bg-[#1B3B1A] hover:text-[#F3FBE6]"
-                    >
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </div>
-
-                  {/* Partner Name & Role */}
-                  <h2 className="font-display mb-1 text-2xl font-semibold text-[#1B3B1A]">
-                    {sponsor.name}
-                  </h2>
-                  <p className="font-mono mb-4 text-xs font-medium uppercase tracking-wider text-[#5B8F43]">
-                    {sponsor.role}
-                  </p>
-
-                  {/* Highlight Pill (if any) */}
-                  {sponsor.highlight && (
-                    <div className="mb-4 inline-flex items-center gap-1.5 rounded-lg bg-[#C7E9A5]/45 px-3 py-1.5 text-xs font-semibold text-[#1B3B1A]">
-                      <Award className="h-3.5 w-3.5 text-[#2E5D2C]" aria-hidden="true" />
-                      <span>{sponsor.highlight}</span>
-                    </div>
-                  )}
-
-                  {/* Description */}
-                  <p className="text-sm leading-relaxed text-[#4B644A]">
-                    {sponsor.description}
-                  </p>
-                </div>
-              </article>
-            </div>
+            <li
+              key={sponsor.id}
+              className="grid grid-cols-[56px_1fr] items-center gap-x-5 gap-y-3 border-[#1B3B1A]/15 py-5 not-last:border-b md:grid-cols-[56px_1fr_1fr_auto] md:gap-x-7"
+            >
+              <img src={sponsor.logo} alt="" loading="lazy" className="h-14 w-14 object-contain" />
+              <div>
+                <h3 className="font-display text-xl font-semibold text-[#1B3B1A]">{sponsor.name}</h3>
+                <p className="text-[#4B644A]">{sponsor.role}</p>
+              </div>
+              <p className="col-start-2 font-semibold text-[#2E5D2C] empty:hidden md:col-start-3 md:empty:block">{sponsor.highlight}</p>
+              <a
+                href={sponsor.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="col-start-2 inline-flex min-h-10 w-fit items-center gap-1.5 rounded font-bold text-[#1B3B1A] underline decoration-[#8FCF6A] decoration-2 underline-offset-4 hover:decoration-[#2E5D2C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B1A] md:col-start-4"
+              >
+                Visit website
+                <span className="sr-only"> of {sponsor.name} (opens in a new tab)</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </li>
           ))}
-        </CardHoverGrid>
+        </ul>
+      </section>
 
-        {/* Ongoing Discussions Callout -> Links to /sponsor-us */}
-        <div className="reveal-card flex flex-col justify-between gap-6 rounded-2xl bg-[#1B3B1A] p-8 text-[#F3FBE6] sm:flex-row sm:items-center lg:p-10">
-          <div className="max-w-xl">
-            <p className="font-mono mb-2 text-xs uppercase tracking-widest text-[#8FCF6A]">
-              Sponsorships Open
-            </p>
-            <h2 className="font-display mb-2 text-2xl font-semibold sm:text-3xl">
-              Want to partner with Hack-O-Vation 2027?
-            </h2>
-            <p className="text-sm leading-relaxed text-[#C7E9A5]/90">
-              Sponsorship discussions with further partners are ongoing. Explore our
-              Title, Associate, Supporting, and custom partnership tiers.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('/sponsor-us')}
-            className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#F3FBE6] px-6 py-3.5 text-sm font-semibold text-[#1B3B1A] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C7E9A5] active:translate-y-0"
-          >
-            <span>Sponsor Us</span>
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
-          </button>
-        </div>
-      </div>
-    </div>
+      <NextPageBand title="Want to partner with Hack-O-Vation 2027?" cta="Sponsor Us" onClick={() => onNavigate('/sponsor-us')} />
+    </>
   );
 }

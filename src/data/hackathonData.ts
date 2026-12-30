@@ -164,21 +164,22 @@ export const TRACK_RECORD_2026 = {
 export const SPONSORSHIP_TIERS = [
   {
     tier: 'Title Partner',
-    tagline: 'Headline ownership of Hack-O-Vation 2027',
+    tagline: 'Headline ownership of Hack-O-Vation 2027 across all touchpoints.',
     highlights: [
       'Co-branded event title & main stage presence',
-      'Dedicated keynote / opening & closing address',
+      'Dedicated keynote during opening & closing ceremony',
       'Custom sponsor problem statement & judging seat',
-      'Priority talent access & resume book',
+      'Priority talent access, resume book & internship outreach',
+      'Prominent branding on posters, kits & digital campaigns',
     ],
     accent: true,
   },
   {
     tier: 'Associate Partner',
-    tagline: 'High-impact brand & developer engagement',
+    tagline: 'High-impact brand visibility & hands-on developer engagement.',
     highlights: [
       'Prominent logo on all digital & print collateral',
-      'Dedicated API / product showcase workshop',
+      'Dedicated API / SDK product showcase workshop',
       'Mentorship & mid-evaluation panel participation',
       'Direct campus recruiting & booth presence',
     ],
@@ -186,10 +187,10 @@ export const SPONSORSHIP_TIERS = [
   },
   {
     tier: 'Supporting Partner',
-    tagline: 'Targeted community & track support',
+    tagline: 'Targeted community & track support for student builders.',
     highlights: [
       'Logo placement on website, certificates & banners',
-      'Support specific perks, kits, or fun challenges',
+      'Support specific perks, participant kits, or fun challenges',
       'Social media & event coverage mentions',
       'Connect with top first-year & senior builders',
     ],
@@ -248,14 +249,13 @@ export interface CurrentSponsor {
   website: string;
   role: string;
   highlight?: string;
-  description: string;
 }
 
 export const CURRENT_SPONSORS_INTRO =
   'Hack-O-Vation 2027 is the second edition of the 30-hour offline hackathon hosted by the GeeksforGeeks Campus Body at IIIT Kota, scheduled for January 2027. Our first edition drew a footfall of 250+ participants, with 61+ teams in the grand finale.';
 
-const SPONSOR_DESCRIPTION =
-  'Partnered with us for this edition of Hack-O-Vation through their generous in-kind sponsorship and support. We appreciate their contribution towards making the event a success.';
+export const SPONSORS_THANKS =
+  'These companies have partnered with us for this edition of Hack-O-Vation through their generous in-kind sponsorship and support. We appreciate their contribution towards making the event a success.';
 
 export const CURRENT_SPONSORS: CurrentSponsor[] = [
   {
@@ -264,7 +264,6 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
     logo: '/sponsors/elevenlabs.svg',
     website: 'https://elevenlabs.io',
     role: 'Prizes & Participant Benefits Partner',
-    description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'give-my-certificate',
@@ -273,7 +272,6 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
     website: 'https://givemycertificate.com',
     role: 'Certificate Partner',
     highlight: 'Rs 1.5 Lakh (USD 2,000) Platform Credits',
-    description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'eventopia',
@@ -281,7 +279,6 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
     logo: '/sponsors/eventopia.png',
     website: 'https://eventopia.in',
     role: 'Official Media Partner',
-    description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'fueler',
@@ -290,7 +287,6 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
     website: 'https://fueler.io',
     role: 'Prizes & Participant Benefits Partner',
     highlight: 'Fueler Premium + USD 800 Digital Bundle',
-    description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'codecrafters',
@@ -298,7 +294,6 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
     logo: '/sponsors/codecrafters.svg',
     website: 'https://codecrafters.io',
     role: 'Prizes & Participant Benefits Partner',
-    description: SPONSOR_DESCRIPTION,
   },
   {
     id: 'sublime-text',
@@ -306,7 +301,6 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
     logo: '/sponsors/sublime-text.svg',
     website: 'https://www.sublimetext.com',
     role: 'Prizes & Participant Benefits Partner',
-    description: SPONSOR_DESCRIPTION,
   },
 ];
 

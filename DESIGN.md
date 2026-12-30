@@ -30,9 +30,11 @@ Draw football objects only (ball, net, flag, lines, floodlights, scoreboard, car
 ## 4. Multi-Page Information Architecture
 Instead of crowding everything onto one long page, content is organized into dedicated routes:
 - `/` — **Home**: Uncluttered Pendulum Wipe Hero, 4-metric event snapshot, and clean page previews.
-- `/about` — **About**: GFG Campus Body IIIT Kota, event format details, and the 6 Pillars.
-- `/track-record` — **Track Record**: 2026 metrics (`250+`, `61+`, `24 hrs`, `₹1.5L+`), 3-round flow, and 2026 Jury.
-- `/sponsors` — **Sponsors**: Title, Associate, and Supporting Partner tiers, 6-item benefits, and support avenues.
+- `/about` — **About**: the event and chapter, the six pillars on a tactics board, and Match Facts.
+- `/track-record` — **Hack-O-Vation 1.0**: seats that become prototypes, the full-time scoreboard (`250+`, `61+`, `24 hrs`, `₹1.5L+`), three rounds, and the 2026 jury.
+- `/sponsors` — **Sponsors**: current sponsors on pitch-side boards, then a plain list with role, highlight and link.
+- `/sponsor-us` — **Sponsor Us**: brand preview, partner tiers, benefits, support ways, and an enquiry form.
+- `/register` — **Register**: team sheet and match ticket.
 - `/contact` — **Contact**: Chapter email, Campus Mantris, and PR Team.
 
 An unknown URL shows the "Offside!" 404 page (`NotFoundPage.tsx`).
@@ -42,6 +44,11 @@ An unknown URL shows the "Offside!" 404 page (`NotFoundPage.tsx`).
 - `BackgroundWordmark.tsx` — huge "HACK-O-VATION" behind the content, one variant per page. Its section needs `relative isolate`, and `wordmark-on-dark` on dark grass.
 - `RegisterPage.tsx` — a three-step team sheet beside a live match ticket. `MatchTicket.tsx` draws the ticket on a canvas, so the page and the PNG are identical; it never shows emails or phone numbers. `GoalShot.tsx` plays only after the server has confirmed the save.
 - `ContactPage.tsx` — the dugout, one seat for each organiser. Phone numbers appear only after "Show number". The message form opens a pre-filled email and stores nothing.
+- `AboutPillars.tsx` — the tactics board: choosing a numbered marker draws a coach's arrow to it. Phones get a vertical pitch with every detail shown.
+- `SeatStand.tsx` — one canvas: 250 seats light up on scroll, then group into 61 prototypes. With reduced motion it shows the finished prototypes and does not stick.
+- `SponsorsPage.tsx` — boards always face the viewer; only the pitch is in perspective, so logos are never distorted or recoloured.
+- `BrandPreview.tsx` — a company's name or logo on a board, website, banner and certificate. Each placement quotes a listed benefit; a tier without that benefit does not get the placement. The logo stays in the browser.
+- `NextPageBand.tsx` — closing row that leads to the next page.
 - `Scoreboard.tsx` — letter tiles that flip once on first view.
 - `GoalNet.tsx` — the navbar is a goal seen from the front: white crossbar and posts (6px, 4px below `lg`), a forest interior with a fine mint net, and pine side netting that fades out on pale paper. The header is always exactly 80px tall, because the hero and 404 page use `100svh - 5rem`. On phones and tablets the menu extends the goal downwards over the page.
 - `TouchlineProgress.tsx` — scroll progress: a ball rolls along the goal line under the navbar, in front of the posts, turning as far as it travels.
