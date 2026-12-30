@@ -244,9 +244,6 @@ export interface CurrentSponsor {
 export const CURRENT_SPONSORS_INTRO =
   'Hack-O-Vation 2027 is the second edition of the 30-hour offline hackathon hosted by the GeeksforGeeks Campus Body at IIIT Kota, scheduled for January 2027. Our first edition drew a footfall of 250+ participants, with 61+ teams in the grand finale.';
 
-export const SPONSORS_THANKS =
-  'These companies have partnered with us for this edition of Hack-O-Vation through their generous in-kind sponsorship and support. We appreciate their contribution towards making the event a success.';
-
 export const CURRENT_SPONSORS: CurrentSponsor[] = [
   {
     id: 'elevenlabs',
@@ -290,6 +287,13 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
     name: 'Sublime Text',
     logo: '/sponsors/sublime-text.svg',
     website: 'https://www.sublimetext.com',
+    role: 'Prizes & Participant Benefits Partner',
+  },
+  {
+    id: 'prune',
+    name: 'Prune',
+    logo: '/sponsors/prune.png',
+    website: 'https://www.withprune.com/',
     role: 'Prizes & Participant Benefits Partner',
   },
 ];

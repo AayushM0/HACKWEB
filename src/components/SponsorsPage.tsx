@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { CURRENT_SPONSORS, CURRENT_SPONSORS_INTRO, SPONSORS_THANKS, type CurrentSponsor } from '../data/hackathonData';
+import { CURRENT_SPONSORS, CURRENT_SPONSORS_INTRO, type CurrentSponsor } from '../data/hackathonData';
 import { BackgroundWordmark } from './BackgroundWordmark';
 import { NextPageBand } from './NextPageBand';
 import { PitchSurface } from './Pitch';
@@ -39,7 +38,7 @@ function PitchSideBoards() {
           <ellipse cx="500" cy="205" rx="120" ry="52" vectorEffect="non-scaling-stroke" />
         </g>
       </svg>
-      <ul aria-label="Sponsor boards" className="grid grid-cols-2 gap-x-3 gap-y-5 pb-10 sm:gap-x-5 lg:grid-cols-4 lg:gap-y-10 lg:pb-14 lg:*:nth-6:col-start-4">
+      <ul aria-label="Sponsor boards" className="grid grid-cols-2 gap-x-3 gap-y-5 pb-10 sm:gap-x-5 lg:grid-cols-4 lg:gap-y-10 lg:pb-14 lg:*:nth-7:col-start-4">
         {CURRENT_SPONSORS.map((sponsor, i) => (
           <Board key={sponsor.id} sponsor={sponsor} order={i} />
         ))}
@@ -65,38 +64,6 @@ export function SponsorsPage({ onNavigate }: { onNavigate: (path: RoutePath) => 
           </BlurFadeIn>
         </div>
         <PitchSideBoards />
-      </section>
-
-      <section aria-labelledby="sponsor-list-title" className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24">
-        <h2 id="sponsor-list-title" className="font-display mb-3 text-3xl font-semibold tracking-[-0.02em] text-[#1B3B1A] sm:text-4xl">
-          Our sponsors and their roles
-        </h2>
-        <p className="mb-9 max-w-3xl leading-relaxed text-[#4B644A]">{SPONSORS_THANKS}</p>
-        <ul className="border-y-[3px] border-double border-[#1B3B1A]/35">
-          {CURRENT_SPONSORS.map((sponsor) => (
-            <li
-              key={sponsor.id}
-              className="grid grid-cols-[56px_1fr] items-center gap-x-5 gap-y-3 border-[#1B3B1A]/15 py-5 not-last:border-b md:grid-cols-[56px_1fr_1fr_auto] md:gap-x-7"
-            >
-              <img src={sponsor.logo} alt="" loading="lazy" className="h-14 w-14 object-contain" />
-              <div>
-                <h3 className="font-display text-xl font-semibold text-[#1B3B1A]">{sponsor.name}</h3>
-                <p className="text-[#4B644A]">{sponsor.role}</p>
-              </div>
-              <p className="col-start-2 font-semibold text-[#2E5D2C] empty:hidden md:col-start-3 md:empty:block">{sponsor.highlight}</p>
-              <a
-                href={sponsor.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="col-start-2 inline-flex min-h-10 w-fit items-center gap-1.5 rounded font-bold text-[#1B3B1A] underline decoration-[#8FCF6A] decoration-2 underline-offset-4 hover:decoration-[#2E5D2C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B1A] md:col-start-4"
-              >
-                Visit website
-                <span className="sr-only"> of {sponsor.name} (opens in a new tab)</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <NextPageBand title="Want to partner with Hack-O-Vation 2027?" cta="Sponsor Us" onClick={() => onNavigate('/sponsor-us')} />
