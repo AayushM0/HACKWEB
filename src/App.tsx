@@ -8,7 +8,8 @@ import { TrackRecord } from './components/TrackRecord';
 import { SponsorsPage } from './components/SponsorsPage';
 import { Sponsorship } from './components/Sponsorship';
 import { RegisterPage } from './components/RegisterPage';
-import { ContactPage, Footer } from './components/ContactFooter';
+import { Footer } from './components/ContactFooter';
+import { ContactPage } from './components/ContactPage';
 import { NotFoundPage } from './components/NotFoundPage';
 
 const VALID_PATHS: RoutePath[] = [

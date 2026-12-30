@@ -2,6 +2,10 @@
 const VARIANTS = {
   /** Painted on the grass in white, like a pitch logo */
   grass: 'wordmark-grass',
+  /** Stencil lettering, like a printed ticket */
+  stencil: 'wordmark-stencil',
+  /** Knitted scarf */
+  scarf: 'wordmark-scarf',
 };
 
 /**

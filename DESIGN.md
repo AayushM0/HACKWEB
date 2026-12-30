@@ -40,6 +40,8 @@ An unknown URL shows the "Offside!" 404 page (`NotFoundPage.tsx`).
 ## 5. Match Day Building Blocks
 - `Pitch.tsx` — `PitchSurface` (grass tones `cream`, `forest`, `sage`, `pale`, `night`), `PitchLines` and `Football`.
 - `BackgroundWordmark.tsx` — huge "HACK-O-VATION" behind the content, one variant per page. Its section needs `relative isolate`, and `wordmark-on-dark` on dark grass.
+- `RegisterPage.tsx` — a three-step team sheet beside a live match ticket. `MatchTicket.tsx` draws the ticket on a canvas, so the page and the PNG are identical; it never shows emails or phone numbers. `GoalShot.tsx` plays only after the server has confirmed the save.
+- `ContactPage.tsx` — the dugout, one seat for each organiser. Phone numbers appear only after "Show number". The message form opens a pre-filled email and stores nothing.
 - `Scoreboard.tsx` — letter tiles that flip once on first view.
 - `GoalNet.tsx` — the navbar is a goal seen from the front: white crossbar and posts (6px, 4px below `lg`), a forest interior with a fine mint net, and pine side netting that fades out on pale paper. The header is always exactly 80px tall, because the hero and 404 page use `100svh - 5rem`. On phones and tablets the menu extends the goal downwards over the page.
 - `TouchlineProgress.tsx` — scroll progress: a ball rolls along the goal line under the navbar, in front of the posts, turning as far as it travels.

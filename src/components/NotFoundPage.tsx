@@ -1,44 +1,7 @@
 import { ArrowRight } from 'lucide-react';
-import type { CSSProperties } from 'react';
 import { BackgroundWordmark } from './BackgroundWordmark';
 import type { RoutePath } from './Navbar';
-import { PitchSurface } from './Pitch';
-import { useInView } from './useInView';
-
-const STRIPS = Array.from({ length: 24 }, (_, i) => i);
-
-/** Corner flag. The cloth is cut into strips that ripple one after another. */
-function CornerFlag() {
-  const [ref, inView] = useInView<SVGSVGElement>({ threshold: 0, once: false });
-  return (
-    <svg ref={ref} viewBox="0 0 220 300" className="h-56 w-auto overflow-visible sm:h-72" aria-hidden="true">
-      {/* Corner lines and arc, seen from the side of the pitch */}
-      <path d="M-40 290H260M36 290 -20 316M96 290A60 14 0 0 1 10 303" fill="none" stroke="#F3FBE6" strokeOpacity="0.75" strokeWidth="3" />
-      <ellipse cx="40" cy="291" rx="16" ry="4" fill="#0B1C0B" opacity="0.5" />
-      <g className={inView ? '' : 'flag-paused'}>
-        {STRIPS.map((i) => {
-          const x = 40 + i * 5;
-          // A pennant: the cloth narrows towards its free end
-          const half = 40 - i * 1.45;
-          const nextHalf = 40 - (i + 1.12) * 1.45;
-          return (
-            <path
-              key={i}
-              d={`M${x} ${62 - half}L${x + 5.6} ${62 - nextHalf}V${62 + nextHalf}L${x} ${62 + half}Z`}
-              fill="#8FCF6A"
-              stroke="#8FCF6A"
-              strokeWidth="0.8"
-              className="flag-strip"
-              style={{ '--wave': `${(i * 0.35).toFixed(1)}px`, '--wave-delay': `${-1.6 + i * 0.05}s` } as CSSProperties}
-            />
-          );
-        })}
-      </g>
-      <rect x="36" y="14" width="7" height="278" rx="3.5" fill="#F3FBE6" />
-      <circle cx="39.5" cy="13" r="6" fill="#F3FBE6" />
-    </svg>
-  );
-}
+import { CornerFlag, PitchSurface } from './Pitch';
 
 export function NotFoundPage({ onNavigate }: { onNavigate: (path: RoutePath) => void }) {
   return (

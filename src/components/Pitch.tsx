@@ -1,4 +1,5 @@
-import { memo, type ReactNode } from 'react';
+import { memo, type CSSProperties, type ReactNode } from 'react';
+import { useInView } from './useInView';
 
 export type PitchTone = 'cream' | 'forest' | 'sage' | 'pale' | 'night';
 
@@ -56,12 +57,48 @@ const PATCHES = [
 const SEAMS = SPOKES.map((a) => `M${polar(17, a)}L${polar(33, a)}M${polar(39, a + 21)}L${polar(33, a + 36)}L${polar(39, a + 51)}`).join('');
 
 /** Flat ball artwork. Rotate this element to roll it; put any shading on a parent that stays still. */
-export function Football({ className = '' }: { className?: string }) {
+export function Football({ className = '', size }: { className?: string; /** Inside another SVG: width in its units, centred on 0,0 */ size?: number }) {
+  const box = size && { x: -size / 2, y: -size / 2, width: size, height: size };
   return (
-    <svg viewBox="0 0 100 100" className={`block ${className}`} aria-hidden="true">
+    <svg {...box} viewBox="0 0 100 100" className={`block ${className}`} aria-hidden="true">
       <circle cx="50" cy="50" r="48" fill="#FFFFFF" stroke="#1B3B1A" strokeWidth="4" />
       <path d={PATCHES} fill="#1B3B1A" />
       <path d={SEAMS} fill="none" stroke="#1B3B1A" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const STRIPS = Array.from({ length: 24 }, (_, i) => i);
+
+/** Corner flag. The cloth is cut into strips that ripple one after another. */
+export function CornerFlag({ paused = false, className = 'h-56 sm:h-72' }: { paused?: boolean; className?: string }) {
+  const [ref, inView] = useInView<SVGSVGElement>({ threshold: 0, once: false });
+  return (
+    <svg ref={ref} viewBox="0 0 220 300" className={`w-auto overflow-visible ${className}`} aria-hidden="true">
+      {/* Corner lines and arc, seen from the side of the pitch */}
+      <path d="M-40 290H260M36 290 -20 316M96 290A60 14 0 0 1 10 303" fill="none" stroke="#F3FBE6" strokeOpacity="0.75" strokeWidth="3" />
+      <ellipse cx="40" cy="291" rx="16" ry="4" fill="#0B1C0B" opacity="0.5" />
+      <g className={inView && !paused ? '' : 'flag-paused'}>
+        {STRIPS.map((i) => {
+          const x = 40 + i * 5;
+          // A pennant: the cloth narrows towards its free end
+          const half = 40 - i * 1.45;
+          const nextHalf = 40 - (i + 1.12) * 1.45;
+          return (
+            <path
+              key={i}
+              d={`M${x} ${62 - half}L${x + 5.6} ${62 - nextHalf}V${62 + nextHalf}L${x} ${62 + half}Z`}
+              fill="#8FCF6A"
+              stroke="#8FCF6A"
+              strokeWidth="0.8"
+              className="flag-strip"
+              style={{ '--wave': `${(i * 0.35).toFixed(1)}px`, '--wave-delay': `${-1.6 + i * 0.05}s` } as CSSProperties}
+            />
+          );
+        })}
+      </g>
+      <rect x="36" y="14" width="7" height="278" rx="3.5" fill="#F3FBE6" />
+      <circle cx="39.5" cy="13" r="6" fill="#F3FBE6" />
     </svg>
   );
 }
