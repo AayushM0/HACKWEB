@@ -143,20 +143,20 @@ export function AboutPillars({ onNavigate }: { onNavigate: (path: RoutePath) => 
             <h2 className="font-display mb-2 text-2xl font-semibold text-[#1B3B1A]">About Hack-O-Vation</h2>
             <p className="leading-relaxed text-[#4B644A]">{EVENT_INFO.aboutEvent}</p>
           </div>
-          <div>
-            <h2 className="font-display mb-2 text-2xl font-semibold text-[#1B3B1A]">{EVENT_INFO.organizer}</h2>
+          <div id="chapter">
+            <h2 tabIndex={-1} className="font-display mb-2 text-2xl font-semibold text-[#1B3B1A] outline-none">{EVENT_INFO.organizer}</h2>
             <p className="leading-relaxed text-[#4B644A]">{EVENT_INFO.aboutChapter}</p>
           </div>
         </BlurFadeIn>
       </section>
 
-      <section aria-labelledby="pillars-title" className="relative isolate overflow-hidden py-14 lg:py-20">
+      <section id="pillars" aria-labelledby="pillars-title" className="relative isolate overflow-hidden py-14 lg:py-20">
         <div className="absolute inset-0 -z-20">
           <PitchSurface tone="forest" />
         </div>
         <BackgroundWordmark variant="chalk" />
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 id="pillars-title" className="font-display mb-3 text-3xl font-semibold tracking-[-0.02em] text-[#F3FBE6] sm:text-4xl">
+          <h2 id="pillars-title" tabIndex={-1} className="outline-none font-display mb-3 text-3xl font-semibold tracking-[-0.02em] text-[#F3FBE6] sm:text-4xl">
             The game plan: six pillars
           </h2>
           <p className="mb-9 max-w-2xl leading-relaxed text-[#E4F3D2]">

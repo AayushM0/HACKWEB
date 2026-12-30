@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react';
 import { EVENT_INFO } from '../data/hackathonData';
+import { gmailLink } from './gmailLink';
 import type { RoutePath } from './Navbar';
 import { PitchLines, PitchSurface } from './Pitch';
 import { useInView } from './useInView';
 
 interface FooterProps {
-  onNavigate: (path: RoutePath) => void;
+  onNavigate: (path: RoutePath, section?: string) => void;
 }
 
 /** A bank of lamps and its beam. Both fade up through the .lamp class. */
@@ -46,9 +47,11 @@ function Floodlight({ side }: { side: 'left' | 'right' }) {
 export function Footer({ onNavigate }: FooterProps) {
   const [ref, seen] = useInView<HTMLElement>({ threshold: 0.35 });
 
-  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: RoutePath) => {
+  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: RoutePath, section?: string) => {
+    // Leave "open in a new tab" clicks to the browser
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    onNavigate(path);
+    onNavigate(path, section);
   };
 
   return (
@@ -140,12 +143,12 @@ export function Footer({ onNavigate }: FooterProps) {
                   </a>
                 </li>
                 <li>
-                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]">
+                  <a href="/about#pillars" onClick={(e) => handleNav(e, '/about', 'pillars')} className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]">
                     Event Pillars
                   </a>
                 </li>
                 <li>
-                  <a href="/track-record" onClick={(e) => handleNav(e, '/track-record')} className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]">
+                  <a href="/track-record#jury" onClick={(e) => handleNav(e, '/track-record', 'jury')} className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]">
                     2026 Jury
                   </a>
                 </li>
@@ -158,17 +161,17 @@ export function Footer({ onNavigate }: FooterProps) {
               </h3>
               <ul className="space-y-2.5 text-sm text-[#C7E9A5]/90">
                 <li>
-                  <a href="/about" onClick={(e) => handleNav(e, '/about')} className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]">
+                  <a href="/about#chapter" onClick={(e) => handleNav(e, '/about', 'chapter')} className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]">
                     GFG IIIT Kota
                   </a>
                 </li>
                 <li>
-                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]">
+                  <a href="/contact#campus-mantris" onClick={(e) => handleNav(e, '/contact', 'campus-mantris')} className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]">
                     Campus Mantris
                   </a>
                 </li>
                 <li>
-                  <a href="/contact" onClick={(e) => handleNav(e, '/contact')} className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]">
+                  <a href="/contact#pr-team" onClick={(e) => handleNav(e, '/contact', 'pr-team')} className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]">
                     PR Team
                   </a>
                 </li>
@@ -182,7 +185,9 @@ export function Footer({ onNavigate }: FooterProps) {
               <ul className="space-y-2.5 text-sm text-[#C7E9A5]/90">
                 <li>
                   <a
-                    href={`mailto:${EVENT_INFO.chapterEmail}`}
+                    href={gmailLink(EVENT_INFO.chapterEmail)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]"
                   >
                     Chapter Email
@@ -190,7 +195,9 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href="mailto:aayushmittal620@gmail.com?subject=Hack-O-Vation%202027%20Sponsorship%20Inquiry"
+                    href={gmailLink('aayushmittal620@gmail.com', 'Hack-O-Vation 2027 Sponsorship Inquiry')}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]"
                   >
                     Request Deck

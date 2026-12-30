@@ -32,6 +32,9 @@ const PAGE_TITLES: Record<RoutePath, string> = {
   '/contact': 'Contact | Hack-O-Vation 2027',
 };
 
+/** Space kept above a section heading: the 80px navbar and a little air */
+const HEADING_OFFSET = 80 + 28;
+
 /** The matching page, or null for an unknown URL. A trailing slash is ignored. */
 function matchPath(pathname: string): RoutePath | null {
   const path = pathname.replace(/\/+$/, '') || '/';
@@ -42,6 +45,8 @@ export function App() {
   const [currentPath, setCurrentPath] = useState<RoutePath | null>(() =>
     matchPath(window.location.pathname)
   );
+  // The #section to show. Every visit is a new object, so repeating a link works too.
+  const [landing, setLanding] = useState(() => ({ section: window.location.hash.slice(1), smooth: false }));
   const mainRef = useRef<HTMLElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -79,18 +84,72 @@ export function App() {
   useEffect(() => {
     const onPopState = () => {
       setCurrentPath(matchPath(window.location.pathname));
+      setLanding({ section: window.location.hash.slice(1), smooth: false });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  // Runs after the page has rendered, so the section exists and can be measured
+  useEffect(() => {
+    const { section, smooth } = landing;
+    const heading = section ? document.getElementById(section)?.querySelector<HTMLElement>('h2, h3') : null;
+    if (!heading) return;
+
+    const scrollToHeading = (animate: boolean) => {
+      // offsetTop ignores transforms, so a heading that is still fading in is measured where it will rest
+      let top = -HEADING_OFFSET;
+      for (let el: HTMLElement | null = heading; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+      const lenis = lenisRef.current;
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(top, { immediate: !animate });
+      } else {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top, behavior: animate && !reduced ? 'smooth' : 'instant' });
+      }
+    };
+
+    heading.focus({ preventScroll: true });
+    scrollToHeading(smooth);
+    if (smooth) return;
+
+    // Late fonts, and the browser's own jump to the #section or an old position, can still move the page.
+    // Correct for them until the visitor takes over.
+    const visitor = new AbortController();
+    const settle = () => {
+      if (!visitor.signal.aborted) scrollToHeading(false);
+    };
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      window.addEventListener(type, () => visitor.abort(), { passive: true, signal: visitor.signal });
+    }
+    window.addEventListener('load', () => requestAnimationFrame(settle), { signal: visitor.signal });
+    window.addEventListener('scroll', settle, { signal: AbortSignal.any([visitor.signal, AbortSignal.timeout(1500)]) });
+    document.fonts.ready.then(settle);
+    return () => visitor.abort();
+  }, [landing]);
+
   const navigate = useCallback(
-    (path: RoutePath) => {
-      if (path === currentPath) return;
+    (path: RoutePath, section = '') => {
+      const url = section ? `${path}#${section}` : path;
+
+      if (path === currentPath) {
+        const { hash } = window.location;
+        if (!section && !hash) return;
+        if (hash !== (section && `#${section}`)) window.history.pushState({}, '', url);
+        setLanding({ section, smooth: true });
+        // The plain link of a page that is showing a section goes back to its top
+        if (!section) {
+          if (lenisRef.current) lenisRef.current.scrollTo(0);
+          else window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        return;
+      }
 
       const update = () => {
-        window.history.pushState({}, '', path);
+        window.history.pushState({}, '', url);
         setCurrentPath(path);
+        setLanding({ section, smooth: false });
         if (lenisRef.current) {
           lenisRef.current.scrollTo(0, { immediate: true });
         } else {
@@ -101,11 +160,11 @@ export function App() {
       if (document.startViewTransition) {
         const transition = document.startViewTransition(update);
         transition.finished.finally(() => {
-          mainRef.current?.focus({ preventScroll: true });
+          if (!section) mainRef.current?.focus({ preventScroll: true });
         });
       } else {
         update();
-        mainRef.current?.focus({ preventScroll: true });
+        if (!section) mainRef.current?.focus({ preventScroll: true });
       }
     },
     [currentPath]

@@ -325,7 +325,7 @@ export const PR_TEAM: ContactPerson[] = [
     name: 'Vinayak',
     role: 'PR Team',
     phone: '+917976866911',
-    email: '2025kucp1099@iiitkota.ac.in',
+    email: '2025kucp1028@iiitkota.ac.in',
   },
   {
     name: 'Nutan Chaudhary',

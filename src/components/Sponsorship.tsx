@@ -3,6 +3,7 @@ import { Check, Mail } from 'lucide-react';
 import { EVENT_INFO, SPONSORSHIP_TIERS, SPONSOR_BENEFITS, SUPPORT_WAYS } from '../data/hackathonData';
 import { BackgroundWordmark } from './BackgroundWordmark';
 import { BrandPreview, type TierName } from './BrandPreview';
+import { gmailLink } from './gmailLink';
 import { PitchSurface } from './Pitch';
 import { BlurFadeIn } from './TextAnimations';
 
@@ -38,9 +39,7 @@ export function Sponsorship() {
     e.preventDefault();
     const subject = `${EVENT_INFO.fullTitle} sponsorship: ${choice}`;
     const body = [`Company: ${company.trim()}`, `Contact: ${name.trim()}`, `Interested in: ${choice}`, '', message.trim()].join('\n');
-    const link = document.createElement('a');
-    link.href = `mailto:${EVENT_INFO.chapterEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    link.click();
+    window.open(gmailLink(EVENT_INFO.chapterEmail, subject, body), '_blank', 'noopener');
     setOpened(true);
   };
 
@@ -137,7 +136,7 @@ export function Sponsorship() {
           <h2 ref={enquiryRef} tabIndex={-1} className={`${HEADING} mb-3 scroll-mt-28 text-[#1B3B1A] outline-none`}>
             Send an enquiry
           </h2>
-          <p className="mb-6 leading-relaxed text-[#4B644A]">This opens your own email app with the details filled in. You press send there.</p>
+          <p className="mb-6 leading-relaxed text-[#4B644A]">This opens Gmail with your details filled in. You press send there.</p>
           <div className="space-y-5 text-sm font-semibold text-[#1B3B1A]">
             <label className="block">
               <span className="mb-1.5 block">Interested in</span>
@@ -184,7 +183,7 @@ export function Sponsorship() {
             </div>
             <label className="block">
               <span className="mb-1.5 block">Message (optional)</span>
-              {/* Kept short because some email apps cut off long pre-filled messages */}
+              {/* Kept short because the whole message travels in the link */}
               <textarea rows={5} maxLength={800} value={message} onChange={(e) => setMessage(e.target.value)} className={`${CONTROL} resize-y font-normal`} />
             </label>
           </div>
@@ -193,12 +192,16 @@ export function Sponsorship() {
             className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B3B1A] px-6 py-3 text-sm font-bold text-[#F3FBE6] transition-colors duration-200 hover:bg-[#2E5D2C] sm:w-auto ${FOCUS}`}
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
-            Open in email app
+            Open in Gmail
           </button>
           <p role="status" className="mt-4 min-h-12 text-sm leading-relaxed text-[#1B3B1A]">
             {opened && (
               <>
-                <strong>Your enquiry is not sent yet.</strong> Press send in your email app. If no app opened, write to {EVENT_INFO.chapterEmail}.
+                <strong>Your enquiry is not sent yet.</strong> Press send in Gmail. If it didn't open, write to{' '}
+                <a href={`mailto:${EVENT_INFO.chapterEmail}`} className={`rounded font-semibold underline underline-offset-2 [overflow-wrap:anywhere] ${FOCUS}`}>
+                  {EVENT_INFO.chapterEmail}
+                </a>
+                .
               </>
             )}
           </p>

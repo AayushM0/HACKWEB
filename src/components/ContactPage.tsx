@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Check, Copy, Mail, MapPin, Phone } from 'lucide-react';
 import { CAMPUS_MANTRIS, EVENT_INFO, PR_LEAD, PR_TEAM, type ContactPerson } from '../data/hackathonData';
 import { BackgroundWordmark } from './BackgroundWordmark';
+import { gmailLink } from './gmailLink';
 import { CornerFlag, Football, PitchSurface } from './Pitch';
 import { BlurFadeIn } from './TextAnimations';
 
@@ -68,10 +69,10 @@ function Seat({ person }: { person: ContactPerson }) {
   );
 }
 
-function SeatGroup({ title, people, className = '' }: { title: string; people: ContactPerson[]; className?: string }) {
+function SeatGroup({ id, title, people, className = '' }: { id?: string; title: string; people: ContactPerson[]; className?: string }) {
   return (
-    <div className={className}>
-      <h3 className="mb-6 text-center text-base font-bold text-[#C7E9A5]">{title}</h3>
+    <div id={id} className={className}>
+      <h3 tabIndex={-1} className="mb-6 outline-none text-center text-base font-bold text-[#C7E9A5]">{title}</h3>
       <ul
         className={`grid gap-x-6 gap-y-9 ${
           people.length === 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : people.length === 2 ? 'sm:grid-cols-2' : ''
@@ -153,9 +154,7 @@ export function ContactPage() {
     e.preventDefault();
     const subject = `${EVENT_INFO.fullTitle}: ${topic}`;
     const body = `${message.trim()}\n\n${name.trim()}`;
-    const link = document.createElement('a');
-    link.href = `mailto:${EVENT_INFO.chapterEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    link.click();
+    window.open(gmailLink(EVENT_INFO.chapterEmail, subject, body), '_blank', 'noopener');
     setOpened((count) => count + 1);
   };
 
@@ -213,9 +212,9 @@ export function ContactPage() {
               className="h-14 rounded-t-[38px] border-b-[3px] border-[#F3FBE6]/60 bg-[linear-gradient(115deg,rgba(243,251,230,0.22),rgba(243,251,230,0.05)_45%,rgba(243,251,230,0.16))] sm:h-20 sm:rounded-t-[66px]"
             />
             <div className="grid gap-x-6 gap-y-14 px-4 pt-10 pb-12 sm:px-8 lg:grid-cols-3 lg:px-10">
-              <SeatGroup title="Campus Mantris" people={CAMPUS_MANTRIS} className="lg:col-span-2" />
+              <SeatGroup id="campus-mantris" title="Campus Mantris" people={CAMPUS_MANTRIS} className="lg:col-span-2" />
               <SeatGroup title="PR Lead" people={[PR_LEAD]} />
-              <SeatGroup title="PR Team" people={PR_TEAM} className="lg:col-span-3" />
+              <SeatGroup id="pr-team" title="PR Team" people={PR_TEAM} className="lg:col-span-3" />
             </div>
           </div>
         </div>
@@ -230,7 +229,7 @@ export function ContactPage() {
               Write us a message
             </h2>
             <p className="mb-7 leading-relaxed text-[#4B644A]">
-              This opens your own email app with the message filled in. You press send there.
+              This opens Gmail with your message filled in. You press send there.
             </p>
             <div className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -259,7 +258,7 @@ export function ContactPage() {
               </div>
               <label className="block text-sm font-semibold text-[#1B3B1A]">
                 <span className="mb-1.5 block">Message</span>
-                {/* Kept short because some email apps cut off long pre-filled messages */}
+                {/* Kept short because the whole message travels in the link */}
                 <textarea
                   required
                   rows={6}
@@ -275,13 +274,16 @@ export function ContactPage() {
               className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1B3B1A] px-6 py-3 text-sm font-bold text-[#F3FBE6] transition-colors duration-200 hover:bg-[#2E5D2C] sm:w-auto ${DARK_FOCUS}`}
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-              Open in email app
+              Open in Gmail
             </button>
             <p role="status" className="mt-4 min-h-12 text-sm leading-relaxed text-[#1B3B1A]">
               {opened > 0 && (
                 <>
-                  <strong>Your message is not sent yet.</strong> Press send in your email app. If no app opened, copy{' '}
-                  {EVENT_INFO.chapterEmail} and write to us from there.
+                  <strong>Your message is not sent yet.</strong> Press send in Gmail. If it didn't open, write to{' '}
+                  <a href={`mailto:${EVENT_INFO.chapterEmail}`} className={`rounded font-semibold underline underline-offset-2 [overflow-wrap:anywhere] ${DARK_FOCUS}`}>
+                    {EVENT_INFO.chapterEmail}
+                  </a>
+                  .
                 </>
               )}
             </p>

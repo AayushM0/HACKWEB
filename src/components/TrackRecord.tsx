@@ -85,8 +85,8 @@ export function TrackRecord({ onNavigate }: { onNavigate: (path: RoutePath) => v
         </dl>
       </section>
 
-      <section aria-labelledby="jury-title" className="mx-auto max-w-6xl px-6 pb-16 lg:px-8 lg:pb-24">
-        <h2 id="jury-title" className="font-display mb-9 text-3xl font-semibold tracking-[-0.02em] text-[#1B3B1A] sm:text-4xl">
+      <section id="jury" aria-labelledby="jury-title" className="mx-auto max-w-6xl px-6 pb-16 lg:px-8 lg:pb-24">
+        <h2 id="jury-title" tabIndex={-1} className="outline-none font-display mb-9 text-3xl font-semibold tracking-[-0.02em] text-[#1B3B1A] sm:text-4xl">
           Match Officials: the 2026 jury
         </h2>
         <ul className="grid gap-10 md:grid-cols-2">
