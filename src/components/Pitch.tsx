@@ -1,7 +1,7 @@
 import { memo, type CSSProperties, type ReactNode } from 'react';
 import { useInView } from './useInView';
 
-export type PitchTone = 'cream' | 'forest' | 'sage' | 'pale' | 'night';
+export type PitchTone = 'cream' | 'forest' | 'sage' | 'pale' | 'night' | 'midnight';
 
 /** Mown-grass background layer. Fills its nearest positioned parent. */
 export function PitchSurface({ tone, children }: { tone: PitchTone; children?: ReactNode }) {

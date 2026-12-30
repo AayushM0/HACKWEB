@@ -62,4 +62,4 @@ Yellow and red appear only as small referee-card accents. At most one looping an
 - **View Transitions**: `document.startViewTransition()` wraps route changes and interactive tier selections.
 - **Scroll-Driven Reveals**: Native `animation-timeline: view()` with `IntersectionObserver` fallback.
 - **Goal net (Navbar)**: the net bulges behind a hovered or focused link and ripples once from a clicked link (600ms), without delaying navigation. It is one SVG path updated in `requestAnimationFrame`, and the loop stops when the net is still. With `prefers-reduced-motion` the net stays still.
-- **Floodlights (Footer)**: switch on once when the footer comes into view.
+- **Floodlights (Footer)**: switch on once when the footer comes into view. The two beams then follow the cursor and land as two overlapping ovals, which light the big lettering and wake dew drops on the grass. The ovals dim over footer text to keep it readable. On touch screens they sweep across it once; with reduced motion they stay still. Footer links draw a chalk line with a small ball rolling along it.

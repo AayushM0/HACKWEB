@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react';
 import { EVENT_INFO, SPONSORSHIP_TIERS, SPONSOR_BENEFITS } from '../data/hackathonData';
 import { PitchSurface } from './Pitch';
 
@@ -62,6 +62,7 @@ interface BrandPreviewProps {
 export function BrandPreview({ tier, onTierChange, company, onCompanyChange }: BrandPreviewProps) {
   const [logo, setLogo] = useState<string | null>(null);
   const [logoError, setLogoError] = useState('');
+  const logoInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (logo) return () => URL.revokeObjectURL(logo);
@@ -91,19 +92,36 @@ export function BrandPreview({ tier, onTierChange, company, onCompanyChange }: B
     setLogo(url);
   };
 
+  const removeLogo = () => {
+    setLogo(null);
+    if (logoInput.current) {
+      logoInput.current.value = '';
+      logoInput.current.focus();
+    }
+  };
+
   const places = PLACEMENTS[tier];
-  const name = company.trim() || 'Your brand';
-  const brand = (scale = 1) => {
+  const name = company.trim();
+  /** The logo, the name, or both as one group. The name sits beside the logo in a row, otherwise below it. */
+  const brand = (scale = 1, row = false) => {
     const size = LOGO_SIZE[tier] * scale;
-    return logo ? (
-      <img src={logo} alt={`${name} logo`} style={{ height: size, maxWidth: '100%' }} className="object-contain" />
-    ) : (
+    const shown = name || 'Your brand';
+    const image = logo && <img src={logo} alt={name ? '' : 'Your logo'} style={{ height: size, maxWidth: '100%' }} className="object-contain" />;
+    const text = (
       <span
-        style={{ fontSize: Math.max(12, (size * 0.52) / Math.max(1, name.length / 16)) }}
+        style={{ fontSize: Math.max(logo ? 11 : 12, (size * (logo ? 0.34 : 0.52)) / Math.max(1, shown.length / 16)) }}
         className="max-w-full leading-tight font-extrabold [overflow-wrap:anywhere] text-[#1B3B1A]"
       >
-        {name}
+        {shown}
       </span>
+    );
+    if (!image) return text;
+    if (!name) return image;
+    return (
+      <div className={`flex max-w-full min-w-0 items-center justify-center gap-x-4 gap-y-2 ${row ? 'flex-wrap' : 'flex-col'}`}>
+        {image}
+        {text}
+      </div>
     );
   };
 
@@ -120,6 +138,7 @@ export function BrandPreview({ tier, onTierChange, company, onCompanyChange }: B
             Logo (optional)
           </label>
           <input
+            ref={logoInput}
             id="brand-logo"
             type="file"
             accept={LOGO_TYPES.join(',')}
@@ -127,6 +146,15 @@ export function BrandPreview({ tier, onTierChange, company, onCompanyChange }: B
             aria-describedby="brand-logo-note brand-logo-error"
             className={`${CONTROL} file:mr-3 file:rounded file:border-0 file:bg-[#C7E9A5] file:px-3 file:py-1 file:font-semibold file:text-[#1B3B1A]`}
           />
+          {logo && (
+            <button
+              type="button"
+              onClick={removeLogo}
+              className="mt-2 block rounded font-semibold underline underline-offset-2 hover:text-[#2E5D2C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B1A]"
+            >
+              Remove logo
+            </button>
+          )}
           <p id="brand-logo-note" className="mt-1.5 leading-snug text-[#4B644A]">
             PNG, JPG or WebP, up to 2 MB. It stays in your browser and is never uploaded.
           </p>
@@ -169,7 +197,7 @@ export function BrandPreview({ tier, onTierChange, company, onCompanyChange }: B
                     </span>
                   </>
                 )}
-                {brand(1.25)}
+                {brand(1.25, true)}
               </div>
             </Placement>
           )}
