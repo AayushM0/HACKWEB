@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { CURRENT_SPONSORS, CURRENT_SPONSORS_INTRO, type CurrentSponsor } from '../data/hackathonData';
 import { BackgroundWordmark } from './BackgroundWordmark';
 import { NextPageBand } from './NextPageBand';
@@ -11,10 +12,22 @@ import type { RoutePath } from './Navbar';
 function Board({ sponsor, order }: { sponsor: CurrentSponsor; order: number }) {
   return (
     <li className="board flex flex-col" style={{ '--board-delay': `${order * 130}ms` } as CSSProperties}>
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 border-b-[6px] border-[#8FCF6A] bg-white px-3 py-6 text-center">
+      <a
+        href={sponsor.website}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group relative flex flex-1 flex-col items-center justify-center gap-3 border-b-[6px] border-[#8FCF6A] bg-white px-3 py-6 text-center transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A]"
+      >
+        <ArrowUpRight
+          className="absolute top-2.5 right-2.5 h-4 w-4 text-[#2E5D2C]/50 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1B3B1A]"
+          aria-hidden="true"
+        />
         <img src={sponsor.logo} alt="" className="h-24 w-24 object-contain lg:h-28 lg:w-28" />
-        <span className="font-bold text-[#1B3B1A] lg:text-lg">{sponsor.name}</span>
-      </div>
+        <span className="font-bold text-[#1B3B1A] lg:text-lg">
+          {sponsor.name}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </span>
+      </a>
       {/* Feet and shadow on the grass */}
       <div aria-hidden="true" className="mx-6 flex justify-between">
         <span className="h-2.5 w-2 bg-[#F3FBE6]/70" />

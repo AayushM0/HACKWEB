@@ -190,7 +190,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href="mailto:aayushmittal0813@gmail.com?subject=Hack-O-Vation%202027%20Sponsorship%20Inquiry"
+                    href="mailto:aayushmittal620@gmail.com?subject=Hack-O-Vation%202027%20Sponsorship%20Inquiry"
                     className="inline-block rounded-sm transition-all duration-200 hover:translate-x-1 hover:text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A]"
                   >
                     Request Deck
