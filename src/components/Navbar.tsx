@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { MovingBorderLink } from './MovingBorder';
+import { GoalNet } from './GoalNet';
+import { TouchlineProgress } from './TouchlineProgress';
 import { UiverseRegisterLink } from './UiverseRegisterButton';
 
 export type RoutePath = '/' | '/about' | '/track-record' | '/sponsors' | '/sponsor-us' | '/register' | '/contact';
 
 interface NavbarProps {
-  currentPath: RoutePath;
+  /** null on the 404 page */
+  currentPath: RoutePath | null;
   onNavigate: (path: RoutePath) => void;
 }
 
@@ -56,27 +58,35 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="site-header sticky top-0 z-50 w-full bg-[#F7F5EE]/90 px-4 py-2.5 backdrop-blur-md sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="relative flex h-14 items-center justify-between gap-4 rounded-xl border border-[#C7E9A5]/20 bg-[#1B3B1A] px-4 shadow-lg shadow-[#1B3B1A]/15">
+    <header className="site-header sticky top-0 z-50 h-20 w-full bg-[#FBFDF8] bg-[radial-gradient(56%_130%_at_50%_45%,rgba(199,233,165,0.5),rgba(199,233,165,0.22)_70%,transparent)] px-4 pt-1.5 sm:px-6 lg:px-8">
+      {/* The goal. Its posts stand on the goal line, where the scroll ball rolls. */}
+      <div className="relative mx-auto h-full max-w-6xl [--bar:4px] lg:[--bar:6px]">
+        <div className="flex h-[59px] items-center justify-between gap-4 px-4 pt-(--bar) sm:px-5">
           {/* Left: GFG Brand Mark + Title */}
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
             className="group flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A]"
           >
-            <img
-              src="/gfg-logo.png"
-              alt="GeeksforGeeks"
-              className="h-9 w-9 rounded-full border border-[#C7E9A5]/30 bg-white object-cover transition-transform duration-200 group-hover:scale-105"
-            />
+            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#C7E9A5]/30 bg-white transition-[scale,background-color,border-color] duration-250 group-hover:scale-105 group-hover:border-[#8FCF6A] group-hover:bg-[#2E5D2C] group-focus-visible:border-[#8FCF6A] group-focus-visible:bg-[#2E5D2C] motion-reduce:group-hover:scale-100">
+              <img
+                src="/gfg-logo.png"
+                alt="GeeksforGeeks"
+                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-250 group-hover:opacity-0 group-focus-visible:opacity-0"
+              />
+              <img
+                src="/gfg-mark-white.png"
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-250 group-hover:opacity-100 group-focus-visible:opacity-100"
+              />
+            </span>
             <span className="font-sans text-sm font-bold tracking-tight text-[#F3FBE6] sm:text-base">
               Hack-O-Vation
             </span>
           </a>
 
           {/* Center: Clean Navigation Links */}
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.path;
               return (
@@ -85,16 +95,16 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   href={item.path}
                   onClick={(e) => handleLinkClick(e, item.path)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`group relative py-1 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A] ${
+                  className={`nav-glow relative py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A] ${
                     isActive
                       ? 'font-semibold text-[#F3FBE6]'
-                      : 'font-medium text-[#C7E9A5]/80 hover:text-[#F3FBE6]'
+                      : 'font-medium text-[#C7E9A5]/80'
                   }`}
                 >
                   {item.label}
                   <span
                     className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-[#8FCF6A] transition-transform duration-200 ${
-                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
                     aria-hidden="true"
                   />
@@ -103,32 +113,32 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             })}
           </nav>
 
-          {/* Right: MovingBorder Sponsor Us + Uiverse Register CTA */}
+          {/* Right: Sponsor Us + Register */}
           <div className="flex items-center gap-3">
-            <MovingBorderLink
-              href="/sponsor-us"
-              onClick={(e) => handleLinkClick(e, '/sponsor-us')}
-              aria-current={currentPath === '/sponsor-us' ? 'page' : undefined}
-              borderClassName="bg-[conic-gradient(from_0deg,transparent_60%,#8FCF6A_82%,#F3FBE6_94%,transparent_100%)]"
-              innerClassName="bg-[#2E5D2C] text-[#F3FBE6] hover:bg-[#C7E9A5] hover:text-[#1B3B1A]"
-              className="hidden sm:inline-flex"
-            >
-              Sponsor Us
-            </MovingBorderLink>
-
-            <UiverseRegisterLink
-              href="/register"
-              onClick={(e) => handleLinkClick(e, '/register')}
-              aria-current={currentPath === '/register' ? 'page' : undefined}
-              className="hidden sm:inline-flex"
-            >
-              Register
-            </UiverseRegisterLink>
+            {/* The wrapper does the hiding: .uiverse-register-btn sets its own display and would override it */}
+            <div className="hidden items-center gap-3 sm:flex">
+              <a
+                href="/sponsor-us"
+                onClick={(e) => handleLinkClick(e, '/sponsor-us')}
+                aria-current={currentPath === '/sponsor-us' ? 'page' : undefined}
+                className="inline-flex whitespace-nowrap rounded-lg border border-[#8FCF6A]/60 bg-[#2E5D2C] px-4 py-2 text-xs font-semibold text-[#F3FBE6] transition-colors duration-200 hover:bg-[#C7E9A5] hover:text-[#1B3B1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A]"
+              >
+                Sponsor Us
+              </a>
+              <UiverseRegisterLink
+                href="/register"
+                onClick={(e) => handleLinkClick(e, '/register')}
+                aria-current={currentPath === '/register' ? 'page' : undefined}
+                className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A]"
+              >
+                Register
+              </UiverseRegisterLink>
+            </div>
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#C7E9A5]/20 bg-[#2E5D2C]/50 text-[#F3FBE6] md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#C7E9A5]/20 bg-[#2E5D2C]/50 text-[#F3FBE6] lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A]"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -138,13 +148,8 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
-        {mobileOpen && (
-          <nav
-            id="mobile-nav"
-            aria-label="Mobile"
-            className="mt-2 rounded-xl border border-[#C7E9A5]/20 bg-[#1B3B1A] p-3 shadow-xl md:hidden"
-          >
+        <GoalNet open={mobileOpen}>
+          <nav id="mobile-nav" aria-label="Mobile" inert={!mobileOpen} className="px-4 pt-3 pb-5 lg:hidden">
             <ul className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
                 const isActive = currentPath === item.path;
@@ -154,7 +159,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                       href={item.path}
                       onClick={(e) => handleLinkClick(e, item.path)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${
+                      className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#8FCF6A] ${
                         isActive
                           ? 'bg-[#2E5D2C] font-semibold text-[#F3FBE6]'
                           : 'font-medium text-[#C7E9A5]/85 hover:bg-[#2E5D2C]/50 hover:text-[#F3FBE6]'
@@ -168,19 +173,28 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   </li>
                 );
               })}
-              <li className="mt-2 border-t border-[#C7E9A5]/15 pt-2">
+              <li className="mt-2 grid grid-cols-2 gap-2 border-t border-[#C7E9A5]/15 pt-3">
+                <a
+                  href="/sponsor-us"
+                  onClick={(e) => handleLinkClick(e, '/sponsor-us')}
+                  aria-current={currentPath === '/sponsor-us' ? 'page' : undefined}
+                  className="flex items-center justify-center rounded-lg border border-[#8FCF6A]/60 px-4 py-2.5 text-sm font-semibold text-[#F3FBE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A]"
+                >
+                  Sponsor Us
+                </a>
                 <a
                   href="/register"
                   onClick={(e) => handleLinkClick(e, '/register')}
-                  className="flex items-center justify-center rounded-lg bg-[#F3FBE6] px-4 py-2.5 text-sm font-semibold text-[#1B3B1A]"
+                  className="flex items-center justify-center rounded-lg bg-[#F3FBE6] px-4 py-2.5 text-sm font-semibold text-[#1B3B1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FCF6A]"
                 >
                   Register Now
                 </a>
               </li>
             </ul>
           </nav>
-        )}
+        </GoalNet>
       </div>
+      <TouchlineProgress />
     </header>
   );
 }

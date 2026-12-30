@@ -14,9 +14,9 @@ Official frontend web application for **Hack-O-Vation 2027**, the flagship 30-ho
   - Animate only compositor-friendly properties (`transform`, `opacity`, `clip-path`).
 
 ## Key Directories & Files
-- `DESIGN.md` — Visual design tokens, botanical green palette, typography, layout rhythm, and transition specifications.
+- `DESIGN.md` — Visual design tokens, Match Day football theme, green palette, typography, layout rhythm, and transition specifications.
 - `src/data/hackathonData.ts` — Single source of truth for all event details, 2026 track record metrics, jury, sponsorship tiers, perks, and organizing team contacts (sourced from the Hack-O-Vation 2027 Sponsorship Proposal PDF).
-- `src/components/` — Modular section components (`Navbar`, `Hero`, `AboutPillars`, `TrackRecord`, `Sponsorship`, `ContactFooter`, plus transition/reveal primitives).
+- `src/components/` — Modular section components (`Navbar`, `Hero`, `AboutPillars`, `TrackRecord`, `Sponsorship`, `RegisterPage`, `ContactPage`, `ContactFooter`, `NotFoundPage`) and shared Match Day parts (`Pitch`, `BackgroundWordmark`, `Scoreboard`, `TouchlineProgress`).
 - `src/index.css` — Tailwind v4 import, theme tokens, scroll-driven reveal classes, and transition keyframes.
 
 ## Development Commands

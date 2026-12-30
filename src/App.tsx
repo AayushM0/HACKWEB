@@ -8,7 +8,9 @@ import { TrackRecord } from './components/TrackRecord';
 import { SponsorsPage } from './components/SponsorsPage';
 import { Sponsorship } from './components/Sponsorship';
 import { RegisterPage } from './components/RegisterPage';
-import { ContactPage, Footer } from './components/ContactFooter';
+import { Footer } from './components/ContactFooter';
+import { ContactPage } from './components/ContactPage';
+import { NotFoundPage } from './components/NotFoundPage';
 
 const VALID_PATHS: RoutePath[] = [
   '/',
@@ -21,22 +23,24 @@ const VALID_PATHS: RoutePath[] = [
 ];
 
 const PAGE_TITLES: Record<RoutePath, string> = {
-  '/': 'Hack-O-Vation 2027 | GFG IIIT Kota',
+  '/': 'Hack-O-Vation 2027',
   '/about': 'About | Hack-O-Vation 2027',
-  '/track-record': 'Hack-O-Vation 1.0 | GFG IIIT Kota',
+  '/track-record': 'Hack-O-Vation 1.0',
   '/sponsors': 'Sponsors | Hack-O-Vation 2027',
   '/sponsor-us': 'Sponsor Us | Hack-O-Vation 2027',
   '/register': 'Register | Hack-O-Vation 2027',
   '/contact': 'Contact | Hack-O-Vation 2027',
 };
 
-function normalizePath(pathname: string): RoutePath {
-  return VALID_PATHS.includes(pathname as RoutePath) ? (pathname as RoutePath) : '/';
+/** The matching page, or null for an unknown URL. A trailing slash is ignored. */
+function matchPath(pathname: string): RoutePath | null {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  return VALID_PATHS.find((valid) => valid === path) ?? null;
 }
 
 export function App() {
-  const [currentPath, setCurrentPath] = useState<RoutePath>(() =>
-    normalizePath(window.location.pathname)
+  const [currentPath, setCurrentPath] = useState<RoutePath | null>(() =>
+    matchPath(window.location.pathname)
   );
   const mainRef = useRef<HTMLElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
@@ -68,13 +72,13 @@ export function App() {
 
   // Recalculate Lenis bounds and sync dynamic <title> tag per route
   useEffect(() => {
-    document.title = PAGE_TITLES[currentPath];
+    document.title = currentPath ? PAGE_TITLES[currentPath] : 'Page Not Found | Hack-O-Vation 2027';
     lenisRef.current?.resize();
   }, [currentPath]);
 
   useEffect(() => {
     const onPopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
+      setCurrentPath(matchPath(window.location.pathname));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -147,7 +151,7 @@ export function App() {
   }, [currentPath]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F5EE] text-[#1B3B1A]">
+    <div className="flex min-h-screen flex-col bg-[#FBFDF8] text-[#1B3B1A]">
       <Navbar currentPath={currentPath} onNavigate={navigate} />
       <main ref={mainRef} tabIndex={-1} className="page-shell flex-1 outline-none">
         <div key={currentPath} className={!document.startViewTransition ? 'route-enter' : ''}>
@@ -158,6 +162,7 @@ export function App() {
           {currentPath === '/sponsor-us' && <Sponsorship />}
           {currentPath === '/register' && <RegisterPage />}
           {currentPath === '/contact' && <ContactPage />}
+          {currentPath === null && <NotFoundPage onNavigate={navigate} />}
         </div>
       </main>
       <Footer onNavigate={navigate} />
