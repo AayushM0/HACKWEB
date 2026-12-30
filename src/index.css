@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* The backend and docs contain no markup, so keep them out of the class scan */
+@source not "../server";
+@source not "../docs";
+
 @theme {
   --font-display: "Source Serif 4", "Instrument Serif", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
