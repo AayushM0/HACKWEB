@@ -1,9 +1,7 @@
 export interface Pillar {
   id: string;
-  number: string;
   title: string;
   description: string;
-  featured?: boolean;
 }
 
 export interface Metric {
@@ -61,47 +59,39 @@ export const EVENT_INFO = {
 export const PILLARS: Pillar[] = [
   {
     id: 'mentorship',
-    number: '01',
     title: 'Expert Mentorship',
     description:
       'Guidance sessions with mentors to help teams refine their ideas and build better solutions.',
-    featured: true,
   },
   {
     id: 'mid-eval',
-    number: '02',
     title: 'Mid-Evaluation Rounds',
     description:
       'Progress reviews with feedback to track development and improve project outcomes.',
   },
   {
     id: 'twists',
-    number: '03',
     title: 'Surprise Twists & Challenges',
     description:
       'Unexpected challenges and fun activities to test creativity, teamwork and problem-solving skills.',
   },
   {
     id: 'real-world',
-    number: '04',
     title: 'Real-World Building',
     description:
       'Build working prototypes within 30 hours and showcase practical solutions.',
   },
   {
     id: 'inter-college',
-    number: '05',
     title: 'Inter-College Participation',
     description:
       'Expanding beyond IIIT Kota to welcome students from other colleges and universities.',
   },
   {
     id: 'showcase',
-    number: '06',
     title: 'Final Project Showcase',
     description:
       'Present innovative solutions before judges and compete for exciting prizes and recognition.',
-    featured: true,
   },
 ];
 
