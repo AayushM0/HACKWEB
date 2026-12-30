@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { RoutePath } from './Navbar';
+import { PitchLines, PitchSurface, type PitchTone } from './Pitch';
 
 interface HeroProps {
   onNavigate: (path: RoutePath) => void;
@@ -11,7 +12,9 @@ interface HeroSlideTheme {
   eyebrow: string;
   line1: string;
   line2: string;
-  bg: string;
+  /** Grass colour and painted lines */
+  tone: PitchTone;
+  lines: string;
   text: string;
   accent: string;
   ropeColor: string;
@@ -25,7 +28,8 @@ const SLIDE_THEMES: HeroSlideTheme[] = [
     eyebrow: 'GFG Campus Body · IIIT Kota',
     line1: 'GOT 30 HOURS',
     line2: 'to build real code?',
-    bg: '#F7F5EE',
+    tone: 'cream',
+    lines: 'rgba(46, 93, 44, 0.2)',
     text: '#1B3B1A',
     accent: '#4B644A',
     ropeColor: '#2E5D2C',
@@ -37,7 +41,8 @@ const SLIDE_THEMES: HeroSlideTheme[] = [
     eyebrow: 'January 2027 · Tentative',
     line1: 'HACK-O-VATION',
     line2: '2027.',
-    bg: '#1B3B1A',
+    tone: 'forest',
+    lines: 'rgba(243, 251, 230, 0.26)',
     text: '#F3FBE6',
     accent: '#8FCF6A',
     ropeColor: '#8FCF6A',
@@ -49,7 +54,8 @@ const SLIDE_THEMES: HeroSlideTheme[] = [
     eyebrow: 'Offline · Inter-College · 3–4 Members',
     line1: 'BUILD. PITCH.',
     line2: 'ship at IIIT Kota.',
-    bg: '#C7E9A5',
+    tone: 'sage',
+    lines: 'rgba(255, 255, 255, 0.8)',
     text: '#1B3B1A',
     accent: '#2E5D2C',
     ropeColor: '#1B3B1A',
@@ -214,6 +220,8 @@ export function Hero({ onNavigate }: HeroProps) {
   const baseTheme = SLIDE_THEMES[baseThemeIdx];
   const wipeTheme = SLIDE_THEMES[wipeThemeIdx];
 
+  // The rope hangs from the centre spot, and the centre circle has the same radius, so the logo
+  // travels along the painted line.
   // Rope reaches the vertical center of the headline (~48% of hero height) so the badge sweeps right across the words
   const anchorX = containerSize.width / 2;
   const ropeLength = Math.min(360, Math.max(220, containerSize.height * 0.48));
@@ -227,15 +235,18 @@ export function Hero({ onNavigate }: HeroProps) {
   return (
     <section
       ref={containerRef}
-      className="relative flex h-[calc(100svh-4.5rem)] min-h-[580px] flex-col justify-end overflow-hidden select-none border-b border-[#1B3B1A]/15"
+      className="relative flex h-[calc(100svh-5rem)] min-h-[580px] flex-col justify-end overflow-hidden select-none border-b border-[#1B3B1A]/15"
     >
       {/* LAYER A (Base) */}
       <div
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        style={{ backgroundColor: baseTheme.bg, color: baseTheme.text }}
+        style={{ color: baseTheme.text }}
         aria-hidden="true"
       >
-        <div className="mx-auto max-w-5xl px-6 text-center">
+        <PitchSurface tone={baseTheme.tone}>
+          <PitchLines color={baseTheme.lines} radius={ropeLength} />
+        </PitchSurface>
+        <div className="relative mx-auto max-w-5xl px-6 text-center">
           <p
             className="font-mono mb-4 text-xs font-medium uppercase tracking-[0.26em]"
             style={{ color: baseTheme.accent }}
@@ -259,12 +270,14 @@ export function Hero({ onNavigate }: HeroProps) {
       <div
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{
-          backgroundColor: wipeTheme.bg,
           color: wipeTheme.text,
           clipPath: clipPolygon,
         }}
       >
-        <div className="mx-auto max-w-5xl px-6 text-center">
+        <PitchSurface tone={wipeTheme.tone}>
+          <PitchLines color={wipeTheme.lines} radius={ropeLength} />
+        </PitchSurface>
+        <div className="relative mx-auto max-w-5xl px-6 text-center">
           <p
             className="font-mono mb-4 text-xs font-medium uppercase tracking-[0.26em]"
             style={{ color: wipeTheme.accent }}
@@ -289,7 +302,7 @@ export function Hero({ onNavigate }: HeroProps) {
         className="pointer-events-none absolute inset-0 z-20 h-full w-full"
         aria-hidden="true"
       >
-        <circle cx={anchorX} cy={0} r={4} fill={wipeTheme.ropeColor} />
+        <circle cx={anchorX} cy={0} r={6} fill={wipeTheme.ropeColor} />
         <line
           x1={anchorX}
           y1={0}

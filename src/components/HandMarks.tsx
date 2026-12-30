@@ -68,10 +68,24 @@ function ellipsePoints(cx: number, cy: number, rx: number, ry: number, tiltDeg: 
   return points;
 }
 
+/** Open arrowhead at the end of a stroke, like a coach's run on a tactics board */
+function arrowhead(points: Point[], size: number): string {
+  const [x, y] = points[points.length - 1];
+  const [px, py] = points[points.length - 2];
+  const angle = Math.atan2(y - py, x - px);
+  const wing = (turn: number, length: number) =>
+    `${(x + length * Math.cos(angle + turn)).toFixed(1)} ${(y + length * Math.sin(angle + turn)).toFixed(1)}`;
+  return `M${wing(2.55, size)}L${x.toFixed(1)} ${y.toFixed(1)}L${wing(-2.7, size * 0.9)}`;
+}
+
 /** Builds each mark in real pixels for the measured word */
 function buildStrokes(type: MarkType, { w, h, fs }: Box, heading: boolean): Stroke[] {
   const mid = h / 2;
   const whole = (points: Point[]): Stroke[] => [{ d: curve(points), from: 0, to: 1 }];
+  const run = (points: Point[], from = 0, to = 1): Stroke[] => [
+    { d: curve(points), from, to: from + (to - from) * 0.82 },
+    { d: arrowhead(points, fs * 0.17), from: from + (to - from) * 0.82, to },
+  ];
 
   switch (type) {
     case 'ellipse':
@@ -79,31 +93,33 @@ function buildStrokes(type: MarkType, { w, h, fs }: Box, heading: boolean): Stro
         ? whole(ellipsePoints(w / 2, mid + fs * 0.02, w / 2 + fs * 0.2, fs * 0.6, -1))
         : whole(ellipsePoints(w / 2, mid + fs * 0.03, w / 2 + fs * 0.24, fs * 0.68, -2));
 
+    // Pass, with a shorter supporting run underneath
     case 'double':
       return [
-        {
-          d: curve([
+        ...run(
+          [
             [-w * 0.012, mid + fs * 0.64],
             [w * 0.24, mid + fs * 0.605],
             [w * 0.55, mid + fs * 0.61],
             [w * 0.82, mid + fs * 0.575],
-            [w * 1.015, mid + fs * 0.56],
-          ]),
-          from: 0,
-          to: 0.58,
-        },
+            [w * 1.03, mid + fs * 0.55],
+          ],
+          0,
+          0.66
+        ),
         {
           d: curve([
             [w * 0.15, mid + fs * 0.755],
             [w * 0.38, mid + fs * 0.715],
             [w * 0.62, mid + fs * 0.72],
-            [w * 0.86, mid + fs * 0.675],
+            [w * 0.8, mid + fs * 0.69],
           ]),
-          from: 0.62,
+          from: 0.68,
           to: 1,
         },
       ];
 
+    // Wavy line with an arrow: running with the ball
     case 'wavy': {
       const count = Math.max(8, Math.round(w / (fs * 0.29)));
       const points: Point[] = [];
@@ -115,19 +131,19 @@ function buildStrokes(type: MarkType, { w, h, fs }: Box, heading: boolean): Stro
           mid + fs * (0.6 - (0.09 * i) / count) + amp,
         ]);
       }
-      return whole(points);
+      points.push([w * 1.045, mid + fs * 0.5]);
+      return run(points);
     }
 
+    // Curved run that bends up towards goal
     case 'hook':
-      return whole([
-        [-w * 0.01, mid + fs * 0.67],
-        [w * 0.22, mid + fs * 0.635],
-        [w * 0.5, mid + fs * 0.63],
-        [w * 0.78, mid + fs * 0.595],
-        [w * 0.975, mid + fs * 0.575],
-        [w * 1.012, mid + fs * 0.6],
-        [w * 0.985, mid + fs * 0.665],
-        [w * 0.9, mid + fs * 0.735],
+      return run([
+        [-w * 0.01, mid + fs * 0.6],
+        [w * 0.22, mid + fs * 0.675],
+        [w * 0.5, mid + fs * 0.7],
+        [w * 0.78, mid + fs * 0.665],
+        [w * 0.95, mid + fs * 0.56],
+        [w * 1.045, mid + fs * 0.4],
       ]);
 
     case 'underline':
