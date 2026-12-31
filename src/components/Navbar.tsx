@@ -4,7 +4,7 @@ import { GoalNet } from './GoalNet';
 import { TouchlineProgress } from './TouchlineProgress';
 import { UiverseRegisterLink } from './UiverseRegisterButton';
 
-export type RoutePath = '/' | '/about' | '/track-record' | '/sponsors' | '/sponsor-us' | '/register' | '/contact';
+export type RoutePath = '/' | '/about' | '/track-record' | '/sponsors' | '/sponsor-us' | '/register' | '/team' | '/contact';
 
 interface NavbarProps {
   /** null on the 404 page */
@@ -17,6 +17,7 @@ const NAV_ITEMS: { label: string; path: RoutePath }[] = [
   { label: 'About', path: '/about' },
   { label: 'Hack-O-Vation 1.0', path: '/track-record' },
   { label: 'Sponsors', path: '/sponsors' },
+  { label: 'Our Team', path: '/team' },
   { label: 'Contact', path: '/contact' },
 ];
 
@@ -86,7 +87,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           </a>
 
           {/* Center: Clean Navigation Links */}
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Primary">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.path;
               return (
@@ -95,7 +96,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   href={item.path}
                   onClick={(e) => handleLinkClick(e, item.path)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`nav-glow relative py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A] ${
+                  className={`nav-glow relative py-1 text-sm whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FCF6A] ${
                     isActive
                       ? 'font-semibold text-[#F3FBE6]'
                       : 'font-medium text-[#C7E9A5]/80'

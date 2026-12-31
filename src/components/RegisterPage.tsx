@@ -514,7 +514,7 @@ export function RegisterPage() {
                         </Field>
 
                         <h3 className="font-display border-t border-[#1B3B1A]/20 pt-6 text-xl font-semibold text-[#1B3B1A]">
-                          Team leader (captain)
+                          Team leader
                         </h3>
                         <div className="grid gap-5 sm:grid-cols-2">
                           <Field name="leaderName" label="Full name" error={errors.leaderName}>

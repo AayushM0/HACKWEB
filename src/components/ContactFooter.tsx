@@ -164,6 +164,11 @@ export function Footer({ onNavigate }: FooterProps) {
                   </FooterLink>
                 </li>
                 <li>
+                  <FooterLink href="/team" onClick={(e) => handleNav(e, '/team')}>
+                    Our Team
+                  </FooterLink>
+                </li>
+                <li>
                   <FooterLink href="/contact" onClick={(e) => handleNav(e, '/contact')}>
                     Contact
                   </FooterLink>

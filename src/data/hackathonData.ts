@@ -36,6 +36,15 @@ export interface ContactPerson {
   email: string;
 }
 
+export interface TeamMember {
+  name: string;
+  role: string;
+  /** Path under public, such as '/team/name.jpg'. See public/team/README.md. */
+  photo?: string;
+  linkedin?: string;
+  github?: string;
+}
+
 export const EVENT_INFO = {
   name: 'Hack-O-Vation',
   year: '2027',
@@ -310,6 +319,46 @@ export const CAMPUS_MANTRIS: ContactPerson[] = [
     role: 'Campus Mantri',
     phone: '+917851061041',
     email: 'jinansh2807@gmail.com',
+  },
+];
+
+/** The Our Team page. Jersey numbers follow this order. */
+export const TEAM: TeamMember[] = [
+  {
+    name: 'Aayush Mittal',
+    role: 'Campus Mantri',
+    photo: '/team/aayush-mittal.jpg',
+    github: 'https://github.com/AayushM0',
+    linkedin: 'https://www.linkedin.com/in/aayush-mittal620/',
+  },
+  { name: 'Jinansh Jain', role: 'Campus Mantri', photo: '/team/jinansh-jain.jpg' },
+  {
+    name: 'Shaurya',
+    role: 'Design Head',
+    github: 'https://github.com/shaurya-2205',
+    linkedin: 'https://www.linkedin.com/in/shauryasingh47',
+  },
+  {
+    name: 'Mitul Rishi',
+    role: 'Tech Head',
+    photo: '/team/mitul-rishi.jpg',
+    github: 'https://github.com/Black-Cat-23',
+    linkedin: 'https://www.linkedin.com/in/mitul-rishi-4791a2328',
+  },
+  { name: 'Rupender Sharma', role: 'Event Head', photo: '/team/rupender-sharma.jpg' },
+  {
+    name: 'Anshika Bisht',
+    role: 'PR Head',
+    photo: '/team/anshika-bisht.jpg',
+    github: 'https://github.com/anshika-bisht',
+    linkedin: 'https://www.linkedin.com/in/anshika-bisht-57a263323/',
+  },
+  {
+    name: 'Divyam Saraf',
+    role: 'Social Head',
+    photo: '/team/divyam-saraf.jpg',
+    github: 'https://github.com/Divyam0207914',
+    linkedin: 'https://www.linkedin.com/in/divyam-saraf-9a2057318/',
   },
 ];
 

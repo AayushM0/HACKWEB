@@ -105,6 +105,16 @@
   background-clip: text;
 }
 
+/* Shirt lettering, drawn as SVG on a 1000-unit wide canvas */
+.wordmark-jersey {
+  font-size: 196px;
+  letter-spacing: 0;
+  opacity: 0.09;
+}
+
+.jersey-cloth { fill: #1B3B1A; stroke: #1B3B1A; stroke-width: 13; stroke-linejoin: round; }
+.jersey-stitch { fill: none; stroke: #FBFDF8; stroke-width: 2.2; stroke-dasharray: 9 5; }
+
 /* One letter tile on the scoreboard */
 .flap {
   position: relative;
@@ -115,6 +125,106 @@
   justify-content: center;
   border-radius: 3px;
   background: linear-gradient(#1B3B1A 49%, #071207 49% 52%, #234A22 52%);
+}
+
+/* The dressing room (TeamPage.tsx): tiled wall, bench and floor */
+.dressing-room {
+  background:
+    radial-gradient(75% 60% at 50% 0, rgba(199, 233, 165, 0.2), transparent),
+    linear-gradient(transparent 60%, rgba(5, 14, 5, 0.45)),
+    repeating-linear-gradient(90deg, rgba(199, 233, 165, 0.1) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(rgba(199, 233, 165, 0.1) 0 1px, transparent 1px 48px),
+    #173317;
+}
+
+.dressing-floor {
+  border-top: 5px solid #0B1C0B;
+  background:
+    linear-gradient(rgba(5, 14, 5, 0.5), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(199, 233, 165, 0.14) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(rgba(199, 233, 165, 0.14) 0 1px, transparent 1px 26px),
+    #244A22;
+}
+
+.bench-top { background: repeating-linear-gradient(90deg, rgba(11, 28, 11, 0.16) 0 2px, transparent 2px 37px, rgba(243, 251, 230, 0.05) 37px 39px, transparent 39px 83px), linear-gradient(#5B8F43, #467237); }
+.bench-front { background: repeating-linear-gradient(0.4deg, rgba(11, 28, 11, 0.2) 0 1px, transparent 1px 7px), linear-gradient(#2E5D2C, #1B3B1A); }
+
+/* A locker: the four borders are its side walls, top and floor, so they meet at the corners like a real box */
+.locker-inside {
+  border: solid;
+  border-width: 9px 8px 10px;
+  border-color: #122A12 #24491F #35642F #1B3B1A;
+  background: linear-gradient(90deg, rgba(3, 10, 3, 0.55), transparent 22% 78%, rgba(3, 10, 3, 0.55)), linear-gradient(#0B1C0B, #173317);
+  box-shadow: inset 0 14px 22px rgba(3, 10, 3, 0.7);
+  perspective: 2400px;
+}
+
+.locker-light {
+  opacity: 0.3;
+  background: radial-gradient(85% 62% at 50% 0, rgba(243, 251, 230, 0.42), rgba(199, 233, 165, 0.14) 55%, transparent);
+  transition: opacity 250ms ease-out;
+}
+
+.locker:focus-within .locker-light { opacity: 1; }
+
+/* The hinge is on the left. At rest the door stands open, seen almost edge-on. */
+.locker-door {
+  position: absolute;
+  inset: -9px -8px -10px;
+  z-index: 20;
+  pointer-events: none;
+  transform: rotateY(var(--door-open, -94deg));
+  transform-origin: left;
+  transform-style: preserve-3d;
+}
+
+.locker-mantri { --door-open: -92deg; }
+
+.locker-door-front,
+.locker-door-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 1px solid #0B1C0B;
+  border-radius: 2px;
+}
+
+.locker-door-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 0;
+  background: linear-gradient(100deg, #3B6F35, #2E5D2C 45%, #244A22);
+  box-shadow: inset 0 0 0 5px rgba(243, 251, 230, 0.07);
+}
+
+.locker-door-back {
+  background: linear-gradient(90deg, #467237, #24491F);
+  transform: rotateY(180deg);
+}
+
+.locker-vents {
+  width: 46%;
+  height: 58px;
+  background: repeating-linear-gradient(#0B1C0B 0 5px, rgba(143, 207, 106, 0.45) 5px 6px, transparent 6px 13px);
+}
+
+@media (hover: hover) {
+  .locker:hover .locker-light { opacity: 1; }
+}
+
+/* Second row: 3 + 2 on tablets, and the odd one out centred on phones */
+.locker-heads > :last-child { grid-column: 1 / -1; width: calc(50% - 10px); justify-self: center; }
+
+@media (width >= 40rem) {
+  .locker-heads > * { grid-column: span 2; }
+  .locker-heads > :last-child { grid-column: span 2; width: auto; justify-self: stretch; }
+  .locker-heads > :nth-child(4) { grid-column: 2 / span 2; }
+}
+
+@media (width >= 64rem) {
+  .locker-heads > :nth-child(n) { grid-column: auto; }
 }
 
 /* Floodlights in the footer: lamps and beams, off until the footer is seen */
@@ -428,6 +538,42 @@
 
   .boards-up .board {
     animation: board-rise 620ms cubic-bezier(0.3, 0.7, 0.4, 1) var(--board-delay, 0ms) both;
+  }
+
+  /* Locker doors swing open one after another, left to right in each row */
+  @keyframes door-open {
+    from { transform: rotateY(0); }
+    to { transform: rotateY(var(--door-open, -94deg)); }
+  }
+
+  .locker-shut .locker-door { transform: none; }
+  .locker-opens .locker-door { animation: door-open 600ms cubic-bezier(0.45, 0.05, 0.25, 1) var(--door-delay, 0ms) both; }
+  .locker:nth-child(2) { --door-delay: 120ms; }
+  .locker:nth-child(4) { --door-delay: 120ms; }
+
+  @media (width >= 40rem) {
+    .locker:nth-child(3) { --door-delay: 240ms; }
+    .locker:nth-child(4) { --door-delay: 360ms; }
+    .locker:nth-child(5) { --door-delay: 480ms; }
+  }
+
+  /* The jersey swings on its hook and settles */
+  @keyframes jersey-sway {
+    20% { transform: rotate(3deg); }
+    45% { transform: rotate(-2deg); }
+    68% { transform: rotate(1.1deg); }
+    86% { transform: rotate(-0.4deg); }
+  }
+
+  .jersey { transform-origin: 50% 10px; }
+  .locker-photo { transition: transform 300ms ease-out; }
+
+  .locker:focus-within .jersey { animation: jersey-sway 1300ms ease-in-out; }
+  .locker:focus-within .locker-photo { transform: translateY(-4px) scale(1.05); }
+
+  @media (hover: hover) {
+    .locker:hover .jersey { animation: jersey-sway 1300ms ease-in-out; }
+    .locker:hover .locker-photo { transform: translateY(-4px) scale(1.05); }
   }
 
   /* Aceternity-inspired Hero Highlight Sweep */

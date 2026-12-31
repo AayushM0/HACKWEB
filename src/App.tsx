@@ -10,6 +10,7 @@ import { Sponsorship } from './components/Sponsorship';
 import { RegisterPage } from './components/RegisterPage';
 import { Footer } from './components/ContactFooter';
 import { ContactPage } from './components/ContactPage';
+import { TeamPage } from './components/TeamPage';
 import { NotFoundPage } from './components/NotFoundPage';
 
 const VALID_PATHS: RoutePath[] = [
@@ -19,6 +20,7 @@ const VALID_PATHS: RoutePath[] = [
   '/sponsors',
   '/sponsor-us',
   '/register',
+  '/team',
   '/contact',
 ];
 
@@ -29,6 +31,7 @@ const PAGE_TITLES: Record<RoutePath, string> = {
   '/sponsors': 'Sponsors | Hack-O-Vation 2027',
   '/sponsor-us': 'Sponsor Us | Hack-O-Vation 2027',
   '/register': 'Register | Hack-O-Vation 2027',
+  '/team': 'Our Team | Hack-O-Vation 2027',
   '/contact': 'Contact | Hack-O-Vation 2027',
 };
 
@@ -220,6 +223,7 @@ export function App() {
           {currentPath === '/sponsors' && <SponsorsPage onNavigate={navigate} />}
           {currentPath === '/sponsor-us' && <Sponsorship />}
           {currentPath === '/register' && <RegisterPage />}
+          {currentPath === '/team' && <TeamPage onNavigate={navigate} />}
           {currentPath === '/contact' && <ContactPage />}
           {currentPath === null && <NotFoundPage onNavigate={navigate} />}
         </div>

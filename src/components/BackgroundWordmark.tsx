@@ -15,6 +15,8 @@ const VARIANTS = {
   led: 'wordmark-led',
   /** Tifo banner made of cloth panels */
   tifo: 'wordmark-tifo',
+  /** Stitched lettering on the back of a football shirt */
+  jersey: 'wordmark-jersey',
 };
 
 /**
@@ -35,11 +37,23 @@ export function BackgroundWordmark({
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 -z-10 flex select-none justify-center overflow-hidden ${className}`}
     >
-      <span className={`wordmark ${VARIANTS[variant]} ${inView ? '' : 'wordmark-paused'}`}>
-        HACK-O-
-        <br />
-        VATION
-      </span>
+      {variant === 'jersey' ? (
+        // Only SVG text can have a dashed outline. The solid letters are thicker, so the stitches run inside them.
+        <svg viewBox="0 0 1000 372" className="wordmark wordmark-jersey w-full shrink-0 self-start">
+          {['jersey-cloth', 'jersey-stitch'].map((layer) => (
+            <text key={layer} className={layer} textAnchor="middle">
+              <tspan x="500" y="166">HACK-O-</tspan>
+              <tspan x="500" y="350">VATION</tspan>
+            </text>
+          ))}
+        </svg>
+      ) : (
+        <span className={`wordmark ${VARIANTS[variant]} ${inView ? '' : 'wordmark-paused'}`}>
+          HACK-O-
+          <br />
+          VATION
+        </span>
+      )}
     </div>
   );
 }

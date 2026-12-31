@@ -35,6 +35,7 @@ Instead of crowding everything onto one long page, content is organized into ded
 - `/sponsors` — **Sponsors**: current sponsors on pitch-side boards, then a plain list with role, highlight and link.
 - `/sponsor-us` — **Sponsor Us**: brand preview, partner tiers, benefits, support ways, and an enquiry form.
 - `/register` — **Register**: team sheet and match ticket.
+- `/team` — **Our Team**: seven open lockers in a dressing room, one for each organiser in `TEAM`.
 - `/contact` — **Contact**: Chapter email, Campus Mantris, and PR Team.
 
 An unknown URL shows the "Offside!" 404 page (`NotFoundPage.tsx`).
@@ -48,6 +49,7 @@ An unknown URL shows the "Offside!" 404 page (`NotFoundPage.tsx`).
 - `SeatStand.tsx` — one canvas: 250 seats light up on scroll, then group into 61 prototypes. With reduced motion it shows the finished prototypes and does not stick.
 - `SponsorsPage.tsx` — boards always face the viewer; only the pitch is in perspective, so logos are never distorted or recoloured.
 - `BrandPreview.tsx` — a company's name or logo on a board, website, banner and certificate. Each placement quotes a listed benefit; a tier without that benefit does not get the placement. The logo stays in the browser.
+- `TeamPage.tsx` and `Locker.tsx` — the dressing room: an indoor tiled wall, never grass. Lockers stand open by default; the doors only swing open as decoration, and stay open with reduced motion. A locker without a photo shows the jersey with initials, and one without links shows folded kit on its shelf. Only Campus Mantris have the lime armband. Photos go in `public/team/`.
 - `NextPageBand.tsx` — closing row that leads to the next page.
 - `Scoreboard.tsx` — letter tiles that flip once on first view.
 - `GoalNet.tsx` — the navbar is a goal seen from the front: white crossbar and posts (6px, 4px below `lg`), a forest interior with a fine mint net, and pine side netting that fades out on pale paper. The header is always exactly 80px tall, because the hero and 404 page use `100svh - 5rem`. On phones and tablets the menu extends the goal downwards over the page.
